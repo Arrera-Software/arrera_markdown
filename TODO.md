@@ -99,3 +99,20 @@ Permettre d'ouvrir un fichier `.amd` ou `.md` depuis le système (ligne de comma
   - [ ] Activer `setAcceptDrops(true)` sur la fenêtre principale et implémenter `dragEnterEvent` / `dropEvent` pour ouvrir les fichiers `.amd` / `.md` déposés sur l'application
 - [ ] **Gestion des conflits / document déjà ouvert** :
   - [ ] Sauvegarder proprement le document en cours (ou demander confirmation si besoin) avant d'ouvrir le nouveau fichier reçu
+
+---
+
+## 7. Passer à la bibliothèque ArreraQT
+
+Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt officiel [Arrera_qt](https://github.com/Arrera-Librairy/Arrera_qt).
+
+- [ ] **Intégrer `Arrera_qt` dans le projet** :
+  - [ ] Ajouter `Arrera_qt` via Git submodule, `FetchContent` ou `add_subdirectory` dans [`CMakeLists.txt`](CMakeLists.txt) (et [`arrera_markdown.pro`](arrera_markdown.pro) si conservé)
+  - [ ] Lier la cible / les headers `Arrera_qt` à `arrera_markdown`
+- [ ] **Migrer les composants locaux vers `Arrera_qt`** (et supprimer les doublons locaux devenus inutiles dans `custom_widget/` et `librairy/` selon ce que fournit `Arrera_qt`) :
+  - [ ] Widgets UI : [`custom_widget/apushbutton.h`](custom_widget/apushbutton.h), [`custom_widget/roundedframe.h`](custom_widget/roundedframe.h), [`custom_widget/arrera_theme.h`](custom_widget/arrera_theme.h)
+  - [ ] Modules utilitaires : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
+  - [ ] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui), [`main_gui/gui_export.ui`](main_gui/gui_export.ui), [`main_gui/gui_add_table.ui`](main_gui/gui_add_table.ui), [`main_gui/gui_check_orthographe.ui`](main_gui/gui_check_orthographe.ui)) et les `#include` C++
+- [ ] **Vérifier la compatibilité** :
+  - [ ] Adapter les appels si les signatures ou API d'`Arrera_qt` diffèrent des versions locales actuelles
+  - [ ] Tester la compilation complète via CMake et le rendu des thèmes / boutons / communication assistant après migration
