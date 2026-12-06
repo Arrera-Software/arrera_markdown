@@ -86,7 +86,7 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->tf_btn_icon->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
                                         Qt::SmoothTransformation));
     ui->about_label_icon->setPixmap(icon.scaled(
-        QSize(512,512),
+        QSize(200,200),
         Qt::KeepAspectRatio, Qt::SmoothTransformation));
     ui->tf_btn_icone_editor->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
                                                  Qt::SmoothTransformation));
@@ -94,7 +94,7 @@ gui_markdown::gui_markdown(QWidget *parent)
     #ifdef Q_OS_LINUX
     QPixmap icon(":/icone/icon_linux.png");
     ui->about_label_icon->setPixmap(icon.scaled(
-        QSize(512,512),
+        QSize(200,200),
         Qt::KeepAspectRatio, Qt::SmoothTransformation));
     #endif
 
