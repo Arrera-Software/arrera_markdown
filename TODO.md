@@ -116,3 +116,15 @@ Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt of
 - [ ] **Vérifier la compatibilité** :
   - [ ] Adapter les appels si les signatures ou API d'`Arrera_qt` diffèrent des versions locales actuelles
   - [ ] Tester la compilation complète via CMake et le rendu des thèmes / boutons / communication assistant après migration
+
+---
+
+## 8. Finaliser l'intégration avec les assistants (ann-core) et l'écosystème
+
+Actuellement, `ann-core` crée un fichier `<projet>.amd` et envoie `openfile <chemin>` par socket, mais `gui_markdown::gestion_message_assistant()` ne traite encore que `text` (correction orthographique).
+
+- [ ] **Gérer l'ouverture de fichier demandée par un assistant (`openfile <chemin>`)** dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) (`gestion_message_assistant`) :
+  - [ ] Parser les messages commençant par `openfile ` pour extraire le chemin du fichier `.amd` / `.md` envoyé par `ann-core`
+  - [ ] Sauvegarder proprement le document éventuellement en cours avant d'appeler `open_document_with_path()`
+- [ ] **Préparer les échanges avec `Arrera-Interface` (v2027)** :
+  - [ ] Exposer la liste des derniers documents ouverts et l'ouverture de fichiers sur le bus Arrera
