@@ -5,7 +5,7 @@ import QtQuick.Controls.Material
 
 Item {
     implicitWidth: 200
-    implicitHeight: 600
+    implicitHeight: 360
 
     ColumnLayout {
         anchors.fill: parent
