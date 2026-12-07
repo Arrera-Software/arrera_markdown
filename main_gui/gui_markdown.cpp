@@ -478,6 +478,14 @@ void gui_markdown::on_btn_insert_ligne_clicked() {
     insert_one_text("\n---");
 }
 
+void gui_markdown::on_btn_export_md_clicked() {
+    on_export_document("md");
+}
+
+void gui_markdown::on_btn_export_print_clicked() {
+    print_document();
+}
+
 void gui_markdown::on_btn_add_space_validate_clicked(){
     QString name = ui->entry_name_space->text();
     ui->entry_name_space->clear();

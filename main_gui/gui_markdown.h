@@ -112,6 +112,9 @@ public slots:
     void on_btn_insert_code_clicked();
     void on_btn_insert_ligne_clicked();
 
+    void on_btn_export_md_clicked();
+    void on_btn_export_print_clicked();
+
 
     void close();
 
