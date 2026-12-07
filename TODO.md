@@ -6,22 +6,22 @@ Roadmap structurée par chantier pour la version 2027.
 
 ## 1. Supprimer QML et migrer vers de vrais Widgets Qt
 
-Actuellement, l'interface mélange Qt Widgets et 9 `QQuickWidget` chargeant 11 fichiers dans `asset/widget/*.qml`.
+Il ne reste plus qu'un seul `QQuickWidget` (`qwidget_menu_editor` dans la barre d'outils de l'éditeur).
 
-- [ ] **Remplacer les `QQuickWidget` d'accueil et de navigation** dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) :
-  - [ ] `main_quick_widget` (`welcome_gui.qml`) → barre latérale en `QWidget` + `APushButton` / `QPushButton`
-  - [ ] `qwidget_add_welcome` (`welcome_add.qml`) → `QWidget` avec boutons Créer / Ouvrir
-  - [ ] `qwidget_view_template` (`welcome_view_template.qml`, utilisant `FolderListModel` + `GridView`) → widget C++ (`QScrollArea` + `QGridLayout` ou `QListWidget` en mode `IconMode`) alimenté par [`librairy/manage_template.h`](librairy/manage_template.h)
-- [ ] **Remplacer les `QQuickWidget` des paramètres et À propos** :
-  - [ ] `qwidget_setting` (`setting_center_page.qml`) → `QWidget` natif
-  - [ ] `qwidget_space_welcome` (`welcome_space_setting.qml`), `qwidget_space_add` (`add_space_setting.qml`), `qwidget_space_del` (`del_space_setting.qml`) → `QWidget` / boutons natifs
-  - [ ] `about_qwidget_setting` (`about_btn.qml`) → boutons natifs connectés à `open_web_page` / `back_about`
+- [x] **Remplacer les `QQuickWidget` d'accueil et de navigation** dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) :
+  - [x] `main_quick_widget` (`welcome_gui.qml`) → barre latérale avec `APushButton` (`btn_new`, `btn_open`, `btn_space`, `btn_template`, `btn_setting`)
+  - [x] `qwidget_add_welcome` (`welcome_add.qml`) → supprimé / remplacé par les actions directes de l'accueil
+  - [x] `qwidget_view_template` (`welcome_view_template.qml`) → `AScrollArea` (`templace_scroll_area`) + `QGridLayout` (`grid_templates`) alimenté par `update_list_templates()` et [`librairy/manage_template.h`](librairy/manage_template.h)
+- [x] **Remplacer les `QQuickWidget` des paramètres et À propos** :
+  - [x] `qwidget_setting` (`setting_center_page.qml`) → boutons natifs (`on_btn_setting_reset_template_clicked`, `on_btn_back_wellcome_setting_clicked`)
+  - [x] `qwidget_space_welcome` (`welcome_space_setting.qml`), `qwidget_space_add` (`add_space_setting.qml`), `qwidget_space_del` (`del_space_setting.qml`) → boutons natifs
+  - [x] `about_qwidget_setting` (`about_btn.qml`) → boutons natifs (`on_btn_about_update_clicked`, `on_btn_about_doc_clicked`, `on_btn_about_source_clicked`, `on_btn_about_back_clicked`)
 - [ ] **Remplacer la barre d'outils de l'éditeur** (`qwidget_menu_editor` + `editor_menu_one/two/three.qml`) :
   - [ ] Remplacer le chargement dynamique via `change_page_editor(int n)` par un `QStackedWidget` (ou une `QToolBar` / ruban de `QWidget` paginé) avec boutons natifs
 - [ ] **Nettoyer le code C++ et les fichiers de build** :
-  - [ ] Supprimer `rootContext()->setContextProperty(...)`, `setClearColor(Qt::transparent)`, `WA_AlwaysStackOnTop` et les `Q_INVOKABLE` devenus inutiles dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
+  - [ ] Supprimer `rootContext()->setContextProperty(...)`, `setClearColor(Qt::transparent)`, `WA_AlwaysStackOnTop` (y compris les lignes commentées) et les `Q_INVOKABLE` devenus inutiles dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
   - [ ] Retirer `QQmlApplicationEngine` et `QQuickStyle::setStyle("Material")` dans [`main.cpp`](main.cpp)
-  - [ ] Retirer les modules `Qml`, `Quick`, `QuickControls2`, `QuickWidgets`, `qt_add_qml_module` et remplacer `qt_generate_deploy_qml_app_script` par `qt_generate_deploy_app_script` dans [`CMakeLists.txt`](CMakeLists.txt) (et mettre à jour [`arrera_markdown.pro`](arrera_markdown.pro) si conservé)
+  - [ ] Retirer les modules `Qml`, `Quick`, `QuickControls2`, `QuickWidgets`, `qt_add_qml_module` et remplacer `qt_generate_deploy_qml_app_script` par `qt_generate_deploy_app_script` dans [`CMakeLists.txt`](CMakeLists.txt)
   - [ ] Supprimer le préfixe `/qml` dans [`asset/resource.qrc`](asset/resource.qrc) et le dossier `asset/widget/`
 
 ---
