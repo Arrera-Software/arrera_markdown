@@ -57,7 +57,7 @@ public:
     Q_INVOKABLE void back_about();
     Q_INVOKABLE void open_web_page(QString p);
 
-    Q_INVOKABLE void back_setting();
+
     Q_INVOKABLE void change_page_editor(int n);
     Q_INVOKABLE void change_page_setting_space(int n);
 
@@ -71,9 +71,8 @@ public:
     Q_INVOKABLE void action_clicked_template(QString file);
 
     // Fontion des parametre
-    Q_INVOKABLE void add_workspace();
-    Q_INVOKABLE void del_workspace();
-    Q_INVOKABLE void reset_templates();
+
+
 
     Q_INVOKABLE void test_update();
 
@@ -89,6 +88,14 @@ public slots:
     void on_btn_space_clicked();
     void on_btn_template_clicked();
     void on_btn_setting_clicked();
+    void on_btn_back_wellcome_setting_clicked();
+    void on_btn_setting_reset_template_clicked();
+    void on_btn_add_space_clicked();
+    void on_btn_del_space_clicked();
+    void on_btn_add_space_validate_clicked();
+    void on_btn_cancel_add_space_clicked();
+    void on_btn_del_space_validate_clicked();
+    void on_btn_cancel_space_del_clicked();
     void close();
 
 private slots:

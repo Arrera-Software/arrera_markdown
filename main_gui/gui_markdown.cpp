@@ -41,10 +41,10 @@ gui_markdown::gui_markdown(QWidget *parent)
     //ui->main_quick_widget->rootContext()->setContextProperty("main", this);
     ui->about_qwidget_setting->rootContext()->setContextProperty("main", this);
 
-    ui->qwidget_space_welcome->rootContext()->setContextProperty("main", this);
-    ui->qwidget_space_add->rootContext()->setContextProperty("main", this);
-    ui->qwidget_space_del->rootContext()->setContextProperty("main", this);
-    ui->qwidget_setting->rootContext()->setContextProperty("main", this);
+    //ui->qwidget_space_welcome->rootContext()->setContextProperty("main", this);
+    //ui->qwidget_space_add->rootContext()->setContextProperty("main", this);
+    //ui->qwidget_space_del->rootContext()->setContextProperty("main", this);
+    //ui->qwidget_setting->rootContext()->setContextProperty("main", this);
     //ui->qwidget_add_welcome->rootContext()->setContextProperty("main", this);
 
     ui->qwidget_menu_editor->rootContext()->setContextProperty("main", this);
@@ -55,17 +55,17 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->about_qwidget_setting->setClearColor(Qt::transparent);
     ui->about_qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->qwidget_space_welcome->setClearColor(Qt::transparent);
-    ui->qwidget_space_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->qwidget_space_welcome->setClearColor(Qt::transparent);
+    //ui->qwidget_space_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->qwidget_space_add->setClearColor(Qt::transparent);
-    ui->qwidget_space_add->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->qwidget_space_add->setClearColor(Qt::transparent);
+    //ui->qwidget_space_add->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->qwidget_space_del->setClearColor(Qt::transparent);
-    ui->qwidget_space_del->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->qwidget_space_del->setClearColor(Qt::transparent);
+    //ui->qwidget_space_del->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->qwidget_setting->setClearColor(Qt::transparent);
-    ui->qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->qwidget_setting->setClearColor(Qt::transparent);
+    //ui->qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
 
     /*ui->qwidget_add_welcome->setClearColor(Qt::transparent);
     ui->qwidget_add_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);*/
@@ -217,7 +217,7 @@ void gui_markdown::on_btn_new_clicked(){
     change_page_editor(1);
 }
 
-void gui_markdown::back_setting(){
+void gui_markdown::on_btn_back_wellcome_setting_clicked(){
     update_list_workspace_welcome();
     ui->arrera_hub->setCurrentIndex(index_main);
 }
@@ -286,6 +286,23 @@ void gui_markdown::change_page_setting_space(int n){
     }
 }
 
+void gui_markdown::on_btn_add_space_clicked() {
+    ui->save_space->setCurrentIndex(index_setting_add_space);
+}
+void gui_markdown::on_btn_del_space_clicked() {
+    QStringList list_workspace = setting_conf.getSectionKeys("workspace");
+
+    if (list_workspace.isEmpty()){
+        QMessageBox::information(this, "Arrera Markdown",
+                                 "Il n'y a pas d'espace de travail enregistrer");
+        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+    }
+
+    ui->list_del_spac->clear();
+    ui->list_del_spac->addItems(list_workspace);
+    ui->save_space->setCurrentIndex(index_setting_del_space);
+}
+
 void gui_markdown::on_btn_open_clicked(){
     QString file = QFileDialog::getOpenFileName(
         this,
@@ -343,7 +360,7 @@ void gui_markdown::action_clicked_template(QString file){
     create_ui.view_with_template(true,file);
 }
 
-void gui_markdown::reset_templates(){
+void gui_markdown::on_btn_setting_reset_template_clicked(){
     if (template_manager.reset_template()){
         update_list_templates();
         QMessageBox::information(this,
@@ -380,7 +397,7 @@ void gui_markdown::on_tf_btn_icone_editor_clicked()
     ui->arrera_hub->setCurrentIndex(index_main);
 }
 
-void gui_markdown::add_workspace(){
+void gui_markdown::on_btn_add_space_validate_clicked(){
     QString name = ui->entry_name_space->text();
     ui->entry_name_space->clear();
 
@@ -417,6 +434,14 @@ void gui_markdown::add_workspace(){
         change_page_setting_space(1);
         return;
     }
+}
+
+void gui_markdown::on_btn_cancel_add_space_clicked() {
+    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+}
+
+void gui_markdown::on_btn_cancel_space_del_clicked() {
+    ui->save_space->setCurrentIndex(index_setting_space_welcome);
 }
 
 void gui_markdown::update_label_view_space(){
@@ -469,7 +494,7 @@ void gui_markdown::update_tree_welcome(){
     }
 }
 
-void gui_markdown::del_workspace(){
+void gui_markdown::on_btn_del_space_validate_clicked(){
     QString valeur = ui->list_del_spac->currentText();
 
     if (valeur.isEmpty()){
