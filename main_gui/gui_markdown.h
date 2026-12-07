@@ -96,12 +96,20 @@ public slots:
     void on_btn_about_doc_clicked();
     void on_btn_about_source_clicked();
     void on_btn_about_back_clicked();
+
+    void on_btn_editor_close_clicked();
+    void on_btn_save_clicked();
+    void on_btn_undo_clicked();
+    void on_btn_redo_clicked();
+    void on_btn_hide_clicked();
+
+
     void close();
 
 private slots:
     void on_tf_btn_icon_clicked();
 
-    void on_tf_btn_icone_editor_clicked();
+
 
     void update_list_templates();
 

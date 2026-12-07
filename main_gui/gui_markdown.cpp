@@ -11,6 +11,9 @@ gui_markdown::gui_markdown(QWidget *parent)
 {
     ui->setupUi(this);
 
+    ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
+    ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
+
     file_conf_just_created = setting_conf.getFileCreated();
 
     if (file_conf_just_created){
@@ -47,7 +50,7 @@ gui_markdown::gui_markdown(QWidget *parent)
     //ui->qwidget_setting->rootContext()->setContextProperty("main", this);
     //ui->qwidget_add_welcome->rootContext()->setContextProperty("main", this);
 
-    ui->qwidget_menu_editor->rootContext()->setContextProperty("main", this);
+    //ui->qwidget_menu_editor->rootContext()->setContextProperty("main", this);
 
     //ui->main_quick_widget->setClearColor(Qt::transparent);
     //ui->main_quick_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
@@ -70,8 +73,8 @@ gui_markdown::gui_markdown(QWidget *parent)
     /*ui->qwidget_add_welcome->setClearColor(Qt::transparent);
     ui->qwidget_add_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);*/
 
-    ui->qwidget_menu_editor->setClearColor(Qt::transparent);
-    ui->qwidget_menu_editor->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->qwidget_menu_editor->setClearColor(Qt::transparent);
+    //ui->qwidget_menu_editor->setAttribute(Qt::WA_AlwaysStackOnTop);
 
     /*ui->qwidget_view_template->rootContext()->setContextProperty("osTemplatePath",
                                                                  QUrl::fromLocalFile(
@@ -89,8 +92,6 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->about_label_icon->setPixmap(icon.scaled(
         QSize(200,200),
         Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    ui->tf_btn_icone_editor->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
-                                                 Qt::SmoothTransformation));
     #endif
     #ifdef Q_OS_LINUX
     QPixmap icon(":/icone/icon_linux.png");
@@ -395,7 +396,7 @@ void gui_markdown::open_web_page(QString p){
 }
 
 
-void gui_markdown::on_tf_btn_icone_editor_clicked()
+void gui_markdown::on_btn_editor_close_clicked()
 {
     save_document();
     filename = "";
@@ -403,6 +404,22 @@ void gui_markdown::on_tf_btn_icone_editor_clicked()
     update_list_workspace_welcome();
     ui->arrera_hub->setCurrentIndex(index_main);
 }
+
+void gui_markdown::on_btn_save_clicked() {
+    if (save_document()) {
+        QMessageBox::information(this,
+            "Sauvegarde",
+            "Sauvegarder avec succes");
+    }else {
+        QMessageBox::information(this,
+            "Sauvegarde",
+            "Probleme durant la sauvegarde");
+    }
+}
+
+void gui_markdown::on_btn_undo_clicked(){}
+void gui_markdown::on_btn_redo_clicked(){}
+void gui_markdown::on_btn_hide_clicked(){}
 
 void gui_markdown::on_btn_add_space_validate_clicked(){
     QString name = ui->entry_name_space->text();

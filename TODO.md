@@ -116,3 +116,6 @@ Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt of
 - [ ] **Vérifier la compatibilité** :
   - [x] Adapter les appels et vérifier la compilation complète via CMake
   - [ ] Vérifier le rendu visuel des thèmes / boutons / frames après migration
+- [ ] **Nouveaux widgets custom à créer dans `Arrera_qt`** :
+  - [ ] Créer un widget custom pour `QTabWidget` (ex. `ATabWidget`) pour remplacer `tabs_editor` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui)
+  - [ ] Créer un widget custom pour `QSpinBox` (ex. `ASpinBox`) pour remplacer `spin_nb_colone` / `spin_nb_ligne` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) (et [`main_gui/gui_add_table.ui`](main_gui/gui_add_table.ui))
