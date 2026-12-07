@@ -103,6 +103,11 @@ public slots:
     void on_btn_redo_clicked();
     void on_btn_hide_clicked();
 
+    void on_btn_apply_title_clicked();
+    void on_btn_bold_clicked();
+    void on_btn_italique_clicked();
+    void on_btn_underline_clicked();
+
 
     void close();
 
@@ -155,5 +160,8 @@ private :// Methode
     void on_export_document(QString type);
     // Socket
     void gestion_message_assistant(QString message);
+    // Gestion texte
+    void apply_inline_format(const QString &marker);
+    void apply_title(const QString &prefix);
 };
 #endif // GUI_MARKDOWN_H

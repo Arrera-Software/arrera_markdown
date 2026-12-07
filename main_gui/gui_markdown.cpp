@@ -421,6 +421,34 @@ void gui_markdown::on_btn_undo_clicked(){}
 void gui_markdown::on_btn_redo_clicked(){}
 void gui_markdown::on_btn_hide_clicked(){}
 
+void  gui_markdown::on_btn_apply_title_clicked() {
+    switch (ui->l_type_title->currentIndex()) {
+        case 0: // "Titre H1"
+            apply_title("# ");
+            break;
+        case 1: // "Titre H2"
+            apply_title("## ");
+            break;
+        case 2: // "Titre H3"
+            apply_title("### ");
+            break;
+        default:
+            break;
+    }
+
+    ui->l_type_title->setCurrentIndex(0);
+}
+
+void  gui_markdown::on_btn_bold_clicked() {
+    apply_inline_format("**");
+}
+void  gui_markdown::on_btn_italique_clicked() {
+    apply_inline_format("_");
+}
+void  gui_markdown::on_btn_underline_clicked() {
+    apply_inline_format("++");
+}
+
 void gui_markdown::on_btn_add_space_validate_clicked(){
     QString name = ui->entry_name_space->text();
     ui->entry_name_space->clear();
@@ -848,4 +876,70 @@ void gui_markdown::update_list_templates()
         layout->addWidget(btnOpen);
         ui->grid_templates->addWidget(card, i / colonnes, i % colonnes);
     }
+}
+
+void gui_markdown::apply_inline_format(const QString &marker)
+{
+    QPlainTextEdit *edit = ui->view_document;
+    QTextCursor cursor = edit->textCursor();
+    cursor.beginEditBlock();
+
+    if (cursor.hasSelection()) {
+        QString selected = cursor.selectedText();
+        const int mLen = marker.length();
+
+        // Toggle : retire les balises si elles entourent déjà la sélection
+        if (selected.length() >= mLen * 2 &&
+            selected.startsWith(marker) &&
+            selected.endsWith(marker)) {
+            QString unwrapped = selected.mid(mLen, selected.length() - mLen * 2);
+            int start = cursor.selectionStart();
+            cursor.insertText(unwrapped);
+            cursor.setPosition(start);
+            cursor.setPosition(start + unwrapped.length(), QTextCursor::KeepAnchor);
+            } else {
+                int start = cursor.selectionStart();
+                cursor.insertText(marker + selected + marker);
+                // Garde le texte sélectionné avec ses balises
+                cursor.setPosition(start);
+                cursor.setPosition(start + selected.length() + mLen * 2, QTextCursor::KeepAnchor);
+            }
+    } else {
+        cursor.insertText(marker + marker);
+        cursor.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, marker.length());
+    }
+
+    cursor.endEditBlock();
+    edit->setTextCursor(cursor);
+    edit->setFocus();
+}
+
+void gui_markdown::apply_title(const QString &prefix)
+{
+    QPlainTextEdit *edit = ui->view_document;
+    QTextCursor cursor = edit->textCursor();
+    QTextBlock block = cursor.block();
+    QString line = block.text();
+
+    // Détecte un titre existant en début de ligne (ex: "# ", "##", "### ")
+    static const QRegularExpression titleRegex("^(#{1,6}\\s*)");
+    QRegularExpressionMatch match = titleRegex.match(line);
+
+    cursor.beginEditBlock();
+    cursor.setPosition(block.position());
+
+    if (match.hasMatch()) {
+        QString existing = match.captured(1);
+        cursor.movePosition(QTextCursor::Right, QTextCursor::KeepAnchor, existing.length());
+        if (existing.trimmed() == prefix.trimmed()) {
+            cursor.removeSelectedText(); // Toggle : enlève le titre
+        } else {
+            cursor.insertText(prefix);   // Remplace par le nouveau niveau
+        }
+    } else {
+        cursor.insertText(prefix);
+    }
+
+    cursor.endEditBlock();
+    edit->setFocus();
 }
