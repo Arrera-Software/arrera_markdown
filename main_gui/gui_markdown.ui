@@ -303,7 +303,7 @@
                   <rect>
                    <x>0</x>
                    <y>0</y>
-                   <width>57</width>
+                   <width>98</width>
                    <height>32</height>
                   </rect>
                  </property>
@@ -569,9 +569,9 @@
          </layout>
         </item>
         <item>
-         <widget class="QTabWidget" name="tabs_editor">
+         <widget class="ATabWidget" name="tabs_editor">
           <property name="currentIndex">
-           <number>2</number>
+           <number>1</number>
           </property>
           <widget class="QWidget" name="style_text_tab">
            <attribute name="title">
@@ -859,7 +859,7 @@
                </widget>
               </item>
               <item>
-               <widget class="QSpinBox" name="spin_nb_colone"/>
+               <widget class="ASpinBox" name="spin_nb_colone"/>
               </item>
              </layout>
             </item>
@@ -873,7 +873,7 @@
                </widget>
               </item>
               <item>
-               <widget class="QSpinBox" name="spin_nb_ligne"/>
+               <widget class="ASpinBox" name="spin_nb_ligne"/>
               </item>
              </layout>
             </item>
@@ -1930,6 +1930,17 @@
    <class>ALabel</class>
    <extends>QLabel</extends>
    <header location="global">arrera_qt/alabel.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ATabWidget</class>
+   <extends>QTabWidget</extends>
+   <header>arrera_qt/atabwidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ASpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>arrera_qt/aspinbox.h</header>
   </customwidget>
  </customwidgets>
  <resources>

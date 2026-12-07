@@ -123,7 +123,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QSpinBox" name="NB_LIGNE"/>
+         <widget class="ASpinBox" name="NB_LIGNE"/>
         </item>
        </layout>
       </item>
@@ -142,7 +142,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QSpinBox" name="NB_COLONE"/>
+         <widget class="ASpinBox" name="NB_COLONE"/>
         </item>
        </layout>
       </item>
@@ -255,9 +255,20 @@
    <header location="global">arrera_qt/aslider.h</header>
   </customwidget>
   <customwidget>
+   <class>ASpinBox</class>
+   <extends>QSpinBox</extends>
+   <header location="global">arrera_qt/aspinbox.h</header>
+  </customwidget>
+  <customwidget>
    <class>ASwitch</class>
    <extends>QAbstractButton</extends>
    <header location="global">arrera_qt/aswitch.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ATabWidget</class>
+   <extends>QTabWidget</extends>
+   <header location="global">arrera_qt/atabwidget.h</header>
+   <container>1</container>
   </customwidget>
   <customwidget>
    <class>AToast</class>
