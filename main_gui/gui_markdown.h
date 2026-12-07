@@ -108,6 +108,10 @@ public slots:
     void on_btn_italique_clicked();
     void on_btn_underline_clicked();
 
+    void on_btn_insert_tableau_clicked();
+    void on_btn_insert_code_clicked();
+    void on_btn_insert_ligne_clicked();
+
 
     void close();
 

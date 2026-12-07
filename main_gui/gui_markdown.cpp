@@ -459,6 +459,25 @@ void  gui_markdown::on_btn_underline_clicked() {
     apply_inline_format("++");
 }
 
+void gui_markdown::on_btn_insert_tableau_clicked() {
+    int ligne = ui->spin_nb_ligne->value();
+    int colone = ui->spin_nb_colone->value();
+
+    on_insert_table(ligne,colone);
+
+    ui->spin_nb_ligne->setValue(1);
+    ui->spin_nb_colone->setValue(1);
+}
+
+void gui_markdown::on_btn_insert_code_clicked() {
+    insert_one_text("`");
+}
+
+void gui_markdown::on_btn_insert_ligne_clicked() {
+
+    insert_one_text("\n---");
+}
+
 void gui_markdown::on_btn_add_space_validate_clicked(){
     QString name = ui->entry_name_space->text();
     ui->entry_name_space->clear();
