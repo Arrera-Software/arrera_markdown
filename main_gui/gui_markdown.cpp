@@ -417,8 +417,18 @@ void gui_markdown::on_btn_save_clicked() {
     }
 }
 
-void gui_markdown::on_btn_undo_clicked(){}
-void gui_markdown::on_btn_redo_clicked(){}
+void gui_markdown::on_btn_undo_clicked()
+{
+    ui->view_document->undo();
+    ui->view_document->setFocus();
+}
+
+void gui_markdown::on_btn_redo_clicked()
+{
+    ui->view_document->redo();
+    ui->view_document->setFocus();
+}
+
 void gui_markdown::on_btn_hide_clicked(){}
 
 void  gui_markdown::on_btn_apply_title_clicked() {
