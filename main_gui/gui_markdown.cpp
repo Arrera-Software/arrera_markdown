@@ -39,7 +39,7 @@ gui_markdown::gui_markdown(QWidget *parent)
 
 
     //ui->main_quick_widget->rootContext()->setContextProperty("main", this);
-    ui->about_qwidget_setting->rootContext()->setContextProperty("main", this);
+    //ui->about_qwidget_setting->rootContext()->setContextProperty("main", this);
 
     //ui->qwidget_space_welcome->rootContext()->setContextProperty("main", this);
     //ui->qwidget_space_add->rootContext()->setContextProperty("main", this);
@@ -52,8 +52,8 @@ gui_markdown::gui_markdown(QWidget *parent)
     //ui->main_quick_widget->setClearColor(Qt::transparent);
     //ui->main_quick_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->about_qwidget_setting->setClearColor(Qt::transparent);
-    ui->about_qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->about_qwidget_setting->setClearColor(Qt::transparent);
+    //ui->about_qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
 
     //ui->qwidget_space_welcome->setClearColor(Qt::transparent);
     //ui->qwidget_space_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
@@ -157,7 +157,7 @@ gui_markdown::gui_markdown(QWidget *parent)
         }
     });
 
-    test_update();
+    on_btn_about_update_clicked();
 
     link_assistant.connectToServeur("ws://localhost:6780");
 
@@ -222,7 +222,7 @@ void gui_markdown::on_btn_back_wellcome_setting_clicked(){
     ui->arrera_hub->setCurrentIndex(index_main);
 }
 
-void gui_markdown::back_about(){
+void gui_markdown::on_btn_about_back_clicked(){
     ui->arrera_hub->setCurrentIndex(index_main);
 }
 
@@ -372,8 +372,15 @@ void gui_markdown::on_btn_setting_reset_template_clicked(){
                               "Une erreur s'est produite lors du reset des templates");
 }
 
-void gui_markdown::test_update(){
+void gui_markdown::on_btn_about_update_clicked(){
     update_demon.checkUpdate();
+}
+
+void gui_markdown::on_btn_about_doc_clicked() {
+    open_web_page(DOC_SITE);
+}
+void gui_markdown::on_btn_about_source_clicked() {
+    open_web_page(CODE_SOURCE);
 }
 
 

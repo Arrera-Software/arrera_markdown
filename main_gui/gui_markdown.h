@@ -37,6 +37,9 @@ using namespace std;
  */
 
 
+#define DOC_SITE "https://arrera-software.fr/"
+#define WEB_SITE "https://arrera-software.fr/"
+#define CODE_SOURCE "https://github.com/Arrera-Software/arrera_markdown"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -52,9 +55,6 @@ public:
     gui_markdown(QWidget *parent = nullptr);
     ~gui_markdown();
 
-
-
-    Q_INVOKABLE void back_about();
     Q_INVOKABLE void open_web_page(QString p);
 
 
@@ -71,10 +71,6 @@ public:
     Q_INVOKABLE void action_clicked_template(QString file);
 
     // Fontion des parametre
-
-
-
-    Q_INVOKABLE void test_update();
 
     // Methode pour la gestion de fichier
     void set_filename(QString f);
@@ -96,6 +92,10 @@ public slots:
     void on_btn_cancel_add_space_clicked();
     void on_btn_del_space_validate_clicked();
     void on_btn_cancel_space_del_clicked();
+    void on_btn_about_update_clicked();
+    void on_btn_about_doc_clicked();
+    void on_btn_about_source_clicked();
+    void on_btn_about_back_clicked();
     void close();
 
 private slots:
