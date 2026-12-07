@@ -15,7 +15,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="RoundedFrame" name="frame">
+    <widget class="AFrame" name="frame">
      <property name="frameShape">
       <enum>QFrame::Shape::StyledPanel</enum>
      </property>
@@ -127,18 +127,18 @@
   <customwidget>
    <class>APushButton</class>
    <extends>QPushButton</extends>
-   <header location="global">custom_widget/apushbutton.h</header>
+   <header location="global">arrera_qt/apushbutton.h</header>
   </customwidget>
   <customwidget>
-   <class>RoundedFrame</class>
+   <class>AFrame</class>
    <extends>QFrame</extends>
-   <header location="global">custom_widget/roundedframe.h</header>
+   <header location="global">arrera_qt/aframe.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>MarkdownEditor</class>
    <extends>QPlainTextEdit</extends>
-   <header location="global">custom_widget/markdowneditor.h</header>
+   <header location="global">editor/markdowneditor.h</header>
   </customwidget>
  </customwidgets>
  <resources>

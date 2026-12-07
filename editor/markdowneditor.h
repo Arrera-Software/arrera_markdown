@@ -2,7 +2,7 @@
 #define MARKDOWNEDITOR_H
 
 #include <QPlainTextEdit>
-#include "custom_widget/markdownhighlighter.h"
+#include "editor/markdownhighlighter.h"
 
 class MarkdownEditor : public QPlainTextEdit
 {

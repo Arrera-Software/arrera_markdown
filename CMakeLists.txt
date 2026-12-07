@@ -8,6 +8,19 @@ set(CMAKE_AUTOUIC ON)
 
 include(GNUInstallDirs)
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../Arrera_qt/CMakeLists.txt")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Arrera_qt" "${CMAKE_CURRENT_BINARY_DIR}/arrera_qt_build")
+else()
+    include(FetchContent)
+
+    FetchContent_Declare(
+        arrera_qt
+        GIT_REPOSITORY https://github.com/Arrera-Librairy/Arrera_qt.git
+        GIT_TAG v1.0.1
+    )
+    FetchContent_MakeAvailable(arrera_qt)
+endif()
+
 find_package(Qt6 REQUIRED COMPONENTS
     Gui
     Network
@@ -26,11 +39,8 @@ if(COMMAND qt_policy AND Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
 endif()
 
 qt_add_executable(arrera_markdown WIN32 MACOSX_BUNDLE
-    custom_widget/apushbutton.cpp custom_widget/apushbutton.h
-    custom_widget/arrera_theme.cpp custom_widget/arrera_theme.h
-    custom_widget/markdowneditor.cpp custom_widget/markdowneditor.h
-    custom_widget/markdownhighlighter.cpp custom_widget/markdownhighlighter.h
-    custom_widget/roundedframe.cpp custom_widget/roundedframe.h
+    editor/markdowneditor.cpp editor/markdowneditor.h
+    editor/markdownhighlighter.cpp editor/markdownhighlighter.h
     librairy/csetting.cpp librairy/csetting.h
     librairy/csocketclient.cpp librairy/csocketclient.h
     librairy/manage_template.cpp librairy/manage_template.h
@@ -97,6 +107,7 @@ target_link_libraries(arrera_markdown PRIVATE
     Qt::QuickWidgets
     Qt::WebSockets
     Qt::Widgets
+    Arrera::Qt
 )
 
 

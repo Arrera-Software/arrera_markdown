@@ -23,7 +23,7 @@
 #include "main_gui/gui_check_orthographe.h"
 #include "librairy/manage_template.h"
 #include "librairy/csocketclient.h"
-#include "custom_widget/arrera_theme.h"
+#include <arrera_qt/arrera_theme.h>
 #include "updater/ctigerdemon.h"
 
 #define VERSION "dev"

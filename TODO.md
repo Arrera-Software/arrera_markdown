@@ -28,9 +28,9 @@ Actuellement, l'interface mélange Qt Widgets et 9 `QQuickWidget` chargeant 11 f
 
 ## 2. Revoir la taille de la fenêtre
 
-Actuellement, [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) impose une taille initiale verticale de `800 x 901`.
+Actuellement, [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) avait une taille initiale verticale de `800 x 901`.
 
-- [ ] **Définir une taille par défaut adaptée** (format paysage confortable pour l'éditeur + panneaux, ex. `1100 x 700` ou `1200 x 750`) et une `minimumSize` raisonnable pour petits écrans (ex. `800 x 550`)
+- [x] **Définir une taille par défaut adaptée** (`950 x 620`, avec réduction des contraintes minimales comme `about_label_icon` à `200 x 200`)
 - [ ] **Vérifier le redimensionnement responsive** des layouts (accueil, explorateur de fichiers, éditeur, paramètres) sans éléments tronqués ni espaces vides excessifs
 - [ ] **Sauvegarder et restaurer la géométrie de la fenêtre** (`saveGeometry()` / `restoreGeometry()`, état maximisé) via [`librairy/csetting.h`](librairy/csetting.h) à l'ouverture et à la fermeture
 
@@ -52,17 +52,17 @@ Actuellement, [`librairy/csetting.cpp`](librairy/csetting.cpp) stocke les espace
 
 ## 4. Revoir l'affichage du Markdown (notamment les zones de code)
 
-Actuellement, [`custom_widget/markdownhighlighter.cpp`](custom_widget/markdownhighlighter.cpp) ne gère que le code inline (`` `...` ``) et applique un `transparentFormat` avec `fontPointSize(1)` sur les balises, sans gestion des blocs multi-lignes.
+Actuellement, [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) ne gère que le code inline (`` `...` ``) et applique un `transparentFormat` avec `fontPointSize(1)` sur les balises, sans gestion des blocs multi-lignes.
 
 - [ ] **Implémenter les blocs de code multi-lignes (` ``` ` et `~~~`)** dans `MarkdownHighlighter::highlightBlock` :
   - [ ] Utiliser `previousBlockState()` / `setCurrentBlockState()` pour colorer toutes les lignes entre les délimiteurs ouvrant et fermant
-  - [ ] Appliquer une police monospace, une couleur de texte dédiée et un fond distinct (ex. via `QTextBlockFormat` ou `ExtraSelection` dans [`custom_widget/markdowneditor.cpp`](custom_widget/markdowneditor.cpp) pour que le fond s'étende sur toute la largeur du bloc)
+  - [ ] Appliquer une police monospace, une couleur de texte dédiée et un fond distinct (ex. via `QTextBlockFormat` ou `ExtraSelection` dans [`editor/markdowneditor.cpp`](editor/markdowneditor.cpp) pour que le fond s'étende sur toute la largeur du bloc)
   - [ ] Améliorer aussi le style du code inline (`` `...` ``) pour une meilleure lisibilité en thème clair et sombre
-- [ ] **Compléter et corriger les autres règles Markdown** dans [`custom_widget/markdownhighlighter.cpp`](custom_widget/markdownhighlighter.cpp) :
+- [ ] **Compléter et corriger les autres règles Markdown** dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) :
   - [ ] Finaliser et activer `linkFormat` (`[texte](url)`) et `imageFormat` (`![alt](url)`) déjà déclarés mais non ajoutés à `rules`
   - [ ] Ajouter le rendu des citations (`> ...`) et des cases à cocher (`- [ ]` / `- [x]`)
   - [ ] Éviter que les règles Markdown classiques (titres `#`, gras `**`, italique `_`) ne s'appliquent à l'intérieur d'un bloc de code
-  - [ ] Adapter les couleurs du highlighter au thème actif ([`custom_widget/arrera_theme.h`](custom_widget/arrera_theme.h)) pour la compatibilité mode sombre / mode clair
+  - [ ] Adapter les couleurs du highlighter au thème actif (`Arrera_Theme` via `Arrera_qt`) pour la compatibilité mode sombre / mode clair
 - [ ] **Vérifier le rendu HTML/PDF** dans `MarkdownEditor::getHtmlContent()` pour s'assurer que les zones de code exportées/imprimées ont un style propre (`<pre><code>`)
 
 ---
@@ -106,13 +106,13 @@ Permettre d'ouvrir un fichier `.amd` ou `.md` depuis le système (ligne de comma
 
 Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt officiel [Arrera_qt](https://github.com/Arrera-Librairy/Arrera_qt).
 
-- [ ] **Intégrer `Arrera_qt` dans le projet** :
-  - [ ] Ajouter `Arrera_qt` via Git submodule, `FetchContent` ou `add_subdirectory` dans [`CMakeLists.txt`](CMakeLists.txt) (et [`arrera_markdown.pro`](arrera_markdown.pro) si conservé)
-  - [ ] Lier la cible / les headers `Arrera_qt` à `arrera_markdown`
-- [ ] **Migrer les composants locaux vers `Arrera_qt`** (et supprimer les doublons locaux devenus inutiles dans `custom_widget/` et `librairy/` selon ce que fournit `Arrera_qt`) :
-  - [ ] Widgets UI : [`custom_widget/apushbutton.h`](custom_widget/apushbutton.h), [`custom_widget/roundedframe.h`](custom_widget/roundedframe.h), [`custom_widget/arrera_theme.h`](custom_widget/arrera_theme.h)
-  - [ ] Modules utilitaires : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
-  - [ ] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui), [`main_gui/gui_export.ui`](main_gui/gui_export.ui), [`main_gui/gui_add_table.ui`](main_gui/gui_add_table.ui), [`main_gui/gui_check_orthographe.ui`](main_gui/gui_check_orthographe.ui)) et les `#include` C++
+- [x] **Intégrer `Arrera_qt` dans le projet** :
+  - [x] Ajouter `Arrera_qt` via `add_subdirectory` (`../Arrera_qt` si présent) ou `FetchContent` (`v1.0.1`) dans [`CMakeLists.txt`](CMakeLists.txt)
+  - [x] Lier la cible `Arrera::Qt` à `arrera_markdown`
+- [ ] **Migrer les composants locaux vers `Arrera_qt`** :
+  - [x] Widgets UI : `APushButton`, `RoundedFrame` → `AFrame`, `Arrera_Theme` (suppression de `custom_widget/`, déplacement de `MarkdownEditor` / `MarkdownHighlighter` dans `editor/`)
+  - [ ] Modules utilitaires (si applicables dans `Arrera_qt`) : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
+  - [x] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui), [`main_gui/gui_export.ui`](main_gui/gui_export.ui), [`main_gui/gui_add_table.ui`](main_gui/gui_add_table.ui), [`main_gui/gui_check_orthographe.ui`](main_gui/gui_check_orthographe.ui)) et les `#include` C++
 - [ ] **Vérifier la compatibilité** :
-  - [ ] Adapter les appels si les signatures ou API d'`Arrera_qt` diffèrent des versions locales actuelles
-  - [ ] Tester la compilation complète via CMake et le rendu des thèmes / boutons / communication assistant après migration
+  - [x] Adapter les appels et vérifier la compilation complète via CMake
+  - [ ] Vérifier le rendu visuel des thèmes / boutons / frames après migration

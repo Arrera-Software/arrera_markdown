@@ -31,7 +31,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="RoundedFrame" name="frame_top_create">
+    <widget class="AFrame" name="frame_top_create">
      <property name="maximumSize">
       <size>
        <width>500</width>
@@ -107,7 +107,7 @@
      <widget class="QWidget" name="normal">
       <layout class="QVBoxLayout" name="verticalLayout_3">
        <item>
-        <widget class="RoundedFrame" name="frame_middle_create">
+        <widget class="AFrame" name="frame_middle_create">
          <property name="frameShape">
           <enum>QFrame::Shape::StyledPanel</enum>
          </property>
@@ -180,7 +180,7 @@
      <widget class="QWidget" name="with_template">
       <layout class="QVBoxLayout" name="verticalLayout_4">
        <item>
-        <widget class="RoundedFrame" name="frame">
+        <widget class="AFrame" name="frame">
          <property name="frameShape">
           <enum>QFrame::Shape::StyledPanel</enum>
          </property>
@@ -245,15 +245,15 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>RoundedFrame</class>
+   <class>AFrame</class>
    <extends>QFrame</extends>
-   <header location="global">custom_widget/roundedframe.h</header>
+   <header location="global">arrera_qt/aframe.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>APushButton</class>
    <extends>QPushButton</extends>
-   <header location="global">custom_widget/apushbutton.h</header>
+   <header location="global">arrera_qt/apushbutton.h</header>
   </customwidget>
  </customwidgets>
  <resources>

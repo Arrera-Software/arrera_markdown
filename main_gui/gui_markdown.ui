@@ -27,7 +27,7 @@
       <widget class="QWidget" name="main">
        <layout class="QVBoxLayout" name="verticalLayout_2">
         <item>
-         <widget class="RoundedFrame" name="TOP_FRAME">
+         <widget class="AFrame" name="TOP_FRAME">
           <property name="maximumSize">
            <size>
             <width>16777215</width>
@@ -205,7 +205,7 @@
       <widget class="QWidget" name="editor">
        <layout class="QVBoxLayout" name="verticalLayout_7">
         <item>
-         <widget class="RoundedFrame" name="TOP_FRAME_EDITOR">
+         <widget class="AFrame" name="TOP_FRAME_EDITOR">
           <property name="maximumSize">
            <size>
             <width>16777215</width>
@@ -309,7 +309,7 @@
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_5">
           <item>
-           <widget class="RoundedFrame" name="frame_setting_save_space">
+           <widget class="AFrame" name="frame_setting_save_space">
             <property name="frameShape">
              <enum>QFrame::Shape::StyledPanel</enum>
             </property>
@@ -512,7 +512,7 @@
            </widget>
           </item>
           <item>
-           <widget class="RoundedFrame" name="frame_setting_view_space">
+           <widget class="AFrame" name="frame_setting_view_space">
             <property name="frameShape">
              <enum>QFrame::Shape::StyledPanel</enum>
             </property>
@@ -801,18 +801,18 @@
   <customwidget>
    <class>APushButton</class>
    <extends>QPushButton</extends>
-   <header location="global">custom_widget/apushbutton.h</header>
+   <header location="global">arrera_qt/apushbutton.h</header>
   </customwidget>
   <customwidget>
-   <class>RoundedFrame</class>
+   <class>AFrame</class>
    <extends>QFrame</extends>
-   <header location="global">custom_widget/roundedframe.h</header>
+   <header location="global">arrera_qt/aframe.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>MarkdownEditor</class>
    <extends>QPlainTextEdit</extends>
-   <header location="global">custom_widget/markdowneditor.h</header>
+   <header location="global">editor/markdowneditor.h</header>
   </customwidget>
  </customwidgets>
  <resources>
