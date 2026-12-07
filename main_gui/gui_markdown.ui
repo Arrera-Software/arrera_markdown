@@ -22,10 +22,10 @@
     <item>
      <widget class="QStackedWidget" name="arrera_hub">
       <property name="currentIndex">
-       <number>1</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="main">
-       <layout class="QVBoxLayout" name="verticalLayout_2">
+       <layout class="QVBoxLayout" name="verticalLayout_15">
         <item>
          <widget class="AFrame" name="TOP_FRAME">
           <property name="maximumSize">
@@ -126,29 +126,205 @@
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout_3">
           <item>
-           <widget class="QQuickWidget" name="main_quick_widget">
-            <property name="resizeMode">
-             <enum>QQuickWidget::ResizeMode::SizeRootObjectToView</enum>
-            </property>
-            <property name="source">
-             <url>
-              <string>qrc:/qml/widget/welcome_gui.qml</string>
-             </url>
-            </property>
+           <widget class="AFrame" name="side_bar">
+            <layout class="QVBoxLayout" name="verticalLayout_14">
+             <item>
+              <widget class="APushButton" name="btn_new">
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="../asset/resource.qrc">
+                 <normaloff>:/icone_gui/add_dark.png</normaloff>:/icone_gui/add_dark.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>32</width>
+                 <height>32</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="APushButton" name="btn_open">
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="../asset/resource.qrc">
+                 <normaloff>:/icone_gui/open_dark.png</normaloff>:/icone_gui/open_dark.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>32</width>
+                 <height>32</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="APushButton" name="btn_space">
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="../asset/resource.qrc">
+                 <normaloff>:/icone_gui/space_dark.png</normaloff>:/icone_gui/space_dark.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>32</width>
+                 <height>32</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="APushButton" name="btn_template">
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="icon">
+                <iconset resource="../asset/resource.qrc">
+                 <normaloff>:/icone_gui/template_dark.png</normaloff>:/icone_gui/template_dark.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>32</width>
+                 <height>32</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="verticalSpacer_11">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="APushButton" name="btn_setting">
+               <property name="minimumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
+                </size>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="../asset/resource.qrc">
+                 <normaloff>:/icone_gui/settings_light.png</normaloff>:/icone_gui/settings_light.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>32</width>
+                 <height>32</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </widget>
           </item>
           <item>
            <widget class="QStackedWidget" name="welcome_arrera_hub">
             <property name="currentIndex">
-             <number>0</number>
+             <number>1</number>
             </property>
             <widget class="QWidget" name="template_welcome">
              <layout class="QVBoxLayout" name="verticalLayout_13">
               <item>
-               <widget class="QQuickWidget" name="qwidget_view_template">
-                <property name="resizeMode">
-                 <enum>QQuickWidget::ResizeMode::SizeRootObjectToView</enum>
+               <widget class="AScrollArea" name="templace_scroll_area">
+                <property name="widgetResizable">
+                 <bool>true</bool>
                 </property>
+                <widget class="QWidget" name="scrollAreaWidgetContents">
+                 <property name="geometry">
+                  <rect>
+                   <x>0</x>
+                   <y>0</y>
+                   <width>98</width>
+                   <height>32</height>
+                  </rect>
+                 </property>
+                 <layout class="QGridLayout" name="grid_templates">
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="spacing">
+                   <number>16</number>
+                  </property>
+                 </layout>
+                </widget>
                </widget>
               </item>
              </layout>
@@ -171,28 +347,12 @@
                  </widget>
                 </item>
                 <item>
-                 <widget class="QComboBox" name="list_view_workspace_welcome"/>
+                 <widget class="AComboBox" name="list_view_workspace_welcome"/>
                 </item>
                </layout>
               </item>
               <item>
                <widget class="QTreeView" name="tree_view_file_space"/>
-              </item>
-             </layout>
-            </widget>
-            <widget class="QWidget" name="add_welcome">
-             <layout class="QVBoxLayout" name="verticalLayout_12">
-              <item>
-               <widget class="QQuickWidget" name="qwidget_add_welcome">
-                <property name="resizeMode">
-                 <enum>QQuickWidget::ResizeMode::SizeRootObjectToView</enum>
-                </property>
-                <property name="source">
-                 <url>
-                  <string>qrc:/qml/widget/welcome_add.qml</string>
-                 </url>
-                </property>
-               </widget>
               </item>
              </layout>
             </widget>
@@ -799,20 +959,31 @@
    <header location="global">QtQuickWidgets/QQuickWidget</header>
   </customwidget>
   <customwidget>
-   <class>APushButton</class>
-   <extends>QPushButton</extends>
-   <header location="global">arrera_qt/apushbutton.h</header>
-  </customwidget>
-  <customwidget>
    <class>AFrame</class>
    <extends>QFrame</extends>
    <header location="global">arrera_qt/aframe.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
+   <class>APushButton</class>
+   <extends>QPushButton</extends>
+   <header location="global">arrera_qt/apushbutton.h</header>
+  </customwidget>
+  <customwidget>
+   <class>AScrollArea</class>
+   <extends>QScrollArea</extends>
+   <header location="global">arrera_qt/ascrollarea.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
    <class>MarkdownEditor</class>
    <extends>QPlainTextEdit</extends>
    <header location="global">editor/markdowneditor.h</header>
+  </customwidget>
+  <customwidget>
+   <class>AComboBox</class>
+   <extends>QComboBox</extends>
+   <header>arrera_qt/acombobox.h</header>
   </customwidget>
  </customwidgets>
  <resources>

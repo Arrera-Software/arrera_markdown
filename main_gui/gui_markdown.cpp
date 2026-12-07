@@ -31,26 +31,26 @@ gui_markdown::gui_markdown(QWidget *parent)
     index_setting_add_space = ui->save_space->indexOf(ui->add_space);
     index_setting_del_space = ui->save_space->indexOf(ui->suppr_space);
 
-    index_welcome_add = ui->welcome_arrera_hub->indexOf(ui->add_welcome);
+    //index_welcome_add = ui->welcome_arrera_hub->indexOf(ui->add_welcome);
     index_welcome_space = ui->welcome_arrera_hub->indexOf(ui->space_welcome);
     index_welcome_template = ui->welcome_arrera_hub->indexOf(ui->template_welcome);
 
     ui->arrera_hub->setCurrentIndex(index_main);
 
 
-    ui->main_quick_widget->rootContext()->setContextProperty("main", this);
+    //ui->main_quick_widget->rootContext()->setContextProperty("main", this);
     ui->about_qwidget_setting->rootContext()->setContextProperty("main", this);
 
     ui->qwidget_space_welcome->rootContext()->setContextProperty("main", this);
     ui->qwidget_space_add->rootContext()->setContextProperty("main", this);
     ui->qwidget_space_del->rootContext()->setContextProperty("main", this);
     ui->qwidget_setting->rootContext()->setContextProperty("main", this);
-    ui->qwidget_add_welcome->rootContext()->setContextProperty("main", this);
+    //ui->qwidget_add_welcome->rootContext()->setContextProperty("main", this);
 
     ui->qwidget_menu_editor->rootContext()->setContextProperty("main", this);
 
-    ui->main_quick_widget->setClearColor(Qt::transparent);
-    ui->main_quick_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
+    //ui->main_quick_widget->setClearColor(Qt::transparent);
+    //ui->main_quick_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
 
     ui->about_qwidget_setting->setClearColor(Qt::transparent);
     ui->about_qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
@@ -67,19 +67,20 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->qwidget_setting->setClearColor(Qt::transparent);
     ui->qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->qwidget_add_welcome->setClearColor(Qt::transparent);
-    ui->qwidget_add_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
+    /*ui->qwidget_add_welcome->setClearColor(Qt::transparent);
+    ui->qwidget_add_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);*/
 
     ui->qwidget_menu_editor->setClearColor(Qt::transparent);
     ui->qwidget_menu_editor->setAttribute(Qt::WA_AlwaysStackOnTop);
 
-    ui->qwidget_view_template->rootContext()->setContextProperty("osTemplatePath",
+    /*ui->qwidget_view_template->rootContext()->setContextProperty("osTemplatePath",
                                                                  QUrl::fromLocalFile(
                                                                      template_manager.get_template_folder()));
 
     ui->qwidget_view_template->setSource(QUrl(QStringLiteral("qrc:/qml/widget/welcome_view_template.qml")));
     ui->qwidget_view_template->setResizeMode(QQuickWidget::SizeRootObjectToView);
-    ui->qwidget_view_template->rootContext()->setContextProperty("main", this);
+    ui->qwidget_view_template->rootContext()->setContextProperty("main", this);*/
+    update_list_templates();
 
     #ifdef Q_OS_MAC
     QPixmap icon(":/icone/icon_mac.png");
@@ -194,7 +195,7 @@ void gui_markdown::close(){
     QMainWindow::close();
 }
 
-void gui_markdown::view_espace(){
+void gui_markdown::on_btn_space_clicked(){
     QStringList w =  setting_conf.getSectionKeys("workspace");
 
     update_list_workspace_welcome();
@@ -206,11 +207,11 @@ void gui_markdown::view_espace(){
     }
 }
 
-void gui_markdown::view_template(){
+void gui_markdown::on_btn_template_clicked(){
     ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
 }
 
-void gui_markdown::create_document(){
+void gui_markdown::on_btn_new_clicked(){
     create_ui.setListTemplate(template_manager.get_list_template());
     create_ui.view_normal(true);
     change_page_editor(1);
@@ -225,7 +226,7 @@ void gui_markdown::back_about(){
     ui->arrera_hub->setCurrentIndex(index_main);
 }
 
-void gui_markdown::view_setting(){
+void gui_markdown::on_btn_setting_clicked(){
     ui->arrera_hub->setCurrentIndex(index_setting);
     ui->save_space->setCurrentIndex(index_setting_space_welcome);
     ui->entry_name_space->clear();
@@ -250,9 +251,9 @@ void gui_markdown::change_page_editor(int n){
         break;
     }
 
-    QMetaObject::invokeMethod(ui->qwidget_menu_editor, [=](){
+    /*QMetaObject::invokeMethod(ui->qwidget_menu_editor, [=](){
         ui->qwidget_menu_editor->setSource(QUrl(file));
-    }, Qt::QueuedConnection);
+    }, Qt::QueuedConnection);*/
 }
 
 void gui_markdown::change_page_setting_space(int n){
@@ -285,7 +286,7 @@ void gui_markdown::change_page_setting_space(int n){
     }
 }
 
-void gui_markdown::open_document_btn_welcome(){
+void gui_markdown::on_btn_open_clicked(){
     QString file = QFileDialog::getOpenFileName(
         this,
         tr("Sélectionner un fichier Arrera Markdown"),
@@ -343,10 +344,12 @@ void gui_markdown::action_clicked_template(QString file){
 }
 
 void gui_markdown::reset_templates(){
-    if (template_manager.
-        reset_template())QMessageBox::information(this,
+    if (template_manager.reset_template()){
+        update_list_templates();
+        QMessageBox::information(this,
                                  "Arrera Markdown",
                                  "Les templates ont bien été remis à zéro");
+    }
     else QMessageBox::critical(this,
                               "Arrera Markdown",
                               "Une erreur s'est produite lors du reset des templates");
@@ -641,7 +644,7 @@ void gui_markdown::tree_view_context_menu(const QPoint &pos)
 
         model->remove(index);
     }else if (selectedAction == add_action){
-        create_document();
+        on_btn_new_clicked();
     }
 
     model->setReadOnly(true);
@@ -754,5 +757,46 @@ void gui_markdown::correction_text(){
     QString text_to_assistant = "corection "+text;
     if (link_assistant.sendMessage(text_to_assistant)){
         QMessageBox::information(this,"Arrera Markdown","Correction en cours");
+    }
+}
+
+
+void gui_markdown::update_list_templates()
+{
+    // 1. Vider la grille avant de la remplir (utile lors d'un reset)
+    while (QLayoutItem *item = ui->grid_templates->takeAt(0)) {
+        if (QWidget *w = item->widget()) {
+            w->deleteLater();
+        }
+        delete item;
+    }
+    // 2. Générer une carte automatiquement pour chaque template trouvé
+    const QStringList templates = template_manager.get_list_template();
+    const int colonnes = 3;
+    for (int i = 0; i < templates.size(); ++i) {
+        QString cleanName = templates[i];
+        cleanName.remove(".amd");
+        auto *card = new AFrame(ui->scrollAreaWidgetContents);
+        card->setCardStyle(AFrame::CardStyle::Filled);
+        card->setMinimumSize(180, 170);
+        auto *layout = new QVBoxLayout(card);
+        layout->setAlignment(Qt::AlignCenter);
+        layout->setSpacing(10);
+        auto *iconLabel = new QLabel(card);
+        iconLabel->setPixmap(QPixmap(":/icone_gui/template_dark.png")
+                                 .scaled(42, 42, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        iconLabel->setAlignment(Qt::AlignCenter);
+        auto *titleLabel = new ALabel(cleanName, card);
+        titleLabel->setAlignment(Qt::AlignCenter);
+        titleLabel->setWordWrap(true);
+        auto *btnOpen = new APushButton("Utiliser", card);
+        btnOpen->setVariant(APushButton::Variant::Primary);
+        connect(btnOpen, &APushButton::clicked, this, [this, cleanName]() {
+            action_clicked_template(cleanName);
+        });
+        layout->addWidget(iconLabel);
+        layout->addWidget(titleLabel);
+        layout->addWidget(btnOpen);
+        ui->grid_templates->addWidget(card, i / colonnes, i % colonnes);
     }
 }

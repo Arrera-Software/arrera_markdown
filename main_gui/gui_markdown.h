@@ -25,6 +25,9 @@
 #include "librairy/csocketclient.h"
 #include <arrera_qt/arrera_theme.h>
 #include "updater/ctigerdemon.h"
+#include <arrera_qt/aframe.h>
+#include <arrera_qt/apushbutton.h>
+#include <arrera_qt/alabel.h>
 
 #define VERSION "dev"
 
@@ -49,16 +52,15 @@ public:
     gui_markdown(QWidget *parent = nullptr);
     ~gui_markdown();
 
-    Q_INVOKABLE void view_espace();
-    Q_INVOKABLE void view_template();
-    Q_INVOKABLE void create_document();
+
+
     Q_INVOKABLE void back_about();
     Q_INVOKABLE void open_web_page(QString p);
-    Q_INVOKABLE void view_setting();
+
     Q_INVOKABLE void back_setting();
     Q_INVOKABLE void change_page_editor(int n);
     Q_INVOKABLE void change_page_setting_space(int n);
-    Q_INVOKABLE void open_document_btn_welcome();
+
 
     Q_INVOKABLE void insert_one_text(QString chars);
     Q_INVOKABLE void insert_table();
@@ -82,12 +84,19 @@ public:
     // Methode de la correction
     Q_INVOKABLE void correction_text();
 public slots:
+    void on_btn_new_clicked();
+    void on_btn_open_clicked();
+    void on_btn_space_clicked();
+    void on_btn_template_clicked();
+    void on_btn_setting_clicked();
     void close();
 
 private slots:
     void on_tf_btn_icon_clicked();
 
     void on_tf_btn_icone_editor_clicked();
+
+    void update_list_templates();
 
 private:
     Ui::gui_markdown *ui;
