@@ -105,7 +105,7 @@ Permettre d'ouvrir un fichier `.amd` ou `.md` depuis le système (ligne de comma
 Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt officiel [Arrera_qt](https://github.com/Arrera-Librairy/Arrera_qt).
 
 - [x] **Intégrer `Arrera_qt` dans le projet** :
-  - [x] Ajouter `Arrera_qt` via `add_subdirectory` (`../Arrera_qt` si présent) ou `FetchContent` (`v1.1.0`) dans [`CMakeLists.txt`](CMakeLists.txt)
+  - [x] Ajouter `Arrera_qt` via `add_subdirectory` (`../Arrera_qt` si présent) ou `FetchContent` (`v1.1.1`) dans [`CMakeLists.txt`](CMakeLists.txt)
   - [x] Lier la cible `Arrera::Qt` à `arrera_markdown`
 - [ ] **Migrer les composants locaux vers `Arrera_qt`** :
   - [x] Widgets UI : `APushButton`, `RoundedFrame` → `AFrame`, `Arrera_Theme` (suppression de `custom_widget/`, déplacement de `MarkdownEditor` / `MarkdownHighlighter` dans `editor/`)

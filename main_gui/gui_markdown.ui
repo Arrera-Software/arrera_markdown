@@ -1212,7 +1212,7 @@
                </widget>
               </item>
               <item>
-               <widget class="QLineEdit" name="e_internet_name"/>
+               <widget class="ALineEdit" name="e_internet_name"/>
               </item>
              </layout>
             </item>
@@ -1239,7 +1239,7 @@
                </widget>
               </item>
               <item>
-               <widget class="QLineEdit" name="e_internet_link"/>
+               <widget class="ALineEdit" name="e_internet_link"/>
               </item>
              </layout>
             </item>
@@ -1525,7 +1525,7 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QLineEdit" name="entry_name_space"/>
+                    <widget class="ALineEdit" name="entry_name_space"/>
                    </item>
                   </layout>
                  </item>
@@ -2257,7 +2257,7 @@
   </customwidget>
   <customwidget>
    <class>MarkdownEditor</class>
-   <extends>QPlainTextEdit</extends>
+   <extends>QTextEdit</extends>
    <header location="global">editor/markdowneditor.h</header>
   </customwidget>
   <customwidget>
@@ -2280,6 +2280,11 @@
    <class>ASpinBox</class>
    <extends>QSpinBox</extends>
    <header>arrera_qt/aspinbox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ALineEdit</class>
+   <extends>QLineEdit</extends>
+   <header location="global">arrera_qt/alineedit.h</header>
   </customwidget>
  </customwidgets>
  <resources>

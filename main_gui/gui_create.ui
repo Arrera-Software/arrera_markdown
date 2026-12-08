@@ -168,7 +168,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="entry_name"/>
+             <widget class="ALineEdit" name="entry_name"/>
             </item>
            </layout>
           </item>
@@ -198,7 +198,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="entry_name_template"/>
+             <widget class="ALineEdit" name="entry_name_template"/>
             </item>
            </layout>
           </item>
@@ -273,7 +273,7 @@
   </customwidget>
   <customwidget>
    <class>ALineEdit</class>
-   <extends>QWidget</extends>
+   <extends>QLineEdit</extends>
    <header location="global">arrera_qt/alineedit.h</header>
   </customwidget>
   <customwidget>
