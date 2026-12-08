@@ -53,7 +53,7 @@ public:
 
     void open_document_with_path(QString file);
 
-public slots:
+private slots:
     void on_btn_new_clicked();
     void on_btn_open_clicked();
     void on_btn_space_clicked();
