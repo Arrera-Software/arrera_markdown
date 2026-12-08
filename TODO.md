@@ -17,7 +17,7 @@ Migration terminée : l'application est désormais en 100 % Qt Widgets (`Arrera_
   - [x] `qwidget_space_welcome` (`welcome_space_setting.qml`), `qwidget_space_add` (`add_space_setting.qml`), `qwidget_space_del` (`del_space_setting.qml`) → boutons natifs
   - [x] `about_qwidget_setting` (`about_btn.qml`) → boutons natifs (`on_btn_about_update_clicked`, `on_btn_about_doc_clicked`, `on_btn_about_source_clicked`, `on_btn_about_back_clicked`)
 - [x] **Remplacer la barre d'outils de l'éditeur** (`qwidget_menu_editor` + `editor_menu_one/two/three.qml`) :
-  - [x] Remplacé par `TOP_FRAME_EDITOR` + panneau latéral `tabs_editor` (`ATabWidget` à 4 onglets : *Style*, *Insérer*, *Correction*, *Exporter*) et suppression des anciens dialogues `gui_add_table` et `gui_export`
+  - [x] Remplacé par `TOP_FRAME_EDITOR` (avec `btn_hide_top` / `btn_hide_tab` et `reset_editor_ui()`) + panneau latéral `tabs_editor` (`ATabWidget` à 4 onglets : *Style*, *Insérer*, *Correction*, *Exporter*) et suppression des anciens dialogues `gui_add_table`, `gui_export` et `gui_check_orthographe`
 - [x] **Nettoyer le code C++ et les fichiers de build** :
   - [x] Supprimer `rootContext()->setContextProperty(...)`, `setClearColor(Qt::transparent)`, `WA_AlwaysStackOnTop` et `Q_INVOKABLE` dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
   - [x] Retirer `QQmlApplicationEngine` et `QQuickStyle::setStyle("Material")` dans [`main.cpp`](main.cpp)
@@ -32,7 +32,6 @@ Actuellement, [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) avait une t
 
 - [x] **Définir une taille par défaut adaptée** (`950 x 620`, avec réduction des contraintes minimales comme `about_label_icon` à `200 x 200`)
 - [ ] **Vérifier le redimensionnement responsive** des layouts (accueil, explorateur de fichiers, éditeur, paramètres) sans éléments tronqués ni espaces vides excessifs
-- [ ] **Sauvegarder et restaurer la géométrie de la fenêtre** (`saveGeometry()` / `restoreGeometry()`, état maximisé) via [`librairy/csetting.h`](librairy/csetting.h) à l'ouverture et à la fermeture
 
 ---
 
@@ -111,7 +110,7 @@ Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt of
 - [ ] **Migrer les composants locaux vers `Arrera_qt`** :
   - [x] Widgets UI : `APushButton`, `RoundedFrame` → `AFrame`, `Arrera_Theme` (suppression de `custom_widget/`, déplacement de `MarkdownEditor` / `MarkdownHighlighter` dans `editor/`)
   - [ ] Modules utilitaires (si applicables dans `Arrera_qt`) : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
-  - [x] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui), [`main_gui/gui_check_orthographe.ui`](main_gui/gui_check_orthographe.ui)) et les `#include` C++
+  - [x] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui)) et les `#include` C++
 - [ ] **Vérifier la compatibilité** :
   - [x] Adapter les appels et vérifier la compilation complète via CMake
   - [ ] Vérifier le rendu visuel des thèmes / boutons / frames après migration
