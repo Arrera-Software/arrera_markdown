@@ -237,7 +237,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="list_space_template"/>
+             <widget class="AComboBox" name="list_space_template"/>
             </item>
            </layout>
           </item>

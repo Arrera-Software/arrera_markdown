@@ -107,13 +107,13 @@ Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt of
 - [x] **Intégrer `Arrera_qt` dans le projet** :
   - [x] Ajouter `Arrera_qt` via `add_subdirectory` (`../Arrera_qt` si présent) ou `FetchContent` (`v1.1.1`) dans [`CMakeLists.txt`](CMakeLists.txt)
   - [x] Lier la cible `Arrera::Qt` à `arrera_markdown`
-- [ ] **Migrer les composants locaux vers `Arrera_qt`** :
-  - [x] Widgets UI : `APushButton`, `RoundedFrame` → `AFrame`, `Arrera_Theme` (suppression de `custom_widget/`, déplacement de `MarkdownEditor` / `MarkdownHighlighter` dans `editor/`)
-  - [ ] Modules utilitaires (si applicables dans `Arrera_qt`) : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
+- [x] **Migrer les composants locaux vers `Arrera_qt`** :
+  - [x] Widgets UI : `APushButton`, `RoundedFrame` → `AFrame`, `Arrera_Theme`, `ALabel`, `ALineEdit`, `AComboBox` (y compris `list_del_spac` et `list_space_template`), `AScrollArea` (suppression de `custom_widget/`, déplacement de `MarkdownEditor` / `MarkdownHighlighter` dans `editor/`)
+  - [x] Modules utilitaires : vérifiés absents d'`Arrera_qt`, [`librairy/csetting.h`](librairy/csetting.h) et [`librairy/csocketclient.h`](librairy/csocketclient.h) conservés en local
   - [x] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui)) et les `#include` C++
-- [ ] **Vérifier la compatibilité** :
+- [x] **Vérifier la compatibilité** :
   - [x] Adapter les appels et vérifier la compilation complète via CMake
-  - [ ] Vérifier le rendu visuel des thèmes / boutons / frames après migration
+  - [x] Vérifier le rendu visuel des thèmes / boutons / frames après migration (mode clair et sombre validés)
 - [x] **Nouveaux widgets custom à créer dans `Arrera_qt`** :
   - [x] Créer un widget custom pour `QTabWidget` (`ATabWidget`, intégré sur `tabs_editor` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui))
   - [x] Créer un widget custom pour `QSpinBox` (`ASpinBox`, intégré sur `spin_nb_colone` / `spin_nb_ligne` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui))

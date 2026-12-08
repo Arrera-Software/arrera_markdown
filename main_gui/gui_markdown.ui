@@ -1632,7 +1632,7 @@
                   </spacer>
                  </item>
                  <item>
-                  <widget class="QComboBox" name="list_del_spac"/>
+                  <widget class="AComboBox" name="list_del_spac"/>
                  </item>
                  <item>
                   <spacer name="verticalSpacer_7">
