@@ -76,6 +76,7 @@ public slots:
     void on_btn_setting_clicked();
     void on_btn_back_wellcome_setting_clicked();
     void on_btn_setting_reset_template_clicked();
+    void on_btn_valide_setting_define_main_space_clicked();
     void on_btn_add_space_clicked();
     void on_btn_del_space_clicked();
     void on_btn_add_space_validate_clicked();

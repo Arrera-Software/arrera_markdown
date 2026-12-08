@@ -289,6 +289,20 @@ void gui_markdown::on_btn_setting_reset_template_clicked(){
                               "Une erreur s'est produite lors du reset des templates");
 }
 
+void gui_markdown::on_btn_valide_setting_define_main_space_clicked() {
+    QString space = ui->list_space_setting->currentText();
+
+    QStringList spaces = setting_conf.getSectionKeys("workspace");
+
+    if (spaces.contains(space)) {
+        if (setting_conf.setValeur("main_workspace","workspace",space)) {
+            QMessageBox::information(this,"Espace de travail",""
+                                                              "Espace de travailler principal enregistrer");
+        }
+    }
+
+}
+
 void gui_markdown::on_btn_about_update_clicked(){
     update_demon.checkUpdate();
 }
@@ -476,8 +490,19 @@ void gui_markdown::update_label_view_space(){
 
     if (space.isEmpty()){
         ui->label_setting_liste_space->setText("Pas d'espace de travail enregister");
+        ui->f_main_workspace->hide();
         return;
     }
+
+    ui->f_main_workspace->show();
+    ui->list_space_setting->clear();
+    ui->list_space_setting->addItems(space);
+
+    QString mainSpace = setting_conf.getValeur("main_workspace", "workspace");
+    if (mainSpace != "error" && space.contains(mainSpace)) {
+        ui->list_space_setting->setCurrentText(mainSpace);
+    }
+
 
     QString name_space,directory_space,text_space;
 
@@ -486,6 +511,9 @@ void gui_markdown::update_label_view_space(){
         directory_space = setting_conf.getValeur("workspace",name_space);
         text_space = text_space+"- "+name_space+" : "+directory_space+"\n";
     }
+
+
+
     ui->label_setting_liste_space->setText(text_space);
 }
 
@@ -499,6 +527,10 @@ void gui_markdown::update_list_workspace_welcome(){
     ui->list_view_workspace_welcome->clear();
     ui->list_view_workspace_welcome->addItems(list_workspace);
 
+    QString mainSpace = setting_conf.getValeur("main_workspace", "workspace");
+    if (mainSpace != "error" && list_workspace.contains(mainSpace)) {
+        ui->list_view_workspace_welcome->setCurrentText(mainSpace);
+    }
 }
 
 void gui_markdown::update_tree_welcome(){
@@ -531,6 +563,9 @@ void gui_markdown::on_btn_del_space_validate_clicked(){
     }
 
     if (setting_conf.supprValeur("workspace",valeur)){
+        if (valeur == setting_conf.getValeur("main_workspace", "workspace")) {
+            setting_conf.supprValeur("main_workspace", "workspace");
+        }
         QMessageBox::information(this, "Arrera Markdown",
                                  "L'espace "+valeur+" a bien ete supprimer");
     }else{

@@ -37,14 +37,14 @@ Actuellement, [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) avait une t
 
 ## 3. Mettre en place un espace « main » (principal / par défaut)
 
-Actuellement, [`librairy/csetting.cpp`](librairy/csetting.cpp) stocke les espaces sous `[workspace]` sans notion d'espace principal, et `update_tree_welcome()` affiche simplement le premier de la liste.
+Terminé : l'espace principal est géré via `[main_workspace]` dans [`CSetting`](librairy/csetting.h), avec repli sur les templates s'il n'y a aucun espace.
 
-- [ ] **Ajouter la notion d'espace principal dans [`librairy/csetting.h`](librairy/csetting.h)** (ex. clé `main_workspace` ou méthodes `getMainWorkspace()` / `setMainWorkspace()`)
-- [ ] **Créer / proposer un espace `main` par défaut au premier lancement** (lorsque `file_conf_just_created` est `true`, ou s'il n'existe aucun workspace configuré)
-- [ ] **Interface de sélection / modification de l'espace principal** :
-  - [ ] Permettre de définir quel espace est l'espace principal dans les paramètres (`setting`) et le mettre en évidence dans la liste des espaces
-  - [ ] Gérer le cas de suppression de l'espace principal dans `del_workspace()` (réassigner ou réinitialiser proprement)
-- [ ] **Pré-sélectionner automatiquement l'espace principal** au démarrage dans `update_list_workspace_welcome()` et comme destination par défaut dans [`main_gui/gui_create.cpp`](main_gui/gui_create.cpp)
+- [x] **Ajouter la notion d'espace principal dans [`librairy/csetting.h`](librairy/csetting.h)** (`main_workspace` / `workspace`)
+- [x] **Fallback s'il n'y a aucun espace** : lancement sur la vue des templates (`index_welcome_template`)
+- [x] **Interface de sélection / modification de l'espace principal** :
+  - [x] Choix de l'espace principal dans les paramètres (`f_main_workspace`, `list_space_setting`, `on_btn_valide_setting_define_main_space_clicked()`)
+  - [x] Suppression propre de la clé `main_workspace` dans `on_btn_del_space_validate_clicked()` si l'espace principal est supprimé
+- [x] **Pré-sélectionner automatiquement l'espace principal** au démarrage dans `update_list_workspace_welcome()` (sinon ordre par défaut conservé)
 
 ---
 

@@ -22,7 +22,7 @@
     <item>
      <widget class="QStackedWidget" name="arrera_hub">
       <property name="currentIndex">
-       <number>1</number>
+       <number>2</number>
       </property>
       <widget class="QWidget" name="main">
        <layout class="QVBoxLayout" name="verticalLayout_15">
@@ -626,12 +626,6 @@
         </item>
         <item>
          <widget class="ATabWidget" name="tabs_editor">
-          <property name="minimumSize">
-           <size>
-            <width>250</width>
-            <height>0</height>
-           </size>
-          </property>
           <property name="currentIndex">
            <number>2</number>
           </property>
@@ -972,7 +966,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Ligne de code</string>
+               <string>Inserer une ligne de code</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -1001,7 +995,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Ligne horizontale</string>
+               <string>Inserer ligne horizontal</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -1237,7 +1231,7 @@
              <item>
               <widget class="QStackedWidget" name="save_space">
                <property name="currentIndex">
-                <number>1</number>
+                <number>2</number>
                </property>
                <widget class="QWidget" name="add_space">
                 <layout class="QVBoxLayout" name="verticalLayout_9">
@@ -1460,19 +1454,6 @@
                <widget class="QWidget" name="welcome_space">
                 <layout class="QVBoxLayout" name="verticalLayout_8">
                  <item>
-                  <spacer name="verticalSpacer_14">
-                   <property name="orientation">
-                    <enum>Qt::Orientation::Vertical</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>40</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
                   <widget class="APushButton" name="btn_add_space">
                    <property name="font">
                     <font>
@@ -1521,6 +1502,48 @@
                     </size>
                    </property>
                   </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="l_title_setting_space_main">
+                   <property name="font">
+                    <font>
+                     <pointsize>17</pointsize>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Espace de Travail principale</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="AFrame" name="f_main_workspace">
+                   <property name="frameShape">
+                    <enum>QFrame::Shape::StyledPanel</enum>
+                   </property>
+                   <property name="frameShadow">
+                    <enum>QFrame::Shadow::Raised</enum>
+                   </property>
+                   <layout class="QHBoxLayout" name="horizontalLayout_16">
+                    <item>
+                     <widget class="AComboBox" name="list_space_setting"/>
+                    </item>
+                    <item>
+                     <widget class="APushButton" name="btn_valide_setting_define_main_space">
+                      <property name="font">
+                       <font>
+                        <pointsize>14</pointsize>
+                       </font>
+                      </property>
+                      <property name="text">
+                       <string>Valider</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
                  </item>
                 </layout>
                </widget>
@@ -1571,7 +1594,7 @@
               <widget class="QLabel" name="label_setting_liste_space">
                <property name="minimumSize">
                 <size>
-                 <width>250</width>
+                 <width>350</width>
                  <height>0</height>
                 </size>
                </property>
@@ -1579,7 +1602,7 @@
                 <string>TextLabel</string>
                </property>
                <property name="wordWrap">
-                <bool>true</bool>
+                <bool>false</bool>
                </property>
               </widget>
              </item>
