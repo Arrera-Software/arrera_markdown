@@ -135,13 +135,11 @@ void MarkdownHighlighter::setupRules()
     QTextCharFormat linkFormat;
     linkFormat.setForeground(linkFg);
     linkFormat.setFontUnderline(true);
-    QTextCharFormat urlMutedFormat;
-    urlMutedFormat.setForeground(fenceFg);
     rule.pattern = QRegularExpression("(\\[)([^\\]]+)(\\]\\([^)]+\\))");
     rule.capturingGroupFormats.clear();
-    rule.capturingGroupFormats.insert(1, urlMutedFormat);
+    rule.capturingGroupFormats.insert(1, transparentFormat);
     rule.capturingGroupFormats.insert(2, linkFormat);
-    rule.capturingGroupFormats.insert(3, urlMutedFormat);
+    rule.capturingGroupFormats.insert(3, transparentFormat);
     rules.append(rule);
 
     // Images ![alt](url)
@@ -203,8 +201,7 @@ void MarkdownHighlighter::setupRules()
     rules.append(rule);
 
     QTextCharFormat checkboxFormat;
-    checkboxFormat.setForeground(checkFg);
-    checkboxFormat.setFontWeight(QFont::Bold);
+    checkboxFormat.setForeground(Qt::transparent);
     rule.pattern = QRegularExpression("^\\s*[-*+]\\s\\[[ xX]\\]");
     rule.capturingGroupFormats.clear();
     rule.capturingGroupFormats.insert(0, checkboxFormat);

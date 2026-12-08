@@ -2,6 +2,7 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QDesktopServices>
 #include <QPalette>
 #include <QRegularExpression>
 #include <QScrollBar>
@@ -13,6 +14,8 @@
 #include <QTextTableCell>
 #include <QTextTableFormat>
 #include <QTimer>
+#include <QToolTip>
+#include <QUrl>
 
 namespace {
 bool isBlockLine(const QString &line)
@@ -60,10 +63,12 @@ MarkdownEditor::MarkdownEditor(QWidget *parent)
     setAcceptRichText(false);
     highlighter = new MarkdownHighlighter(this->document());
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    viewport()->setMouseTracking(true);
 
     connect(this, &QTextEdit::textChanged, this, &MarkdownEditor::updateCodeBlockSelections);
     connect(this, &QTextEdit::cursorPositionChanged, this, &MarkdownEditor::updateCodeBlockSelections);
     connect(verticalScrollBar(), &QScrollBar::valueChanged, this, &MarkdownEditor::updateCopyButtons);
+    connect(verticalScrollBar(), &QScrollBar::valueChanged, this, &MarkdownEditor::updateTaskCheckboxes);
     updateCodeBlockSelections();
 }
 
@@ -82,6 +87,105 @@ void MarkdownEditor::resizeEvent(QResizeEvent *event)
 {
     QTextEdit::resizeEvent(event);
     updateCopyButtons();
+    updateTaskCheckboxes();
+}
+
+QString MarkdownEditor::linkAtPosition(const QPoint &pos) const
+{
+    const QTextCursor cursor = cursorForPosition(pos);
+    const QTextBlock block = cursor.block();
+    if (!block.isValid()) {
+        return QString();
+    }
+
+    const QString text = block.text();
+    static const QRegularExpression linkRegex("\\[([^\\]]+)\\]\\(([^)]+)\\)");
+    QRegularExpressionMatchIterator it = linkRegex.globalMatch(text);
+    const int blockPos = block.position();
+
+    while (it.hasNext()) {
+        const QRegularExpressionMatch match = it.next();
+        QTextCursor startCur(document());
+        startCur.setPosition(blockPos + match.capturedStart(1));
+        QTextCursor endCur(document());
+        endCur.setPosition(blockPos + match.capturedEnd(1));
+
+        const QRect startRect = cursorRect(startCur);
+        const QRect endRect = cursorRect(endCur);
+
+        if (startRect.top() == endRect.top()) {
+            const QRect linkRect(startRect.left(), startRect.top(),
+                                 endRect.right() - startRect.left(), startRect.height());
+            if (linkRect.contains(pos)) {
+                return match.captured(2).trimmed();
+            }
+        } else if (pos.y() >= startRect.top() && pos.y() <= endRect.bottom()) {
+            const int posInBlock = cursor.positionInBlock();
+            if (posInBlock >= match.capturedStart(1) && posInBlock <= match.capturedEnd(1)) {
+                return match.captured(2).trimmed();
+            }
+        }
+    }
+
+    return QString();
+}
+
+void MarkdownEditor::updateLinkCursor(const QPoint &pos, Qt::KeyboardModifiers modifiers)
+{
+    const QString url = linkAtPosition(pos);
+    if (!url.isEmpty() && (modifiers & Qt::ControlModifier)) {
+        viewport()->setCursor(Qt::PointingHandCursor);
+    } else {
+        viewport()->setCursor(Qt::IBeamCursor);
+    }
+}
+
+void MarkdownEditor::mouseMoveEvent(QMouseEvent *event)
+{
+    const QString url = linkAtPosition(event->pos());
+    if (!url.isEmpty()) {
+#ifdef Q_OS_APPLE
+        const QString hint = tr("Cmd + clic pour ouvrir");
+#else
+        const QString hint = tr("Ctrl + clic pour ouvrir");
+#endif
+        QToolTip::showText(event->globalPosition().toPoint(), url + "\n" + hint, viewport());
+    } else {
+        QToolTip::hideText();
+    }
+
+    updateLinkCursor(event->pos(), event->modifiers());
+    QTextEdit::mouseMoveEvent(event);
+}
+
+void MarkdownEditor::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton && (event->modifiers() & Qt::ControlModifier)) {
+        const QString url = linkAtPosition(event->pos());
+        if (!url.isEmpty()) {
+            QDesktopServices::openUrl(QUrl::fromUserInput(url));
+            event->accept();
+            return;
+        }
+    }
+
+    QTextEdit::mousePressEvent(event);
+}
+
+void MarkdownEditor::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Control) {
+        updateLinkCursor(viewport()->mapFromGlobal(QCursor::pos()), event->modifiers());
+    }
+    QTextEdit::keyPressEvent(event);
+}
+
+void MarkdownEditor::keyReleaseEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Control) {
+        updateLinkCursor(viewport()->mapFromGlobal(QCursor::pos()), event->modifiers());
+    }
+    QTextEdit::keyReleaseEvent(event);
 }
 
 void MarkdownEditor::updateCodeBlockSelections()
@@ -111,6 +215,7 @@ void MarkdownEditor::updateCodeBlockSelections()
 
     setExtraSelections(selections);
     updateCopyButtons();
+    updateTaskCheckboxes();
 }
 
 void MarkdownEditor::updateCopyButtons()
@@ -413,6 +518,95 @@ QString MarkdownEditor::toMarkdownContent() const
     }
 
     return outLines.join('\n');
+}
+
+void MarkdownEditor::updateTaskCheckboxes()
+{
+    const bool isDark = QApplication::palette().color(QPalette::Window).lightness() < 128;
+    const QString checkStyle = isDark
+        ? QStringLiteral(
+              "QPushButton { background-color: #1f242c; border: 2px solid #58a6ff; border-radius: 4px; color: #ffffff; font-weight: bold; font-size: 13px; padding: 0px; }"
+              "QPushButton:hover { border-color: #79c0ff; }"
+              "QPushButton:checked { background-color: #58a6ff; border-color: #58a6ff; color: #ffffff; }")
+        : QStringLiteral(
+              "QPushButton { background-color: #ffffff; border: 2px solid #0969da; border-radius: 4px; color: #ffffff; font-weight: bold; font-size: 13px; padding: 0px; }"
+              "QPushButton:hover { border-color: #0550ae; }"
+              "QPushButton:checked { background-color: #0969da; border-color: #0969da; color: #ffffff; }");
+
+    static const QRegularExpression taskRegex("^(\\s*)([-*+]\\s\\[([ xX])\\])");
+    int usedCount = 0;
+    const int vpHeight = viewport()->height();
+
+    QTextBlock block = document()->begin();
+    while (block.isValid()) {
+        const int state = block.userState();
+        if (state != 1 && state != 2) {
+            const QRegularExpressionMatch match = taskRegex.match(block.text());
+            if (match.hasMatch()) {
+                QTextCursor startCur(document());
+                startCur.setPosition(block.position() + match.capturedStart(2));
+                QTextCursor endCur(document());
+                endCur.setPosition(block.position() + match.capturedEnd(2));
+
+                const QRect startRect = cursorRect(startCur);
+                const QRect endRect = cursorRect(endCur);
+
+                if (startRect.bottom() >= 0 && startRect.top() <= vpHeight) {
+                    QPushButton *cb = nullptr;
+                    if (usedCount < taskCheckboxes.size()) {
+                        cb = taskCheckboxes[usedCount];
+                    } else {
+                        cb = new QPushButton(viewport());
+                        cb->setCheckable(true);
+                        cb->setCursor(Qt::PointingHandCursor);
+                        cb->setFocusPolicy(Qt::NoFocus);
+                        connect(cb, &QPushButton::clicked, this, [this, cb](bool checked) {
+                            toggleTaskCheckboxAt(cb->property("blockNumber").toInt(), checked);
+                        });
+                        taskCheckboxes.append(cb);
+                    }
+
+                    const bool isChecked = (match.captured(3).compare("x", Qt::CaseInsensitive) == 0);
+                    const int boxSize = qBound(16, startRect.height() - 6, 22);
+                    const int spanWidth = qMax(boxSize, endRect.right() - startRect.left());
+                    const int x = startRect.left() + (spanWidth - boxSize) / 2;
+                    const int y = startRect.top() + (startRect.height() - boxSize) / 2;
+
+                    cb->setProperty("blockNumber", block.blockNumber());
+                    cb->setChecked(isChecked);
+                    cb->setText(isChecked ? QStringLiteral("✓") : QString());
+                    cb->setStyleSheet(checkStyle);
+                    cb->setGeometry(x, y, boxSize, boxSize);
+                    cb->show();
+                    ++usedCount;
+                }
+            }
+        }
+        block = block.next();
+    }
+
+    for (int i = usedCount; i < taskCheckboxes.size(); ++i) {
+        taskCheckboxes[i]->hide();
+    }
+}
+
+void MarkdownEditor::toggleTaskCheckboxAt(int blockNumber, bool checked)
+{
+    const QTextBlock block = document()->findBlockByNumber(blockNumber);
+    if (!block.isValid()) {
+        return;
+    }
+
+    static const QRegularExpression taskRegex("^(\\s*[-*+]\\s\\[)([ xX])(\\])");
+    const QRegularExpressionMatch match = taskRegex.match(block.text());
+    if (!match.hasMatch()) {
+        return;
+    }
+
+    QTextCursor cursor(document());
+    cursor.setPosition(block.position() + match.capturedStart(2));
+    cursor.setPosition(block.position() + match.capturedEnd(2), QTextCursor::KeepAnchor);
+    cursor.insertText(checked ? QStringLiteral("x") : QStringLiteral(" "));
 }
 
 QString MarkdownEditor::getHtmlContent() const
