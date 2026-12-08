@@ -3,7 +3,6 @@
 
 #include <QMainWindow>
 #include <QPixmap>
-#include <QQmlContext>
 #include <QDesktopServices>
 #include <QUrl>
 #include <QMessageBox>
@@ -55,20 +54,18 @@ public:
     gui_markdown(QWidget *parent = nullptr);
     ~gui_markdown();
 
-    Q_INVOKABLE void open_web_page(QString p);
+    void open_web_page(QString p);
+
+    void change_page_setting_space(int n);
 
 
-    Q_INVOKABLE void change_page_editor(int n);
-    Q_INVOKABLE void change_page_setting_space(int n);
+    void insert_one_text(QString chars);
+    void insert_table();
 
+    void print_document();
+    void export_document();
 
-    Q_INVOKABLE void insert_one_text(QString chars);
-    Q_INVOKABLE void insert_table();
-
-    Q_INVOKABLE void print_document();
-    Q_INVOKABLE void export_document();
-
-    Q_INVOKABLE void action_clicked_template(QString file);
+    void action_clicked_template(QString file);
 
     // Fontion des parametre
 
@@ -77,7 +74,7 @@ public:
     bool create_markdown_document(QString templates=nullptr);
 
     // Methode de la correction
-    Q_INVOKABLE void correction_text();
+    void correction_text();
 public slots:
     void on_btn_new_clicked();
     void on_btn_open_clicked();
@@ -146,7 +143,7 @@ private:
     bool file_conf_just_created;
     int index_main,index_about,index_setting,index_editor;
     int index_setting_space_welcome,index_setting_add_space,index_setting_del_space;
-    int index_welcome_add,index_welcome_space,index_welcome_template;
+    int index_welcome_space,index_welcome_template;
     QString filename;
     QTimer *auto_save_timer;
 private :// Methode

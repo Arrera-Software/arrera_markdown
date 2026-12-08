@@ -25,18 +25,11 @@ find_package(Qt6 REQUIRED COMPONENTS
     Gui
     Network
     PrintSupport
-    Qml
-    Quick
-    QuickControls2
-    QuickWidgets
     WebSockets
     Widgets
 )
 
 qt_standard_project_setup()
-if(COMMAND qt_policy AND Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
-    qt_policy(SET QTP0004 NEW)
-endif()
 
 qt_add_executable(arrera_markdown WIN32 MACOSX_BUNDLE
     editor/markdowneditor.cpp editor/markdowneditor.h
@@ -53,39 +46,6 @@ qt_add_executable(arrera_markdown WIN32 MACOSX_BUNDLE
     updater/ctigerdemon.cpp updater/ctigerdemon.h
 )
 
-set(qml_files
-    asset/widget/welcome_gui.qml
-    asset/widget/about_btn.qml
-    asset/widget/welcome_space_setting.qml
-    asset/widget/editor_menu_one.qml
-    asset/widget/editor_menu_two.qml
-    asset/widget/add_space_setting.qml
-    asset/widget/del_space_setting.qml
-    asset/widget/setting_center_page.qml
-    asset/widget/welcome_add.qml
-    asset/widget/welcome_view_template.qml
-    asset/widget/editor_menu_three.qml
-)
-foreach(qml_file IN LISTS qml_files)
-    get_filename_component(qml_name "${qml_file}" NAME)
-    set_source_files_properties("${qml_file}" PROPERTIES
-        QT_RESOURCE_ALIAS "widget/${qml_name}"
-    )
-endforeach()
-
-qt_add_qml_module(arrera_markdown
-    URI arrera_markdown
-    VERSION ${PROJECT_VERSION}
-    QML_FILES ${qml_files}
-    RESOURCE_PREFIX /qml
-    NO_RESOURCE_TARGET_PATH
-)
-
-# Avoid collision between executable name and QML module directory (QTBUG-98568).
-if(NOT WIN32 AND NOT APPLE)
-    set_property(TARGET arrera_markdown PROPERTY OUTPUT_NAME arrera_markdown_app)
-endif()
-
 if(APPLE)
     set(MACOSX_BUNDLE_ICON_FILE arrera_markdown.icns)
     set_source_files_properties(asset/arrera_markdown.icns PROPERTIES
@@ -101,10 +61,6 @@ target_link_libraries(arrera_markdown PRIVATE
     Qt::Gui
     Qt::Network
     Qt::PrintSupport
-    Qt::Qml
-    Qt::Quick
-    Qt::QuickControls2
-    Qt::QuickWidgets
     Qt::WebSockets
     Qt::Widgets
     Arrera::Qt
@@ -205,10 +161,9 @@ install(TARGETS arrera_markdown
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
-qt_generate_deploy_qml_app_script(
+qt_generate_deploy_app_script(
     TARGET arrera_markdown
     OUTPUT_SCRIPT deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
-    DEPLOY_USER_QML_MODULES_ON_UNSUPPORTED_PLATFORM
 )
 install(SCRIPT ${deploy_script})

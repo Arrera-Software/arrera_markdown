@@ -14,14 +14,6 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
     ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
 
-    file_conf_just_created = setting_conf.getFileCreated();
-
-    if (file_conf_just_created){
-        ui->arrera_hub->setCurrentIndex(index_setting);
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_add);
-    }
-
     // Mise en place du theme
     theme.loadThemeFromJson(":/theme/theme/theme_bleu_blanc.json");
 
@@ -34,55 +26,19 @@ gui_markdown::gui_markdown(QWidget *parent)
     index_setting_add_space = ui->save_space->indexOf(ui->add_space);
     index_setting_del_space = ui->save_space->indexOf(ui->suppr_space);
 
-    //index_welcome_add = ui->welcome_arrera_hub->indexOf(ui->add_welcome);
     index_welcome_space = ui->welcome_arrera_hub->indexOf(ui->space_welcome);
     index_welcome_template = ui->welcome_arrera_hub->indexOf(ui->template_welcome);
 
-    ui->arrera_hub->setCurrentIndex(index_main);
+    file_conf_just_created = setting_conf.getFileCreated();
 
+    if (file_conf_just_created){
+        ui->arrera_hub->setCurrentIndex(index_setting);
+        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+    } else {
+        ui->arrera_hub->setCurrentIndex(index_main);
+    }
 
-    //ui->main_quick_widget->rootContext()->setContextProperty("main", this);
-    //ui->about_qwidget_setting->rootContext()->setContextProperty("main", this);
-
-    //ui->qwidget_space_welcome->rootContext()->setContextProperty("main", this);
-    //ui->qwidget_space_add->rootContext()->setContextProperty("main", this);
-    //ui->qwidget_space_del->rootContext()->setContextProperty("main", this);
-    //ui->qwidget_setting->rootContext()->setContextProperty("main", this);
-    //ui->qwidget_add_welcome->rootContext()->setContextProperty("main", this);
-
-    //ui->qwidget_menu_editor->rootContext()->setContextProperty("main", this);
-
-    //ui->main_quick_widget->setClearColor(Qt::transparent);
-    //ui->main_quick_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    //ui->about_qwidget_setting->setClearColor(Qt::transparent);
-    //ui->about_qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    //ui->qwidget_space_welcome->setClearColor(Qt::transparent);
-    //ui->qwidget_space_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    //ui->qwidget_space_add->setClearColor(Qt::transparent);
-    //ui->qwidget_space_add->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    //ui->qwidget_space_del->setClearColor(Qt::transparent);
-    //ui->qwidget_space_del->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    //ui->qwidget_setting->setClearColor(Qt::transparent);
-    //ui->qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    /*ui->qwidget_add_welcome->setClearColor(Qt::transparent);
-    ui->qwidget_add_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);*/
-
-    //ui->qwidget_menu_editor->setClearColor(Qt::transparent);
-    //ui->qwidget_menu_editor->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    /*ui->qwidget_view_template->rootContext()->setContextProperty("osTemplatePath",
-                                                                 QUrl::fromLocalFile(
-                                                                     template_manager.get_template_folder()));
-
-    ui->qwidget_view_template->setSource(QUrl(QStringLiteral("qrc:/qml/widget/welcome_view_template.qml")));
-    ui->qwidget_view_template->setResizeMode(QQuickWidget::SizeRootObjectToView);
-    ui->qwidget_view_template->rootContext()->setContextProperty("main", this);*/
     update_list_templates();
 
     #ifdef Q_OS_MAC
@@ -101,7 +57,11 @@ gui_markdown::gui_markdown(QWidget *parent)
     #endif
 
     update_list_workspace_welcome();
-    ui->welcome_arrera_hub->setCurrentIndex(index_welcome_add);
+    if (setting_conf.getSectionKeys("workspace").isEmpty()){
+        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+    } else {
+        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_space);
+    }
 
     model = new QFileSystemModel(this);
 
@@ -202,7 +162,7 @@ void gui_markdown::on_btn_space_clicked(){
     update_list_workspace_welcome();
 
     if (w.isEmpty()){
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_add);
+        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
     }else{
         ui->welcome_arrera_hub->setCurrentIndex(index_welcome_space);
     }
@@ -215,7 +175,6 @@ void gui_markdown::on_btn_template_clicked(){
 void gui_markdown::on_btn_new_clicked(){
     create_ui.setListTemplate(template_manager.get_list_template());
     create_ui.view_normal(true);
-    change_page_editor(1);
 }
 
 void gui_markdown::on_btn_back_wellcome_setting_clicked(){
@@ -232,29 +191,6 @@ void gui_markdown::on_btn_setting_clicked(){
     ui->save_space->setCurrentIndex(index_setting_space_welcome);
     ui->entry_name_space->clear();
     update_label_view_space();
-}
-
-void gui_markdown::change_page_editor(int n){
-    QString file;
-
-    switch (n){
-    case 1:
-        file = "qrc:/qml/widget/editor_menu_one.qml";
-        break;
-    case 2:
-        file = "qrc:/qml/widget/editor_menu_two.qml";
-        break;
-    case 3:
-        file = "qrc:/qml/widget/editor_menu_three.qml";
-        break;
-    default:
-        file = "qrc:/qml/widget/editor_menu_one.qml";
-        break;
-    }
-
-    /*QMetaObject::invokeMethod(ui->qwidget_menu_editor, [=](){
-        ui->qwidget_menu_editor->setSource(QUrl(file));
-    }, Qt::QueuedConnection);*/
 }
 
 void gui_markdown::change_page_setting_space(int n){
@@ -493,7 +429,7 @@ void gui_markdown::on_btn_add_space_validate_clicked(){
     if (name.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
                               "Imposible d'ajouter un espace de travail sans nom");
-        change_page_editor(1);
+        change_page_setting_space(1);
         return;
     }
 

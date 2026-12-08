@@ -2,10 +2,6 @@
 
 #include <QApplication>
 
-#include <QGuiApplication>
-#include <QQmlApplicationEngine>
-#include <QQuickStyle>
-
 int main(int argc, char *argv[])
 {
     #ifdef Q_OS_LINUX
@@ -13,8 +9,6 @@ int main(int argc, char *argv[])
 
         qputenv("QT_QPA_PLATFORMTHEME", "xdgdesktopportal");
     #endif
-
-    QQuickStyle::setStyle("Material");
 
     QApplication a(argc, argv);
     gui_markdown w;
