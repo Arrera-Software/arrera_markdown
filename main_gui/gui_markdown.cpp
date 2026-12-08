@@ -5,8 +5,8 @@
 gui_markdown::gui_markdown(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::gui_markdown),setting_conf("arrera_markdown"),create_ui(setting_conf,this),
-    orthographe_ui(this),template_manager(setting_conf),table_ui(this),
-    export_ui(this),theme(this),update_demon("markdown",VERSION,this),
+    orthographe_ui(this),template_manager(setting_conf),
+    theme(this),update_demon("markdown",VERSION,this),
     link_assistant("arrera_markdown",this)
 {
     ui->setupUi(this);
@@ -84,14 +84,6 @@ gui_markdown::gui_markdown(QWidget *parent)
             this, &gui_markdown::open_file_with_tree_view);
     connect(ui->tree_view_file_space, &QTreeView::customContextMenuRequested,
             this, &gui_markdown::tree_view_context_menu);
-
-    // Partie insert table
-    connect(&table_ui, &gui_add_table::create_table,
-            this, &gui_markdown::on_insert_table);
-
-    // Partie export
-    connect(&export_ui, &gui_export::export_document,
-            this, &gui_markdown::on_export_document);
 
     // Connect de la partie update
     ui->about_label_version->setText(update_demon.get_version());
@@ -268,10 +260,6 @@ void gui_markdown::insert_one_text(QString chars){
     }
 }
 
-void gui_markdown::insert_table(){
-    table_ui.show();
-}
-
 void gui_markdown::print_document(){
     QString content = ui->view_document->getHtmlContent();
 
@@ -287,10 +275,6 @@ void gui_markdown::print_document(){
 
     browser->print(&printer);
     delete browser;
-}
-
-void gui_markdown::export_document(){
-    export_ui.show();
 }
 
 void gui_markdown::action_clicked_template(QString file){

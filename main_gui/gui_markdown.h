@@ -17,8 +17,6 @@
 #include <QFileDialog>
 #include <QSaveFile>
 #include "main_gui/gui_create.h"
-#include "main_gui/gui_add_table.h"
-#include "main_gui/gui_export.h"
 #include "main_gui/gui_check_orthographe.h"
 #include "librairy/manage_template.h"
 #include "librairy/csocketclient.h"
@@ -60,10 +58,8 @@ public:
 
 
     void insert_one_text(QString chars);
-    void insert_table();
 
     void print_document();
-    void export_document();
 
     void action_clicked_template(QString file);
 
@@ -129,8 +125,6 @@ private:
     Arrera_Theme theme;
     // Interface
     gui_create create_ui;
-    gui_add_table table_ui;
-    gui_export export_ui;
     gui_check_orthographe orthographe_ui;
     // Mise a  jour
     CTigerDemon update_demon;
