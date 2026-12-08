@@ -222,7 +222,7 @@ void gui_markdown::on_btn_open_clicked(){
         this,
         tr("Sélectionner un fichier Arrera Markdown"),
         QDir::homePath(),
-        tr("Fichiers AMD (*.amd)")
+        tr("Documents Markdown (*.amd *.md);;Fichiers AMD (*.amd);;Fichiers Markdown (*.md)")
         );
 
     if (file.isEmpty()){
@@ -560,7 +560,7 @@ void gui_markdown::update_tree_welcome(){
         QMessageBox::critical(this,"Arrera Markdown","Erreur");
     }else {
         model->setRootPath(directory);
-        model->setNameFilters(QStringList() << "*.amd");
+        model->setNameFilters(QStringList() << "*.amd" << "*.md");
         model->setNameFilterDisables(false);
         model->setFilter(QDir::Files | QDir::AllDirs | QDir::NoDotAndDotDot);
 
