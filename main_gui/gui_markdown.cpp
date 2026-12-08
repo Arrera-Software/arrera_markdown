@@ -187,7 +187,7 @@ void gui_markdown::change_page_setting_space(int n){
 
         if (list_workspace.isEmpty()){
             QMessageBox::information(this, "Arrera Markdown",
-                                     "Il n'y a pas d'espace de travail enregistrer");
+                                     "Il n'y a pas d'espace de travail enregistré");
             ui->save_space->setCurrentWidget(ui->welcome_space);
             break;
         }
@@ -211,7 +211,7 @@ void gui_markdown::on_btn_del_space_clicked() {
 
     if (list_workspace.isEmpty()){
         QMessageBox::information(this, "Arrera Markdown",
-                                 "Il n'y a pas d'espace de travail enregistrer");
+                                 "Il n'y a pas d'espace de travail enregistré");
         ui->save_space->setCurrentWidget(ui->welcome_space);
     }
 
@@ -230,7 +230,7 @@ void gui_markdown::on_btn_open_clicked(){
 
     if (file.isEmpty()){
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Aucun fichier selectionner");
+                                 "Aucun fichier sélectionné");
         return;
     }
 
@@ -289,7 +289,7 @@ void gui_markdown::on_btn_valide_setting_define_main_space_clicked() {
     if (spaces.contains(space)) {
         if (setting_conf.setValeur("main_workspace","workspace",space)) {
             QMessageBox::information(this,"Espace de travail",""
-                                                              "Espace de travailler principal enregistrer");
+                                                              "Espace de travail principal enregistré");
         }
     }
 
@@ -333,11 +333,11 @@ void gui_markdown::on_btn_save_clicked() {
     if (save_document()) {
         QMessageBox::information(this,
             "Sauvegarde",
-            "Sauvegarder avec succes");
+            "Sauvegardé avec succès");
     }else {
         QMessageBox::information(this,
             "Sauvegarde",
-            "Probleme durant la sauvegarde");
+            "Problème durant la sauvegarde");
     }
 }
 
@@ -413,8 +413,38 @@ void gui_markdown::on_btn_insert_tableau_clicked() {
     ui->spin_nb_colone->setValue(1);
 }
 
+void gui_markdown::on_btn_insert_intenet_link_clicked() {
+    QString name = ui->e_internet_name->text();
+    QString link = ui->e_internet_link->text();
+
+    ui->e_internet_name->clear();
+    ui->e_internet_link->clear();
+
+    if (name.isEmpty() || link.isEmpty()) {
+        return;
+    }
+
+    insert_one_text("["+name+"]("+link+")\n");
+}
+
+void gui_markdown::on_btn_insert_liste_puce_clicked() {
+    insert_one_text("- Liste\n- Liste\n");
+}
+
+void gui_markdown::on_btn_insert_case_cocher_clicked() {
+    insert_one_text("- [ ] Case\n- [ ] Case\n");
+}
+
+void gui_markdown::on_btn_insert_liste_num_clicked() {
+    insert_one_text("1. Liste\n2. Liste\n");
+}
+
+void gui_markdown::on_btn_insert_citation_clicked() {
+    insert_one_text("> Citation\n");
+}
+
 void gui_markdown::on_btn_insert_code_clicked() {
-    insert_one_text("`");
+    insert_one_text("```\n\n```");
 }
 
 void gui_markdown::on_btn_insert_ligne_clicked() {
@@ -436,7 +466,7 @@ void gui_markdown::on_btn_add_space_validate_clicked(){
 
     if (name.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Imposible d'ajouter un espace de travail sans nom");
+                              "Impossible d'ajouter un espace de travail sans nom");
         change_page_setting_space(1);
         return;
     }
@@ -450,20 +480,20 @@ void gui_markdown::on_btn_add_space_validate_clicked(){
 
     if (dir.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Aucun dossier selectionner");
+                              "Aucun dossier sélectionné");
         change_page_setting_space(1);
         return;
     }
 
     if (setting_conf.setValeur("workspace",name,dir)){
         QMessageBox::information(this, "Arrera Markdown",
-                                 "L'espace "+name+" a bien ete ajouter");
+                                 "L'espace "+name+" a bien été ajouté");
         change_page_setting_space(1);
         update_label_view_space();
         return;
     }else{
         QMessageBox::critical(this,"Arrera Markdown",
-                              "L'espace n'a pas pu etre rajouter");
+                              "L'espace n'a pas pu être ajouté");
         change_page_setting_space(1);
         return;
     }
@@ -481,7 +511,7 @@ void gui_markdown::update_label_view_space(){
     QStringList space = setting_conf.getSectionKeys("workspace");
 
     if (space.isEmpty()){
-        ui->label_setting_liste_space->setText("Pas d'espace de travail enregister");
+        ui->label_setting_liste_space->setText("Pas d'espace de travail enregistré");
         ui->f_main_workspace->hide();
         return;
     }
@@ -550,7 +580,7 @@ void gui_markdown::on_btn_del_space_validate_clicked(){
 
     if (valeur.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Une erreur c'est produite");
+                              "Une erreur s'est produite");
         return;
     }
 
@@ -559,10 +589,10 @@ void gui_markdown::on_btn_del_space_validate_clicked(){
             setting_conf.supprValeur("main_workspace", "workspace");
         }
         QMessageBox::information(this, "Arrera Markdown",
-                                 "L'espace "+valeur+" a bien ete supprimer");
+                                 "L'espace "+valeur+" a bien été supprimé");
     }else{
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Imposible de supprimer l'espace");
+                              "Impossible de supprimer l'espace");
     }
 
     ui->save_space->setCurrentWidget(ui->welcome_space);
@@ -599,7 +629,7 @@ void gui_markdown::open_document_with_path(QString file){
 
     if (!file_open.exists()){
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Le fichier existe pas");
+                                 "Le fichier n'existe pas");
         return;
     }
 
@@ -622,7 +652,7 @@ void gui_markdown::open_document_with_path(QString file){
         return;
     }else {
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Une erreur c'est produite");
+                                 "Une erreur s'est produite");
         file_open.close();
         return;
     }
@@ -633,7 +663,7 @@ bool gui_markdown::create_markdown_document(QString templates){
     QFile file(filename);
 
     if (file.exists()) {
-        QMessageBox::information(this,"Arrera Markdown","Le fichier existe deja");
+        QMessageBox::information(this,"Arrera Markdown","Le fichier existe déjà");
         return false;
     }else{
         if (templates.isEmpty()){
@@ -678,7 +708,7 @@ bool gui_markdown::create_markdown_document(QString templates){
 
             }else{
                 QMessageBox::information(this,"Arrera Markdown",
-                                         "Une erreur c'est produite a l'ouverture du fichier de template");
+                                         "Une erreur s'est produite à l'ouverture du fichier de template");
                 return false;
             }
         }

@@ -22,7 +22,7 @@
     <item>
      <widget class="QStackedWidget" name="arrera_hub">
       <property name="currentIndex">
-       <number>2</number>
+       <number>1</number>
       </property>
       <widget class="QWidget" name="main">
        <layout class="QVBoxLayout" name="verticalLayout_15">
@@ -627,7 +627,7 @@
         <item>
          <widget class="ATabWidget" name="tabs_editor">
           <property name="currentIndex">
-           <number>2</number>
+           <number>3</number>
           </property>
           <widget class="QWidget" name="style_text_tab">
            <attribute name="title">
@@ -861,7 +861,7 @@
           </widget>
           <widget class="QWidget" name="insertion_tab">
            <attribute name="title">
-            <string>Inserer</string>
+            <string>Insérer</string>
            </attribute>
            <layout class="QVBoxLayout" name="verticalLayout_17">
             <item>
@@ -894,59 +894,7 @@
              </spacer>
             </item>
             <item>
-             <widget class="ALabel" name="l_title_tableau">
-              <property name="font">
-               <font>
-                <pointsize>17</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Tableau</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <layout class="QHBoxLayout" name="horizontalLayout_13">
-              <item>
-               <widget class="QLabel" name="l_colone">
-                <property name="text">
-                 <string>Colones : </string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="ASpinBox" name="spin_nb_colone"/>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <layout class="QHBoxLayout" name="horizontalLayout_14">
-              <item>
-               <widget class="QLabel" name="l_ligne">
-                <property name="text">
-                 <string>Lignes :</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="ASpinBox" name="spin_nb_ligne"/>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <widget class="APushButton" name="btn_insert_tableau">
-              <property name="font">
-               <font>
-                <pointsize>15</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Inserer le tableau</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <spacer name="verticalSpacer_29">
+             <spacer name="verticalSpacer_14">
               <property name="orientation">
                <enum>Qt::Orientation::Vertical</enum>
               </property>
@@ -966,7 +914,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Inserer une ligne de code</string>
+               <string>Insérer du code</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -975,7 +923,7 @@
              </widget>
             </item>
             <item>
-             <spacer name="verticalSpacer_28">
+             <spacer name="verticalSpacer_27">
               <property name="orientation">
                <enum>Qt::Orientation::Vertical</enum>
               </property>
@@ -995,7 +943,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Inserer ligne horizontal</string>
+               <string>Insérer une ligne horizontale</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -1004,7 +952,7 @@
              </widget>
             </item>
             <item>
-             <spacer name="verticalSpacer_27">
+             <spacer name="verticalSpacer_28">
               <property name="orientation">
                <enum>Qt::Orientation::Vertical</enum>
               </property>
@@ -1015,6 +963,310 @@
                </size>
               </property>
              </spacer>
+            </item>
+            <item>
+             <widget class="APushButton" name="btn_insert_liste_puce">
+              <property name="font">
+               <font>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insérer une liste à puces</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_29">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="APushButton" name="btn_insert_case_cocher">
+              <property name="font">
+               <font>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insérer une case à cocher</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_32">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="APushButton" name="btn_insert_liste_num">
+              <property name="font">
+               <font>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insérer une liste numérotée</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_33">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="APushButton" name="btn_insert_citation">
+              <property name="font">
+               <font>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insérer une citation</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_34">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tableau_insert">
+           <attribute name="title">
+            <string>Tableau</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_21">
+            <item>
+             <widget class="ALabel" name="l_title_tableau">
+              <property name="font">
+               <font>
+                <pointsize>20</pointsize>
+                <bold>true</bold>
+               </font>
+              </property>
+              <property name="text">
+               <string>Tableau</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_38">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_14">
+              <item>
+               <widget class="QLabel" name="l_ligne">
+                <property name="text">
+                 <string>Lignes :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ASpinBox" name="spin_nb_ligne"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_37">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_13">
+              <item>
+               <widget class="QLabel" name="l_colone">
+                <property name="text">
+                 <string>Colonnes : </string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ASpinBox" name="spin_nb_colone"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_36">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="APushButton" name="btn_insert_tableau">
+              <property name="font">
+               <font>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insérer un tableau</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="insert_link">
+           <attribute name="title">
+            <string>Lien</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_22">
+            <item>
+             <widget class="ALabel" name="l_insert_web">
+              <property name="font">
+               <font>
+                <pointsize>20</pointsize>
+                <bold>true</bold>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insertion d'un lien internet</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_35">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_19">
+              <item>
+               <widget class="ALabel" name="l_title_name_link">
+                <property name="text">
+                 <string>Nom :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="e_internet_name"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_40">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_20">
+              <item>
+               <widget class="ALabel" name="l_web_link">
+                <property name="text">
+                 <string>Lien internet :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="e_internet_link"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_39">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="APushButton" name="btn_insert_intenet_link">
+              <property name="font">
+               <font>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Insérer un lien internet</string>
+              </property>
+             </widget>
             </item>
            </layout>
           </widget>
@@ -1114,7 +1366,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Exporter en markdown</string>
+               <string>Exporter en Markdown</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -1181,7 +1433,7 @@
            </font>
           </property>
           <property name="text">
-           <string>Arrera Markdown Paramètre</string>
+           <string>Arrera Markdown — Paramètres</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -1511,7 +1763,7 @@
                     </font>
                    </property>
                    <property name="text">
-                    <string>Espace de Travail principale</string>
+                    <string>Espace de travail principal</string>
                    </property>
                    <property name="alignment">
                     <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -1570,7 +1822,7 @@
                 </font>
                </property>
                <property name="text">
-                <string>Espace enregistrer</string>
+                <string>Espaces enregistrés</string>
                </property>
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -1902,7 +2154,7 @@
              <item>
               <widget class="APushButton" name="btn_about_update">
                <property name="text">
-                <string>Mise a jour</string>
+                <string>Mise à jour</string>
                </property>
               </widget>
              </item>
@@ -1957,7 +2209,7 @@
            <item>
             <widget class="APushButton" name="btn_about_back">
              <property name="text">
-              <string>Retour a l'acceuil</string>
+              <string>Retour à l'accueil</string>
              </property>
             </widget>
            </item>
@@ -2005,7 +2257,7 @@
   </customwidget>
   <customwidget>
    <class>MarkdownEditor</class>
-   <extends>QTextEdit</extends>
+   <extends>QPlainTextEdit</extends>
    <header location="global">editor/markdowneditor.h</header>
   </customwidget>
   <customwidget>

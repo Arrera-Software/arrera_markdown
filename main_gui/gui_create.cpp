@@ -87,7 +87,7 @@ void gui_create::on_btn_create_clicked()
 
     if (name.isEmpty()){
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Impossible de crée un document vide");
+                                 "Impossible de créer un document vide");
         this->close();
         return;
     }
@@ -100,7 +100,7 @@ void gui_create::on_btn_create_clicked()
             QFileDialog::ShowDirsOnly
             );
         if (space.isEmpty()){
-            QMessageBox::information(this,"Arrera Markdown","Creation du document annuler");
+            QMessageBox::information(this,"Arrera Markdown","Création du document annulée");
             this->close();
             return;
         }

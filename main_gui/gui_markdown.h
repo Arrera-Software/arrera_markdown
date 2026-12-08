@@ -110,6 +110,12 @@ public slots:
     void on_btn_launch_correction_clicked();
     void on_btn_cancel_correction_clicked();
 
+    void on_btn_insert_intenet_link_clicked();
+    void on_btn_insert_liste_puce_clicked();
+    void on_btn_insert_case_cocher_clicked();
+    void on_btn_insert_liste_num_clicked();
+    void on_btn_insert_citation_clicked();
+
 
     void close();
 
