@@ -49,6 +49,13 @@ if(APPLE)
         MACOSX_PACKAGE_LOCATION "Resources"
     )
     target_sources(arrera_markdown PRIVATE asset/arrera_markdown.icns)
+    set_target_properties(arrera_markdown PROPERTIES
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/asset/Info.plist.in"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "fr.arrera-software.arrera-markdown"
+        MACOSX_BUNDLE_BUNDLE_NAME "Arrera Markdown"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+    )
 endif()
 
 target_include_directories(arrera_markdown PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

@@ -85,18 +85,18 @@ Terminé : les fichiers `.md` sont pris en charge au même titre que les `.amd` 
 
 Permettre d'ouvrir un fichier `.amd` ou `.md` depuis le système (ligne de commande, double-clic dans Finder / Explorateur, glisser-déposer).
 
-- [ ] **Ouverture via arguments de ligne de commande** :
-  - [ ] Exposer `open_document_with_path(const QString &file)` en méthode publique dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h)
-  - [ ] Lire les arguments passés à l'application dans [`main.cpp`](main.cpp) et ouvrir le fichier valide directement dans l'éditeur au démarrage
-- [ ] **Support macOS (`QFileOpenEvent`)** :
-  - [ ] Sur macOS, le double-clic dans le Finder ou le dépôt sur l'icône du Dock passe par `QEvent::FileOpen` (et non `argv`). Sous-classer `QApplication` (ou installer un `eventFilter`) pour intercepter `QFileOpenEvent` et ouvrir le fichier même si l'app est déjà lancée
+- [x] **Ouverture via arguments de ligne de commande** :
+  - [x] Exposer `open_document_with_path(const QString &file)` en méthode publique dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h)
+  - [x] Lire les arguments passés à l'application dans [`main.cpp`](main.cpp) et ouvrir le fichier valide directement dans l'éditeur au démarrage
+- [x] **Support macOS (`QFileOpenEvent`)** :
+  - [x] Sur macOS, le double-clic dans le Finder ou le dépôt sur l'icône du Dock passe par `QEvent::FileOpen` (et non `argv`). Sous-classer `QApplication` (ou installer un `eventFilter`) pour intercepter `QFileOpenEvent` et ouvrir le fichier même si l'app est déjà lancée
 - [ ] **Association de fichiers côté OS** :
-  - [ ] **macOS** : ajouter un fichier `Info.plist` personnalisé (`MACOSX_BUNDLE_INFO_PLIST` dans [`CMakeLists.txt`](CMakeLists.txt)) déclarant `CFBundleDocumentTypes` (et `UTExportedTypeDeclarations` pour `.amd`) pour `.amd` et `.md`
+  - [x] **macOS** : ajouter un fichier `Info.plist` personnalisé (`MACOSX_BUNDLE_INFO_PLIST` dans [`CMakeLists.txt`](CMakeLists.txt)) déclarant `CFBundleDocumentTypes` (et `UTExportedTypeDeclarations` pour `.amd`) pour `.amd` et `.md`
   - [ ] **Windows / Linux** : prévoir la configuration `.desktop` (`MimeType`) / clés registre installeur pour `.amd` et `.md`
-- [ ] **Glisser-déposer (Drag & Drop)** :
-  - [ ] Activer `setAcceptDrops(true)` sur la fenêtre principale et implémenter `dragEnterEvent` / `dropEvent` pour ouvrir les fichiers `.amd` / `.md` déposés sur l'application
-- [ ] **Gestion des conflits / document déjà ouvert** :
-  - [ ] Sauvegarder proprement le document en cours (ou demander confirmation si besoin) avant d'ouvrir le nouveau fichier reçu
+- [x] **Glisser-déposer (Drag & Drop)** :
+  - [x] Activer `setAcceptDrops(true)` sur la fenêtre principale et implémenter `dragEnterEvent` / `dropEvent` pour ouvrir les fichiers `.amd` / `.md` déposés sur l'application
+- [x] **Gestion des conflits / document déjà ouvert** :
+  - [x] Sauvegarder proprement le document en cours (ou demander confirmation si besoin) avant d'ouvrir le nouveau fichier reçu
 
 ---
 

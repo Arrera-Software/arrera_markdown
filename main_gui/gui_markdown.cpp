@@ -15,6 +15,8 @@ gui_markdown::gui_markdown(QWidget *parent)
 {
     ui->setupUi(this);
 
+    setAcceptDrops(true);
+    ui->view_document->setAcceptDrops(false);
     ui->view_correction->setReadOnly(true);
     reset_editor_ui();
 
@@ -622,12 +624,23 @@ void gui_markdown::set_filename(QString f){
 }
 
 void gui_markdown::open_document_with_path(QString file){
+    if (!file.endsWith(".amd", Qt::CaseInsensitive) &&
+        !file.endsWith(".md", Qt::CaseInsensitive)) {
+        QMessageBox::information(this, "Arrera Markdown",
+                                 "Format de fichier non pris en charge (seuls .amd et .md sont supportés)");
+        return;
+    }
+
     QFile file_open(file);
 
     if (!file_open.exists()){
         QMessageBox::information(this,"Arrera Markdown",
                                  "Le fichier n'existe pas");
         return;
+    }
+
+    if (!filename.isEmpty() && filename != file) {
+        save_document();
     }
 
     if (file_open.open(QIODevice::ReadOnly | QIODevice::Text)){
@@ -653,6 +666,41 @@ void gui_markdown::open_document_with_path(QString file){
         file_open.close();
         return;
     }
+}
+
+void gui_markdown::dragEnterEvent(QDragEnterEvent *event)
+{
+    if (event->mimeData()->hasUrls()) {
+        for (const QUrl &url : event->mimeData()->urls()) {
+            if (url.isLocalFile()) {
+                const QString path = url.toLocalFile();
+                if (path.endsWith(".amd", Qt::CaseInsensitive) ||
+                    path.endsWith(".md", Qt::CaseInsensitive)) {
+                    event->acceptProposedAction();
+                    return;
+                }
+            }
+        }
+    }
+    QMainWindow::dragEnterEvent(event);
+}
+
+void gui_markdown::dropEvent(QDropEvent *event)
+{
+    if (event->mimeData()->hasUrls()) {
+        for (const QUrl &url : event->mimeData()->urls()) {
+            if (url.isLocalFile()) {
+                const QString path = url.toLocalFile();
+                if (path.endsWith(".amd", Qt::CaseInsensitive) ||
+                    path.endsWith(".md", Qt::CaseInsensitive)) {
+                    open_document_with_path(path);
+                    event->acceptProposedAction();
+                    return;
+                }
+            }
+        }
+    }
+    QMainWindow::dropEvent(event);
 }
 
 

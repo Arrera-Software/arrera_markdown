@@ -2,6 +2,9 @@
 #define GUI_MARKDOWN_H
 
 #include <QMainWindow>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QMimeData>
 #include <QPixmap>
 #include <QDesktopServices>
 #include <QUrl>
@@ -68,6 +71,8 @@ public:
     void set_filename(QString f);
     bool create_markdown_document(QString templates=nullptr);
 
+    void open_document_with_path(QString file);
+
 public slots:
     void on_btn_new_clicked();
     void on_btn_open_clicked();
@@ -126,6 +131,10 @@ private slots:
 
     void update_list_templates();
 
+protected:
+    void dragEnterEvent(QDragEnterEvent *event) override;
+    void dropEvent(QDropEvent *event) override;
+
 private:
     Ui::gui_markdown *ui;
     // Objet setting
@@ -151,7 +160,7 @@ private :// Methode
     void update_tree_welcome();
     // Gestion de fichier
     bool save_document();
-    void open_document_with_path(QString file);
+
     // Gestion du tree view
     void open_file_with_tree_view(const QModelIndex &index);
     void tree_view_context_menu(const QPoint &pos);
