@@ -1,6 +1,10 @@
 #include "gui_markdown.h"
 #include "ui_gui_markdown.h"
 
+#include <QDialog>
+#include <QHeaderView>
+#include <QTableWidget>
+
 
 gui_markdown::gui_markdown(QWidget *parent)
     : QMainWindow(parent)
@@ -115,7 +119,7 @@ gui_markdown::gui_markdown(QWidget *parent)
     connect(auto_save_timer, &QTimer::timeout, this, [this](){
         save_document();
     });
-    connect(ui->view_document, &QPlainTextEdit::textChanged, this, [this](){
+    connect(ui->view_document, &QTextEdit::textChanged, this, [this](){
         if (!filename.isEmpty()) {
             auto_save_timer->start(2000); // Sauvegarde 2 secondes après la dernière modification
         }
@@ -235,7 +239,7 @@ void gui_markdown::on_btn_open_clicked(){
 
 void gui_markdown::insert_one_text(QString chars){
     if (!chars.isEmpty()&&chars!=""){
-        QPlainTextEdit *edit = ui->view_document;
+        QTextEdit *edit = ui->view_document;
 
         QTextCursor cursor = edit->textCursor();
 
@@ -577,7 +581,7 @@ bool gui_markdown::save_document(){
     if (file.open(QIODevice::WriteOnly | QIODevice::Text)){
         QTextStream out(&file);
 
-        view_content = ui->view_document->toPlainText();
+        view_content = ui->view_document->toMarkdownContent();
 
         out << view_content ;
 
@@ -608,7 +612,7 @@ void gui_markdown::open_document_with_path(QString file){
         auto_save_timer->stop();
         ui->view_document->clear();
 
-        ui->view_document->setPlainText(content);
+        ui->view_document->setMarkdownContent(content);
 
         reset_editor_ui();
         ui->arrera_hub->setCurrentWidget(ui->editor);
@@ -661,7 +665,7 @@ bool gui_markdown::create_markdown_document(QString templates){
                 auto_save_timer->stop();
                 ui->view_document->clear();
 
-                ui->view_document->setPlainText(content);
+                ui->view_document->setMarkdownContent(content);
 
                 save_document();
 
@@ -727,31 +731,7 @@ void gui_markdown::tree_view_context_menu(const QPoint &pos)
 
 void gui_markdown::on_insert_table(int l, int c){
     if (l != 0 && c != 0){
-        QString tableMarkdown = "\n";
-
-        tableMarkdown += "|";
-        for (int col = 1; col <= c; ++col) {
-            tableMarkdown += QString(" Titre %1 |").arg(col);
-        }
-        tableMarkdown += "\n";
-
-        tableMarkdown += "|";
-        for (int col = 0; col < c; ++col) {
-            tableMarkdown += "---|";
-        }
-        tableMarkdown += "\n";
-
-        for (int row = 0; row < l; ++row) {
-            tableMarkdown += "|";
-            for (int col = 0; col < c; ++col) {
-                tableMarkdown += "       |";
-            }
-            tableMarkdown += "\n";
-        }
-        tableMarkdown += "\n";
-
-        insert_one_text(tableMarkdown);
-
+        ui->view_document->insertRealTable(l, c);
     } else {
         QMessageBox::critical(this, "Arrera Markdown", "Impossible de faire le tableau demandé.");
     }
@@ -801,7 +781,7 @@ void gui_markdown::on_export_document(QString type){
             fileName += ".md";
         }
 
-        QString content = ui->view_document->toPlainText();
+        QString content = ui->view_document->toMarkdownContent();
 
         QFile file(fileName);
 
@@ -833,7 +813,7 @@ void gui_markdown::on_btn_launch_correction_clicked() {
     
 
     if (ui->view_correction->toPlainText().isEmpty()) {
-        QString text = ui->view_document->toPlainText().trimmed();
+        QString text = ui->view_document->toMarkdownContent().trimmed();
         if (text.isEmpty()) {
             QMessageBox::information(this, "Arrera Markdown", "Le document est vide.");
             return;
@@ -847,7 +827,7 @@ void gui_markdown::on_btn_launch_correction_clicked() {
     }
 
     QString text = ui->view_correction->toPlainText();
-    ui->view_document->setPlainText(text);
+    ui->view_document->setMarkdownContent(text);
     save_document();
     on_btn_cancel_correction_clicked();
     QMessageBox::information(this,"Arrera Markdown","Texte corrigé");
@@ -903,7 +883,7 @@ void gui_markdown::update_list_templates()
 
 void gui_markdown::apply_inline_format(const QString &marker)
 {
-    QPlainTextEdit *edit = ui->view_document;
+    QTextEdit *edit = ui->view_document;
     QTextCursor cursor = edit->textCursor();
     cursor.beginEditBlock();
 
@@ -939,7 +919,7 @@ void gui_markdown::apply_inline_format(const QString &marker)
 
 void gui_markdown::apply_title(const QString &prefix)
 {
-    QPlainTextEdit *edit = ui->view_document;
+    QTextEdit *edit = ui->view_document;
     QTextCursor cursor = edit->textCursor();
     QTextBlock block = cursor.block();
     QString line = block.text();

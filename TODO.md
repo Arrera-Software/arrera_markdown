@@ -50,18 +50,18 @@ Terminé : l'espace principal est géré via `[main_workspace]` dans [`CSetting`
 
 ## 4. Revoir l'affichage du Markdown (notamment les zones de code)
 
-Actuellement, [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) ne gère que le code inline (`` `...` ``) et applique un `transparentFormat` avec `fontPointSize(1)` sur les balises, sans gestion des blocs multi-lignes.
+Terminé dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) et [`editor/markdowneditor.cpp`](editor/markdowneditor.cpp) :
 
-- [ ] **Implémenter les blocs de code multi-lignes (` ``` ` et `~~~`)** dans `MarkdownHighlighter::highlightBlock` :
-  - [ ] Utiliser `previousBlockState()` / `setCurrentBlockState()` pour colorer toutes les lignes entre les délimiteurs ouvrant et fermant
-  - [ ] Appliquer une police monospace, une couleur de texte dédiée et un fond distinct (ex. via `QTextBlockFormat` ou `ExtraSelection` dans [`editor/markdowneditor.cpp`](editor/markdowneditor.cpp) pour que le fond s'étende sur toute la largeur du bloc)
-  - [ ] Améliorer aussi le style du code inline (`` `...` ``) pour une meilleure lisibilité en thème clair et sombre
-- [ ] **Compléter et corriger les autres règles Markdown** dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) :
-  - [ ] Finaliser et activer `linkFormat` (`[texte](url)`) et `imageFormat` (`![alt](url)`) déjà déclarés mais non ajoutés à `rules`
-  - [ ] Ajouter le rendu des citations (`> ...`) et des cases à cocher (`- [ ]` / `- [x]`)
-  - [ ] Éviter que les règles Markdown classiques (titres `#`, gras `**`, italique `_`) ne s'appliquent à l'intérieur d'un bloc de code
-  - [ ] Adapter les couleurs du highlighter au thème actif (`Arrera_Theme` via `Arrera_qt`) pour la compatibilité mode sombre / mode clair
-- [ ] **Vérifier le rendu HTML/PDF** dans `MarkdownEditor::getHtmlContent()` pour s'assurer que les zones de code exportées/imprimées ont un style propre (`<pre><code>`)
+- [x] **Implémenter les blocs de code multi-lignes (` ``` ` et `~~~`)** dans `MarkdownHighlighter::highlightBlock` :
+  - [x] Utiliser `previousBlockState()` / `setCurrentBlockState()` pour colorer toutes les lignes entre les délimiteurs ouvrant et fermant
+  - [x] Police monospace, couleurs adaptées et fond pleine largeur via `ExtraSelection` (`FullWidthSelection`) dans [`editor/markdowneditor.cpp`](editor/markdowneditor.cpp)
+  - [x] Style du code inline (`` `...` ``) adapté aux thèmes clair et sombre
+- [x] **Compléter et corriger les autres règles Markdown** dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) :
+  - [x] Activer `linkFormat` (`[texte](url)`) et `imageFormat` (`![alt](url)`)
+  - [x] Ajouter le rendu des citations (`> ...`) et des cases à cocher (`- [ ]` / `- [x]`)
+  - [x] Ignorer les règles Markdown classiques à l'intérieur des blocs de code et fusionner les styles (`applyMergedFormat`) pour cumuler titres + gras + italique + souligné
+  - [x] Adapter les couleurs du highlighter au thème actif (mode sombre / mode clair via `refreshTheme()`)
+- [x] **Vérifier le rendu HTML/PDF** dans `MarkdownEditor::getHtmlContent()` (préservation des blocs de code sans espaces ajoutés en fin de ligne)
 
 ---
 

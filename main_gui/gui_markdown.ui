@@ -2005,7 +2005,7 @@
   </customwidget>
   <customwidget>
    <class>MarkdownEditor</class>
-   <extends>QPlainTextEdit</extends>
+   <extends>QTextEdit</extends>
    <header location="global">editor/markdowneditor.h</header>
   </customwidget>
   <customwidget>
