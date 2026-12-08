@@ -21,26 +21,14 @@ gui_markdown::gui_markdown(QWidget *parent)
     // Mise en place du theme
     theme.loadThemeFromJson(":/theme/theme/theme_bleu_blanc.json");
 
-    index_main = ui->arrera_hub->indexOf(ui->main);
-    index_about = ui->arrera_hub->indexOf(ui->about);
-    index_setting = ui->arrera_hub->indexOf(ui->setting);
-    index_editor = ui->arrera_hub->indexOf(ui->editor);
-
-    index_setting_space_welcome = ui->save_space->indexOf(ui->welcome_space);
-    index_setting_add_space = ui->save_space->indexOf(ui->add_space);
-    index_setting_del_space = ui->save_space->indexOf(ui->suppr_space);
-
-    index_welcome_space = ui->welcome_arrera_hub->indexOf(ui->space_welcome);
-    index_welcome_template = ui->welcome_arrera_hub->indexOf(ui->template_welcome);
-
     file_conf_just_created = setting_conf.getFileCreated();
 
     if (file_conf_just_created){
-        ui->arrera_hub->setCurrentIndex(index_setting);
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+        ui->arrera_hub->setCurrentWidget(ui->setting);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
     } else {
-        ui->arrera_hub->setCurrentIndex(index_main);
+        ui->arrera_hub->setCurrentWidget(ui->main);
     }
 
     update_list_templates();
@@ -62,9 +50,9 @@ gui_markdown::gui_markdown(QWidget *parent)
 
     update_list_workspace_welcome();
     if (setting_conf.getSectionKeys("workspace").isEmpty()){
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
     } else {
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_space);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->space_welcome);
     }
 
     model = new QFileSystemModel(this);
@@ -150,14 +138,14 @@ void gui_markdown::on_btn_space_clicked(){
     update_list_workspace_welcome();
 
     if (w.isEmpty()){
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
     }else{
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_space);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->space_welcome);
     }
 }
 
 void gui_markdown::on_btn_template_clicked(){
-    ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+    ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
 }
 
 void gui_markdown::on_btn_new_clicked(){
@@ -167,16 +155,16 @@ void gui_markdown::on_btn_new_clicked(){
 
 void gui_markdown::on_btn_back_wellcome_setting_clicked(){
     update_list_workspace_welcome();
-    ui->arrera_hub->setCurrentIndex(index_main);
+    ui->arrera_hub->setCurrentWidget(ui->main);
 }
 
 void gui_markdown::on_btn_about_back_clicked(){
-    ui->arrera_hub->setCurrentIndex(index_main);
+    ui->arrera_hub->setCurrentWidget(ui->main);
 }
 
 void gui_markdown::on_btn_setting_clicked(){
-    ui->arrera_hub->setCurrentIndex(index_setting);
-    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+    ui->arrera_hub->setCurrentWidget(ui->setting);
+    ui->save_space->setCurrentWidget(ui->welcome_space);
     ui->entry_name_space->clear();
     update_label_view_space();
 }
@@ -184,10 +172,10 @@ void gui_markdown::on_btn_setting_clicked(){
 void gui_markdown::change_page_setting_space(int n){
     switch (n){
     case 1:
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
         break;
     case 2:
-        ui->save_space->setCurrentIndex(index_setting_add_space);
+        ui->save_space->setCurrentWidget(ui->add_space);
         break;
     case 3:{
 
@@ -196,23 +184,23 @@ void gui_markdown::change_page_setting_space(int n){
         if (list_workspace.isEmpty()){
             QMessageBox::information(this, "Arrera Markdown",
                                      "Il n'y a pas d'espace de travail enregistrer");
-            ui->save_space->setCurrentIndex(index_setting_space_welcome);
+            ui->save_space->setCurrentWidget(ui->welcome_space);
             break;
         }
 
         ui->list_del_spac->clear();
         ui->list_del_spac->addItems(list_workspace);
-        ui->save_space->setCurrentIndex(index_setting_del_space);
+        ui->save_space->setCurrentWidget(ui->suppr_space);
         break;
     }
     default:
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
         break;
     }
 }
 
 void gui_markdown::on_btn_add_space_clicked() {
-    ui->save_space->setCurrentIndex(index_setting_add_space);
+    ui->save_space->setCurrentWidget(ui->add_space);
 }
 void gui_markdown::on_btn_del_space_clicked() {
     QStringList list_workspace = setting_conf.getSectionKeys("workspace");
@@ -220,12 +208,12 @@ void gui_markdown::on_btn_del_space_clicked() {
     if (list_workspace.isEmpty()){
         QMessageBox::information(this, "Arrera Markdown",
                                  "Il n'y a pas d'espace de travail enregistrer");
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
     }
 
     ui->list_del_spac->clear();
     ui->list_del_spac->addItems(list_workspace);
-    ui->save_space->setCurrentIndex(index_setting_del_space);
+    ui->save_space->setCurrentWidget(ui->suppr_space);
 }
 
 void gui_markdown::on_btn_open_clicked(){
@@ -317,7 +305,7 @@ void gui_markdown::on_btn_about_source_clicked() {
 
 void gui_markdown::on_tf_btn_icon_clicked()
 {
-    ui->arrera_hub->setCurrentIndex(index_about);
+    ui->arrera_hub->setCurrentWidget(ui->about);
 }
 
 void gui_markdown::open_web_page(QString p){
@@ -334,7 +322,7 @@ void gui_markdown::on_btn_editor_close_clicked()
     ui->view_document->clear();
     reset_editor_ui();
     update_list_workspace_welcome();
-    ui->arrera_hub->setCurrentIndex(index_main);
+    ui->arrera_hub->setCurrentWidget(ui->main);
 }
 
 void gui_markdown::on_btn_save_clicked() {
@@ -478,11 +466,11 @@ void gui_markdown::on_btn_add_space_validate_clicked(){
 }
 
 void gui_markdown::on_btn_cancel_add_space_clicked() {
-    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+    ui->save_space->setCurrentWidget(ui->welcome_space);
 }
 
 void gui_markdown::on_btn_cancel_space_del_clicked() {
-    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+    ui->save_space->setCurrentWidget(ui->welcome_space);
 }
 
 void gui_markdown::update_label_view_space(){
@@ -573,7 +561,7 @@ void gui_markdown::on_btn_del_space_validate_clicked(){
                               "Imposible de supprimer l'espace");
     }
 
-    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+    ui->save_space->setCurrentWidget(ui->welcome_space);
 
     update_label_view_space();
 }
@@ -623,7 +611,7 @@ void gui_markdown::open_document_with_path(QString file){
         ui->view_document->setPlainText(content);
 
         reset_editor_ui();
-        ui->arrera_hub->setCurrentIndex(index_editor);
+        ui->arrera_hub->setCurrentWidget(ui->editor);
 
         file_open.close();
 
@@ -650,7 +638,7 @@ bool gui_markdown::create_markdown_document(QString templates){
                 auto_save_timer->stop();
                 ui->view_document->clear();
                 reset_editor_ui();
-                ui->arrera_hub->setCurrentIndex(index_editor);
+                ui->arrera_hub->setCurrentWidget(ui->editor);
                 return true;
             }else{
                 return false;
@@ -678,7 +666,7 @@ bool gui_markdown::create_markdown_document(QString templates){
                 save_document();
 
                 reset_editor_ui();
-                ui->arrera_hub->setCurrentIndex(index_editor);
+                ui->arrera_hub->setCurrentWidget(ui->editor);
 
                 template_file.close();
 
