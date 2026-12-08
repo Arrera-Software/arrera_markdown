@@ -142,9 +142,13 @@ void MarkdownEditor::updateCopyButtons()
                 } else {
                     btn = new QPushButton("Copier", viewport());
                     btn->setCursor(Qt::PointingHandCursor);
+                    connect(btn, &QPushButton::clicked, this, [this, btn]() {
+                        copyCodeBlockAt(btn->property("blockNumber").toInt(), btn);
+                    });
                     copyButtons.append(btn);
                 }
 
+                btn->setProperty("blockNumber", block.blockNumber());
                 btn->setStyleSheet(btnStyle);
                 if (btn->text() != "Copié ✓") {
                     btn->setText("Copier");
@@ -154,12 +158,6 @@ void MarkdownEditor::updateCopyButtons()
                 const int btnH = 22;
                 btn->setFixedSize(btnW, btnH);
                 btn->move(qMax(4, vpWidth - btnW - 12), rect.top() + qMax(0, (rect.height() - btnH) / 2));
-
-                const int blockNum = block.blockNumber();
-                btn->disconnect();
-                connect(btn, &QPushButton::clicked, this, [this, blockNum, btn]() {
-                    copyCodeBlockAt(blockNum, btn);
-                });
                 btn->show();
                 btn->raise();
                 ++usedCount;
