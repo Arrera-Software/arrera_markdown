@@ -17,7 +17,6 @@
 #include <QFileDialog>
 #include <QSaveFile>
 #include "main_gui/gui_create.h"
-#include "main_gui/gui_check_orthographe.h"
 #include "librairy/manage_template.h"
 #include "librairy/csocketclient.h"
 #include <arrera_qt/arrera_theme.h>
@@ -107,6 +106,9 @@ public slots:
     void on_btn_export_md_clicked();
     void on_btn_export_print_clicked();
 
+    void on_btn_launch_correction_clicked();
+    void on_btn_cancel_correction_clicked();
+
 
     void close();
 
@@ -125,7 +127,6 @@ private:
     bool status_top,status_tab;
     // Interface
     gui_create create_ui;
-    gui_check_orthographe orthographe_ui;
     // Mise a  jour
     CTigerDemon update_demon;
     // Objet de gestion

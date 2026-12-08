@@ -38,7 +38,6 @@ qt_add_executable(arrera_markdown WIN32 MACOSX_BUNDLE
     librairy/csocketclient.cpp librairy/csocketclient.h
     librairy/manage_template.cpp librairy/manage_template.h
     main.cpp
-    main_gui/gui_check_orthographe.cpp main_gui/gui_check_orthographe.h main_gui/gui_check_orthographe.ui
     main_gui/gui_create.cpp main_gui/gui_create.h main_gui/gui_create.ui
     main_gui/gui_markdown.cpp main_gui/gui_markdown.h main_gui/gui_markdown.ui
     updater/ctigerdemon.cpp updater/ctigerdemon.h

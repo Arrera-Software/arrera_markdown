@@ -5,7 +5,7 @@
 gui_markdown::gui_markdown(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::gui_markdown),setting_conf("arrera_markdown"),create_ui(setting_conf,this),
-    orthographe_ui(this),template_manager(setting_conf),
+    template_manager(setting_conf),
     theme(this),update_demon("markdown",VERSION,this),
     link_assistant("arrera_markdown",this)
 {
@@ -13,6 +13,12 @@ gui_markdown::gui_markdown(QWidget *parent)
 
     status_top = true;
     status_tab = true;
+
+    ui->view_correction->clear();
+    ui->view_correction->setReadOnly(true);
+    ui->btn_launch_correction->setText("Lancer la correction");
+    ui->btn_cancel_correction->setVisible(false);
+
 
     ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
     ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
@@ -119,14 +125,6 @@ gui_markdown::gui_markdown(QWidget *parent)
 
     connect(&link_assistant, &CArreraClient::messageReceived, this,
             &gui_markdown::gestion_message_assistant);
-
-    // Partie orthographe
-    connect(&orthographe_ui,&gui_check_orthographe::new_text,this,[=](QString text){
-        ui->view_document->clear();
-        ui->view_document->setPlainText(text);
-        save_document();
-        QMessageBox::information(this,"Arrera Markdown","Texte corrigé");
-    });
 
     // Configuration de la sauvegarde automatique
     auto_save_timer = new QTimer(this);
@@ -797,10 +795,44 @@ void gui_markdown::gestion_message_assistant(QString message){
     QString data = message.trimmed();
     if (data.contains("text")){
         QString new_text = data.replace("text","").trimmed();
-        if (orthographe_ui.insert_text(new_text)){
-            orthographe_ui.show();
+        if (!new_text.isEmpty()){
+            ui->view_correction->setPlainText(new_text);
+            ui->btn_launch_correction->setText("Appliquer la correction");
+            ui->btn_cancel_correction->setVisible(true);
         }
     }
+}
+
+void gui_markdown::on_btn_launch_correction_clicked() {
+    
+
+    if (ui->view_correction->toPlainText().isEmpty()) {
+        QString text = ui->view_document->toPlainText().trimmed();
+        if (text.isEmpty()) {
+            QMessageBox::information(this, "Arrera Markdown", "Le document est vide.");
+            return;
+        }
+        if (link_assistant.sendMessage("corection " + text)) {
+            QMessageBox::information(this, "Arrera Markdown", "Correction en cours");
+        } else {
+            QMessageBox::warning(this, "Arrera Markdown", "Assistant non connecté.");
+        }
+        return;
+    }
+
+    QString text = ui->view_correction->toPlainText();
+    ui->view_document->setPlainText(text);
+    save_document();
+    on_btn_cancel_correction_clicked();
+    QMessageBox::information(this,"Arrera Markdown","Texte corrigé");
+}
+
+void gui_markdown::on_btn_cancel_correction_clicked() {
+    ui->view_correction->setReadOnly(false);
+    ui->view_correction->clear();
+    ui->view_correction->setReadOnly(true);
+    ui->btn_launch_correction->setText("Lancer la correction");
+    ui->btn_cancel_correction->setVisible(false);
 }
 
 void gui_markdown::update_list_templates()
