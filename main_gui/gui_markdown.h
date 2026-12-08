@@ -159,5 +159,6 @@ private :// Methode
     // Gestion texte
     void apply_inline_format(const QString &marker);
     void apply_title(const QString &prefix);
+    void reset_editor_ui();
 };
 #endif // GUI_MARKDOWN_H

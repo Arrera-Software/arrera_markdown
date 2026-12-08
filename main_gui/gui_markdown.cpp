@@ -11,13 +11,8 @@ gui_markdown::gui_markdown(QWidget *parent)
 {
     ui->setupUi(this);
 
-    status_top = true;
-    status_tab = true;
-
-    ui->view_correction->clear();
     ui->view_correction->setReadOnly(true);
-    ui->btn_launch_correction->setText("Lancer la correction");
-    ui->btn_cancel_correction->setVisible(false);
+    reset_editor_ui();
 
 
     ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
@@ -319,9 +314,11 @@ void gui_markdown::open_web_page(QString p){
 
 void gui_markdown::on_btn_editor_close_clicked()
 {
+    auto_save_timer->stop();
     save_document();
     filename = "";
     ui->view_document->clear();
+    reset_editor_ui();
     update_list_workspace_welcome();
     ui->arrera_hub->setCurrentIndex(index_main);
 }
@@ -585,10 +582,12 @@ void gui_markdown::open_document_with_path(QString file){
 
         QString content = in.readAll();
 
+        auto_save_timer->stop();
         ui->view_document->clear();
 
         ui->view_document->setPlainText(content);
 
+        reset_editor_ui();
         ui->arrera_hub->setCurrentIndex(index_editor);
 
         file_open.close();
@@ -613,7 +612,9 @@ bool gui_markdown::create_markdown_document(QString templates){
         if (templates.isEmpty()){
             if (file.open(QIODevice::WriteOnly)) {
                 file.close();
+                auto_save_timer->stop();
                 ui->view_document->clear();
+                reset_editor_ui();
                 ui->arrera_hub->setCurrentIndex(index_editor);
                 return true;
             }else{
@@ -634,12 +635,14 @@ bool gui_markdown::create_markdown_document(QString templates){
 
                 QString content = in.readAll();
 
+                auto_save_timer->stop();
                 ui->view_document->clear();
 
                 ui->view_document->setPlainText(content);
 
                 save_document();
 
+                reset_editor_ui();
                 ui->arrera_hub->setCurrentIndex(index_editor);
 
                 template_file.close();
@@ -939,4 +942,17 @@ void gui_markdown::apply_title(const QString &prefix)
 
     cursor.endEditBlock();
     edit->setFocus();
+}
+
+void gui_markdown::reset_editor_ui()
+{
+    on_btn_cancel_correction_clicked();
+    ui->TOP_FRAME_EDITOR->setVisible(true);
+    ui->tabs_editor->setVisible(true);
+    status_top = true;
+    status_tab = true;
+    ui->tabs_editor->setCurrentIndex(0);
+    ui->l_type_title->setCurrentIndex(0);
+    ui->spin_nb_colone->setValue(1);
+    ui->spin_nb_ligne->setValue(1);
 }
