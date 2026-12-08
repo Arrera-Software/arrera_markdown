@@ -57,8 +57,8 @@ Terminé dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp)
   - [x] Police monospace, couleurs adaptées et fond pleine largeur via `ExtraSelection` (`FullWidthSelection`) dans [`editor/markdowneditor.cpp`](editor/markdowneditor.cpp)
   - [x] Style du code inline (`` `...` ``) adapté aux thèmes clair et sombre
 - [x] **Compléter et corriger les autres règles Markdown** dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp) :
-  - [x] Activer `linkFormat` (`[texte](url)`) et `imageFormat` (`![alt](url)`)
-  - [x] Ajouter le rendu des citations (`> ...`) et des cases à cocher (`- [ ]` / `- [x]`)
+  - [x] Activer `linkFormat` (`[texte](url)`) avec masquage des balises, infobulle et ouverture via `Cmd/Ctrl + clic`, et activer `imageFormat` (`![alt](url)`)
+  - [x] Ajouter le rendu des citations (`> ...`) et des cases à cocher interactives cliquables (`- [ ]` / `- [x]`) modifiant le Markdown
   - [x] Ignorer les règles Markdown classiques à l'intérieur des blocs de code et fusionner les styles (`applyMergedFormat`) pour cumuler titres + gras + italique + souligné
   - [x] Adapter les couleurs du highlighter au thème actif (mode sombre / mode clair via `refreshTheme()`)
 - [x] **Vérifier le rendu HTML/PDF** dans `MarkdownEditor::getHtmlContent()` (préservation des blocs de code sans espaces ajoutés en fin de ligne)
@@ -67,17 +67,17 @@ Terminé dans [`editor/markdownhighlighter.cpp`](editor/markdownhighlighter.cpp)
 
 ## 5. Rendre les fichiers `.md` ouvrables et créables comme les `.amd`
 
-Actuellement, l'extension `.amd` est codée en dur dans l'ouverture, l'arbre des workspaces et la création.
+Terminé : les fichiers `.md` sont pris en charge au même titre que les `.amd` (ouverture, explorateur, création avec ou sans template, et sauvegarde).
 
-- [ ] **Ouverture de fichiers** dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) (`open_document_btn_welcome()`) :
-  - [ ] Modifier le filtre de `QFileDialog::getOpenFileName` pour accepter `*.amd` et `*.md` (ex. `"Documents Markdown (*.amd *.md);;Fichiers AMD (*.amd);;Fichiers Markdown (*.md)"`)
-- [ ] **Explorateur d'espace de travail** (`update_tree_welcome()`) :
-  - [ ] Remplacer `model->setNameFilters(QStringList() << "*.amd")` par `QStringList() << "*.amd" << "*.md"`
-- [ ] **Création de fichiers** dans [`main_gui/gui_create.ui`](main_gui/gui_create.ui) et [`main_gui/gui_create.cpp`](main_gui/gui_create.cpp) :
-  - [ ] Ajouter un sélecteur de format (`.amd` / `.md`) dans la boîte de dialogue de création (mode normal et mode template), ou respecter l'extension si l'utilisateur saisit `.md` / `.amd`
-  - [ ] Permettre l'utilisation des templates (`.amd`) lors de la création d'un fichier `.md`
-- [ ] **Sauvegarde et export** :
-  - [ ] S'assurer que l'auto-save et `save_document()` conservent l'extension d'origine (`.md` ou `.amd`)
+- [x] **Ouverture de fichiers** dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) (`open_document_btn_welcome()`) :
+  - [x] Modifier le filtre de `QFileDialog::getOpenFileName` pour accepter `*.amd` et `*.md` (ex. `"Documents Markdown (*.amd *.md);;Fichiers AMD (*.amd);;Fichiers Markdown (*.md)"`)
+- [x] **Explorateur d'espace de travail** (`update_tree_welcome()`) :
+  - [x] Remplacer `model->setNameFilters(QStringList() << "*.amd")` par `QStringList() << "*.amd" << "*.md"`
+- [x] **Création de fichiers** dans [`main_gui/gui_create.ui`](main_gui/gui_create.ui) et [`main_gui/gui_create.cpp`](main_gui/gui_create.cpp) :
+  - [x] Ajouter un sélecteur de format (`.amd` par défaut / `.md`) dans la boîte de dialogue de création (mode normal et mode template), et respecter l'extension si l'utilisateur saisit `.md` / `.amd`
+  - [x] Permettre l'utilisation des templates (`.amd`) lors de la création d'un fichier `.md`
+- [x] **Sauvegarde et export** :
+  - [x] S'assurer que l'auto-save et `save_document()` conservent l'extension d'origine (`.md` ou `.amd`)
 
 ---
 
