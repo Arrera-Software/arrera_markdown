@@ -626,6 +626,12 @@
         </item>
         <item>
          <widget class="ATabWidget" name="tabs_editor">
+          <property name="minimumSize">
+           <size>
+            <width>250</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="currentIndex">
            <number>2</number>
           </property>
@@ -966,7 +972,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Inserer une ligne de code</string>
+               <string>Ligne de code</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -995,7 +1001,7 @@
                </font>
               </property>
               <property name="text">
-               <string>Inserer ligne horizontal</string>
+               <string>Ligne horizontale</string>
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
@@ -1565,7 +1571,7 @@
               <widget class="QLabel" name="label_setting_liste_space">
                <property name="minimumSize">
                 <size>
-                 <width>350</width>
+                 <width>250</width>
                  <height>0</height>
                 </size>
                </property>
@@ -1573,7 +1579,7 @@
                 <string>TextLabel</string>
                </property>
                <property name="wordWrap">
-                <bool>false</bool>
+                <bool>true</bool>
                </property>
               </widget>
              </item>

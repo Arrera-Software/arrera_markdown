@@ -31,7 +31,7 @@ Migration terminée : l'application est désormais en 100 % Qt Widgets (`Arrera_
 Actuellement, [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) avait une taille initiale verticale de `800 x 901`.
 
 - [x] **Définir une taille par défaut adaptée** (`950 x 620`, avec réduction des contraintes minimales comme `about_label_icon` à `200 x 200`)
-- [ ] **Vérifier le redimensionnement responsive** des layouts (accueil, explorateur de fichiers, éditeur, paramètres) sans éléments tronqués ni espaces vides excessifs
+- [x] **Vérifier le redimensionnement responsive** des layouts (accueil, explorateur de fichiers, éditeur, paramètres) sans éléments tronqués ni espaces vides excessifs
 
 ---
 
