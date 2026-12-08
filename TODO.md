@@ -6,7 +6,7 @@ Roadmap structurée par chantier pour la version 2027.
 
 ## 1. Supprimer QML et migrer vers de vrais Widgets Qt
 
-Il ne reste plus qu'un seul `QQuickWidget` (`qwidget_menu_editor` dans la barre d'outils de l'éditeur).
+Migration terminée : l'application est désormais en 100 % Qt Widgets (`Arrera_qt`).
 
 - [x] **Remplacer les `QQuickWidget` d'accueil et de navigation** dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) :
   - [x] `main_quick_widget` (`welcome_gui.qml`) → barre latérale avec `APushButton` (`btn_new`, `btn_open`, `btn_space`, `btn_template`, `btn_setting`)
@@ -16,13 +16,13 @@ Il ne reste plus qu'un seul `QQuickWidget` (`qwidget_menu_editor` dans la barre 
   - [x] `qwidget_setting` (`setting_center_page.qml`) → boutons natifs (`on_btn_setting_reset_template_clicked`, `on_btn_back_wellcome_setting_clicked`)
   - [x] `qwidget_space_welcome` (`welcome_space_setting.qml`), `qwidget_space_add` (`add_space_setting.qml`), `qwidget_space_del` (`del_space_setting.qml`) → boutons natifs
   - [x] `about_qwidget_setting` (`about_btn.qml`) → boutons natifs (`on_btn_about_update_clicked`, `on_btn_about_doc_clicked`, `on_btn_about_source_clicked`, `on_btn_about_back_clicked`)
-- [ ] **Remplacer la barre d'outils de l'éditeur** (`qwidget_menu_editor` + `editor_menu_one/two/three.qml`) :
-  - [ ] Remplacer le chargement dynamique via `change_page_editor(int n)` par un `QStackedWidget` (ou une `QToolBar` / ruban de `QWidget` paginé) avec boutons natifs
-- [ ] **Nettoyer le code C++ et les fichiers de build** :
-  - [ ] Supprimer `rootContext()->setContextProperty(...)`, `setClearColor(Qt::transparent)`, `WA_AlwaysStackOnTop` (y compris les lignes commentées) et les `Q_INVOKABLE` devenus inutiles dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
-  - [ ] Retirer `QQmlApplicationEngine` et `QQuickStyle::setStyle("Material")` dans [`main.cpp`](main.cpp)
-  - [ ] Retirer les modules `Qml`, `Quick`, `QuickControls2`, `QuickWidgets`, `qt_add_qml_module` et remplacer `qt_generate_deploy_qml_app_script` par `qt_generate_deploy_app_script` dans [`CMakeLists.txt`](CMakeLists.txt)
-  - [ ] Supprimer le préfixe `/qml` dans [`asset/resource.qrc`](asset/resource.qrc) et le dossier `asset/widget/`
+- [x] **Remplacer la barre d'outils de l'éditeur** (`qwidget_menu_editor` + `editor_menu_one/two/three.qml`) :
+  - [x] Remplacé par `TOP_FRAME_EDITOR` + panneau latéral `tabs_editor` (`ATabWidget` à 4 onglets : *Style*, *Insérer*, *Correction*, *Exporter*) et suppression des anciens dialogues `gui_add_table` et `gui_export`
+- [x] **Nettoyer le code C++ et les fichiers de build** :
+  - [x] Supprimer `rootContext()->setContextProperty(...)`, `setClearColor(Qt::transparent)`, `WA_AlwaysStackOnTop` et `Q_INVOKABLE` dans [`main_gui/gui_markdown.h`](main_gui/gui_markdown.h) et [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
+  - [x] Retirer `QQmlApplicationEngine` et `QQuickStyle::setStyle("Material")` dans [`main.cpp`](main.cpp)
+  - [x] Retirer les modules `Qml`, `Quick`, `QuickControls2`, `QuickWidgets`, `qt_add_qml_module` et passer à `qt_generate_deploy_app_script` dans [`CMakeLists.txt`](CMakeLists.txt)
+  - [x] Supprimer le préfixe `/qml` dans [`asset/resource.qrc`](asset/resource.qrc) et le dossier `asset/widget/`
 
 ---
 
@@ -42,7 +42,6 @@ Actuellement, [`librairy/csetting.cpp`](librairy/csetting.cpp) stocke les espace
 
 - [ ] **Ajouter la notion d'espace principal dans [`librairy/csetting.h`](librairy/csetting.h)** (ex. clé `main_workspace` ou méthodes `getMainWorkspace()` / `setMainWorkspace()`)
 - [ ] **Créer / proposer un espace `main` par défaut au premier lancement** (lorsque `file_conf_just_created` est `true`, ou s'il n'existe aucun workspace configuré)
-  - Note : corriger au passage l'ordre d'initialisation dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) où `index_setting`, `index_setting_space_welcome` et `index_welcome_add` sont utilisés avant d'être assignés
 - [ ] **Interface de sélection / modification de l'espace principal** :
   - [ ] Permettre de définir quel espace est l'espace principal dans les paramètres (`setting`) et le mettre en évidence dans la liste des espaces
   - [ ] Gérer le cas de suppression de l'espace principal dans `del_workspace()` (réassigner ou réinitialiser proprement)
@@ -107,15 +106,15 @@ Permettre d'ouvrir un fichier `.amd` ou `.md` depuis le système (ligne de comma
 Remplacer les widgets et utilitaires Arrera copiés localement par le dépôt officiel [Arrera_qt](https://github.com/Arrera-Librairy/Arrera_qt).
 
 - [x] **Intégrer `Arrera_qt` dans le projet** :
-  - [x] Ajouter `Arrera_qt` via `add_subdirectory` (`../Arrera_qt` si présent) ou `FetchContent` (`v1.0.1`) dans [`CMakeLists.txt`](CMakeLists.txt)
+  - [x] Ajouter `Arrera_qt` via `add_subdirectory` (`../Arrera_qt` si présent) ou `FetchContent` (`v1.1.0`) dans [`CMakeLists.txt`](CMakeLists.txt)
   - [x] Lier la cible `Arrera::Qt` à `arrera_markdown`
 - [ ] **Migrer les composants locaux vers `Arrera_qt`** :
   - [x] Widgets UI : `APushButton`, `RoundedFrame` → `AFrame`, `Arrera_Theme` (suppression de `custom_widget/`, déplacement de `MarkdownEditor` / `MarkdownHighlighter` dans `editor/`)
   - [ ] Modules utilitaires (si applicables dans `Arrera_qt`) : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
-  - [x] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui), [`main_gui/gui_export.ui`](main_gui/gui_export.ui), [`main_gui/gui_add_table.ui`](main_gui/gui_add_table.ui), [`main_gui/gui_check_orthographe.ui`](main_gui/gui_check_orthographe.ui)) et les `#include` C++
+  - [x] Mettre à jour les `<header>` dans les fichiers `.ui` ([`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui), [`main_gui/gui_create.ui`](main_gui/gui_create.ui), [`main_gui/gui_check_orthographe.ui`](main_gui/gui_check_orthographe.ui)) et les `#include` C++
 - [ ] **Vérifier la compatibilité** :
   - [x] Adapter les appels et vérifier la compilation complète via CMake
   - [ ] Vérifier le rendu visuel des thèmes / boutons / frames après migration
 - [x] **Nouveaux widgets custom à créer dans `Arrera_qt`** :
   - [x] Créer un widget custom pour `QTabWidget` (`ATabWidget`, intégré sur `tabs_editor` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui))
-  - [x] Créer un widget custom pour `QSpinBox` (`ASpinBox`, intégré sur `spin_nb_colone` / `spin_nb_ligne` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_add_table.ui`](main_gui/gui_add_table.ui))
+  - [x] Créer un widget custom pour `QSpinBox` (`ASpinBox`, intégré sur `spin_nb_colone` / `spin_nb_ligne` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui))
