@@ -69,8 +69,6 @@ public:
     void set_filename(QString f);
     bool create_markdown_document(QString templates=nullptr);
 
-    // Methode de la correction
-    void correction_text();
 public slots:
     void on_btn_new_clicked();
     void on_btn_open_clicked();
@@ -144,11 +142,8 @@ private :// Methode
     void update_label_view_space();
     void update_list_workspace_welcome();
     void update_tree_welcome();
-    bool copy_template();
-    QString get_template_folder();
     // Gestion de fichier
     bool save_document();
-    void close_document();
     void open_document_with_path(QString file);
     // Gestion du tree view
     void open_file_with_tree_view(const QModelIndex &index);

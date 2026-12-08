@@ -549,12 +549,6 @@ void gui_markdown::set_filename(QString f){
     filename = f;
 }
 
-void gui_markdown::close_document(){
-    save_document();
-    filename = "";
-    ui->view_document->clear();
-}
-
 void gui_markdown::open_document_with_path(QString file){
     QFile file_open(file);
 
@@ -785,15 +779,6 @@ void gui_markdown::gestion_message_assistant(QString message){
         }
     }
 }
-
-void gui_markdown::correction_text(){
-    QString text = ui->view_document->toPlainText();
-    QString text_to_assistant = "corection "+text;
-    if (link_assistant.sendMessage(text_to_assistant)){
-        QMessageBox::information(this,"Arrera Markdown","Correction en cours");
-    }
-}
-
 
 void gui_markdown::update_list_templates()
 {
