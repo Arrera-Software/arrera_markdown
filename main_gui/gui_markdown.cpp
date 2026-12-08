@@ -22,9 +22,6 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
     ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
 
-    // Mise en place du theme
-    theme.loadThemeFromJson(":/theme/theme/theme_bleu_blanc.json");
-
     file_conf_just_created = setting_conf.getFileCreated();
 
     if (file_conf_just_created){
