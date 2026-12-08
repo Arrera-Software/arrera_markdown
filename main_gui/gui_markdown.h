@@ -10,9 +10,11 @@
 #include "main_gui/gui_create.h"
 #include "updater/ctigerdemon.h"
 
+class QAction;
 class QDragEnterEvent;
 class QDropEvent;
 class QFileSystemModel;
+class QMenu;
 class QModelIndex;
 class QPoint;
 class QTimer;
@@ -140,7 +142,6 @@ private :// Methode
     void update_tree_welcome();
     // Gestion de fichier
     bool save_document();
-
     // Gestion du tree view
     void open_file_with_tree_view(const QModelIndex &index);
     void tree_view_context_menu(const QPoint &pos);
@@ -153,5 +154,22 @@ private :// Methode
     void apply_inline_format(const QString &marker);
     void apply_title(const QString &prefix);
     void reset_editor_ui();
+#ifdef Q_OS_MACOS
+    QMenu *m_macEditMenu = nullptr;
+    QMenu *m_macFormatMenu = nullptr;
+    QMenu *m_macInsertMenu = nullptr;
+    QMenu *m_macViewMenu = nullptr;
+    QAction *m_actAbout = nullptr;
+    QAction *m_actPrefs = nullptr;
+    QAction *m_actNew = nullptr;
+    QAction *m_actOpen = nullptr;
+    QAction *m_actSave = nullptr;
+    QAction *m_actExportMd = nullptr;
+    QAction *m_actPrint = nullptr;
+    QAction *m_actCloseDoc = nullptr;
+
+    void setupMacMenuBar();
+    void updateMacMenuBar();
+#endif
 };
 #endif // GUI_MARKDOWN_H

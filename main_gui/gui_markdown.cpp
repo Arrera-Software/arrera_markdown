@@ -9,6 +9,7 @@
 #include <QFileDialog>
 #include <QFileSystemModel>
 #include <QMenu>
+#include <QMenuBar>
 #include <QMessageBox>
 #include <QMimeData>
 #include <QPdfWriter>
@@ -138,6 +139,13 @@ gui_markdown::gui_markdown(QWidget *parent)
             auto_save_timer->start(2000); // Sauvegarde 2 secondes après la dernière modification
         }
     });
+
+    #ifdef Q_OS_MACOS
+    setupMacMenuBar();
+    connect(ui->arrera_hub, &QStackedWidget::currentChanged,
+            this, &gui_markdown::updateMacMenuBar);
+    updateMacMenuBar();
+    #endif
 }
 
 gui_markdown::~gui_markdown()
@@ -1049,3 +1057,113 @@ void gui_markdown::reset_editor_ui()
     ui->spin_nb_colone->setValue(1);
     ui->spin_nb_ligne->setValue(1);
 }
+
+#ifdef Q_OS_MACOS
+void gui_markdown::setupMacMenuBar()
+{
+    QMenuBar *bar = menuBar();
+
+    // Menu Application (déplacé automatiquement sous le menu Arrera Markdown par macOS)
+    QMenu *appMenu = bar->addMenu(tr("Arrera Markdown"));
+    m_actAbout = appMenu->addAction(tr("À propos d'Arrera Markdown"), this, [this]() {
+        ui->arrera_hub->setCurrentWidget(ui->about);
+    });
+    m_actAbout->setMenuRole(QAction::AboutRole);
+
+    m_actPrefs = appMenu->addAction(tr("Paramètres…"), QKeySequence::Preferences,
+                                    this, &gui_markdown::on_btn_setting_clicked);
+    m_actPrefs->setMenuRole(QAction::PreferencesRole);
+
+    // Menu Fichier (Créer/Ouvrir hors éditeur ; Enregistrer/Exporter/Imprimer/Fermer dans l'éditeur)
+    QMenu *fileMenu = bar->addMenu(tr("Fichier"));
+    m_actNew = fileMenu->addAction(tr("Créer…"), QKeySequence::New,
+                                   this, &gui_markdown::on_btn_new_clicked);
+    m_actOpen = fileMenu->addAction(tr("Ouvrir…"), QKeySequence::Open,
+                                    this, &gui_markdown::on_btn_open_clicked);
+    m_actSave = fileMenu->addAction(tr("Enregistrer"), QKeySequence::Save,
+                                    this, &gui_markdown::on_btn_save_clicked);
+    m_actExportMd = fileMenu->addAction(tr("Exporter en Markdown…"),
+                                        this, &gui_markdown::on_btn_export_md_clicked);
+    m_actPrint = fileMenu->addAction(tr("Imprimer / PDF…"), QKeySequence::Print,
+                                     this, &gui_markdown::on_btn_export_print_clicked);
+    m_actCloseDoc = fileMenu->addAction(tr("Fermer le document"), QKeySequence::Close,
+                                        this, &gui_markdown::on_btn_editor_close_clicked);
+
+    // Menus réservés à l'éditeur
+    m_macEditMenu = bar->addMenu(tr("Édition"));
+    m_macEditMenu->addAction(tr("Annuler"), QKeySequence::Undo,
+                             this, &gui_markdown::on_btn_undo_clicked);
+    m_macEditMenu->addAction(tr("Rétablir"), QKeySequence::Redo,
+                             this, &gui_markdown::on_btn_redo_clicked);
+    m_macEditMenu->addSeparator();
+    m_macEditMenu->addAction(tr("Couper"), QKeySequence::Cut,
+                             ui->view_document, &QTextEdit::cut);
+    m_macEditMenu->addAction(tr("Copier"), QKeySequence::Copy,
+                             ui->view_document, &QTextEdit::copy);
+    m_macEditMenu->addAction(tr("Coller"), QKeySequence::Paste,
+                             ui->view_document, &QTextEdit::paste);
+    m_macEditMenu->addSeparator();
+    m_macEditMenu->addAction(tr("Tout sélectionner"), QKeySequence::SelectAll,
+                             ui->view_document, &QTextEdit::selectAll);
+
+    m_macFormatMenu = bar->addMenu(tr("Format"));
+    m_macFormatMenu->addAction(tr("Gras"), QKeySequence::Bold,
+                               this, &gui_markdown::on_btn_bold_clicked);
+    m_macFormatMenu->addAction(tr("Italique"), QKeySequence::Italic,
+                               this, &gui_markdown::on_btn_italique_clicked);
+    m_macFormatMenu->addAction(tr("Souligné"), QKeySequence::Underline,
+                               this, &gui_markdown::on_btn_underline_clicked);
+
+    m_macInsertMenu = bar->addMenu(tr("Insérer"));
+    m_macInsertMenu->addAction(tr("Tableau…"), this, [this]() {
+        ui->tabs_editor->setVisible(true);
+        status_tab = true;
+        ui->tabs_editor->setCurrentIndex(2);
+    });
+    m_macInsertMenu->addAction(tr("Lien internet…"), this, [this]() {
+        ui->tabs_editor->setVisible(true);
+        status_tab = true;
+        ui->tabs_editor->setCurrentWidget(ui->insert_link);
+        ui->e_internet_link->setFocus();
+    });
+    m_macInsertMenu->addSeparator();
+    m_macInsertMenu->addAction(tr("Liste à puces"),
+                               this, &gui_markdown::on_btn_insert_liste_puce_clicked);
+    m_macInsertMenu->addAction(tr("Liste numérotée"),
+                               this, &gui_markdown::on_btn_insert_liste_num_clicked);
+    m_macInsertMenu->addAction(tr("Case à cocher"),
+                               this, &gui_markdown::on_btn_insert_case_cocher_clicked);
+    m_macInsertMenu->addAction(tr("Citation"),
+                               this, &gui_markdown::on_btn_insert_citation_clicked);
+    m_macInsertMenu->addAction(tr("Bloc de code"),
+                               this, &gui_markdown::on_btn_insert_code_clicked);
+    m_macInsertMenu->addAction(tr("Ligne horizontale"),
+                               this, &gui_markdown::on_btn_insert_ligne_clicked);
+
+    m_macViewMenu = bar->addMenu(tr("Affichage"));
+    m_macViewMenu->addAction(tr("Afficher / Masquer la barre supérieure"),
+                             this, &gui_markdown::on_btn_hide_top_clicked);
+    m_macViewMenu->addAction(tr("Afficher / Masquer le panneau d'outils"),
+                             this, &gui_markdown::on_btn_hide_tab_clicked);
+}
+
+void gui_markdown::updateMacMenuBar()
+{
+    const bool inEditor = (ui->arrera_hub->currentWidget() == ui->editor);
+
+    m_actAbout->setVisible(!inEditor);
+    m_actPrefs->setVisible(!inEditor);
+    m_actNew->setVisible(!inEditor);
+    m_actOpen->setVisible(!inEditor);
+
+    m_actSave->setVisible(inEditor);
+    m_actExportMd->setVisible(inEditor);
+    m_actPrint->setVisible(inEditor);
+    m_actCloseDoc->setVisible(inEditor);
+
+    m_macEditMenu->menuAction()->setVisible(inEditor);
+    m_macFormatMenu->menuAction()->setVisible(inEditor);
+    m_macInsertMenu->menuAction()->setVisible(inEditor);
+    m_macViewMenu->menuAction()->setVisible(inEditor);
+}
+#endif
