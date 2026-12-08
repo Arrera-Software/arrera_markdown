@@ -11,6 +11,9 @@ gui_markdown::gui_markdown(QWidget *parent)
 {
     ui->setupUi(this);
 
+    status_top = true;
+    status_tab = true;
+
     ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
     ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
 
@@ -349,7 +352,27 @@ void gui_markdown::on_btn_redo_clicked()
     ui->view_document->setFocus();
 }
 
-void gui_markdown::on_btn_hide_clicked(){}
+void gui_markdown::on_btn_hide_top_clicked() {
+    if (status_top) {
+        ui->TOP_FRAME_EDITOR->hide();
+        status_top = false;
+    }else {
+        ui->TOP_FRAME_EDITOR->show();
+        status_top = true;
+    }
+}
+
+void gui_markdown::on_btn_hide_tab_clicked() {
+    if (status_tab) {
+        ui->tabs_editor->setVisible(false);
+        status_tab = false;
+        ui->btn_hide_tab->setIcon(QIcon(":/icone_gui/right.png"));
+    }else {
+        ui->tabs_editor->setVisible(true);
+        ui->btn_hide_tab->setIcon(QIcon(":/icone_gui/left.png"));
+        status_tab = true;
+    }
+}
 
 void  gui_markdown::on_btn_apply_title_clicked() {
     switch (ui->l_type_title->currentIndex()) {

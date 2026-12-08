@@ -92,7 +92,8 @@ public slots:
     void on_btn_save_clicked();
     void on_btn_undo_clicked();
     void on_btn_redo_clicked();
-    void on_btn_hide_clicked();
+    void on_btn_hide_top_clicked();
+    void on_btn_hide_tab_clicked();
 
     void on_btn_apply_title_clicked();
     void on_btn_bold_clicked();
@@ -121,6 +122,7 @@ private:
     // Objet setting
     CSetting setting_conf;
     Arrera_Theme theme;
+    bool status_top,status_tab;
     // Interface
     gui_create create_ui;
     gui_check_orthographe orthographe_ui;
