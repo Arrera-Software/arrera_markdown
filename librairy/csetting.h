@@ -1,18 +1,10 @@
 #ifndef CSETTING_H
 #define CSETTING_H
 
-#include <QSettings>
 #include <QString>
-#include <QFileInfo>
-#include <QStandardPaths>
-#include <QDir>
+#include <QStringList>
 
-// debut
-/*
-#include <iostream>
-using namespace std;
-*/
-
+class QSettings;
 
 class CSetting {
 private:

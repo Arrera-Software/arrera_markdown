@@ -2,40 +2,22 @@
 #define GUI_MARKDOWN_H
 
 #include <QMainWindow>
-#include <QDragEnterEvent>
-#include <QDropEvent>
-#include <QMimeData>
-#include <QPixmap>
-#include <QDesktopServices>
-#include <QUrl>
-#include <QMessageBox>
-#include <QMenu>
-#include <QAction>
-#include <QFileSystemModel>
-#include <QPrinter>
-#include <QTimer>
-#include <QTextBrowser>
-#include <QPrintDialog>
-#include <QPdfWriter>
-#include <QFileDialog>
-#include <QSaveFile>
-#include "main_gui/gui_create.h"
-#include "librairy/manage_template.h"
-#include "librairy/csocketclient.h"
+#include <QString>
 #include <arrera_qt/arrera_theme.h>
+#include "librairy/csetting.h"
+#include "librairy/csocketclient.h"
+#include "librairy/manage_template.h"
+#include "main_gui/gui_create.h"
 #include "updater/ctigerdemon.h"
-#include <arrera_qt/aframe.h>
-#include <arrera_qt/apushbutton.h>
-#include <arrera_qt/alabel.h>
+
+class QDragEnterEvent;
+class QDropEvent;
+class QFileSystemModel;
+class QModelIndex;
+class QPoint;
+class QTimer;
 
 #define VERSION "dev"
-
-/*
-#include <iostream>
-using namespace std;
- */
-
-
 #define DOC_SITE "https://arrera-software.fr/"
 #define WEB_SITE "https://arrera-software.fr/"
 #define CODE_SOURCE "https://github.com/Arrera-Software/arrera_markdown"
@@ -65,11 +47,9 @@ public:
 
     void action_clicked_template(QString file);
 
-    // Fontion des parametre
-
     // Methode pour la gestion de fichier
     void set_filename(QString f);
-    bool create_markdown_document(QString templates=nullptr);
+    bool create_markdown_document(QString templates = QString());
 
     void open_document_with_path(QString file);
 

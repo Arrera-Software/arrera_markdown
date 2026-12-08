@@ -1,5 +1,7 @@
 #include "librairy/csocketclient.h"
 
+#include <QUrl>
+
 CArreraClient::CArreraClient(const QString &pnameSoft, QObject *parent)
     : QObject{parent}, m_nameSoft{pnameSoft}
 {

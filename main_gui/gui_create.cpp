@@ -1,6 +1,9 @@
 #include "gui_create.h"
 #include "ui_gui_create.h"
 
+#include <QFileDialog>
+#include <QMessageBox>
+
 gui_create::gui_create(CSetting &s,QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::gui_create),

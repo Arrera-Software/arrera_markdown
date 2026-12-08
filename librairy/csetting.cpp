@@ -1,5 +1,10 @@
 #include "csetting.h"
 
+#include <QDir>
+#include <QFileInfo>
+#include <QSettings>
+#include <QStandardPaths>
+
 CSetting::CSetting() : fileOpen(false), fileCreated(false), settings(nullptr) {}
 
 CSetting::CSetting(const QString &namesoft) {

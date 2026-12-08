@@ -1,5 +1,14 @@
 #include "ctigerdemon.h"
 
+#include <QEventLoop>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QTimer>
+#include <QUrl>
+
 CTigerDemon::CTigerDemon(QString name,QString version, QObject* parent)
     : QObject(parent)
 {
@@ -13,9 +22,6 @@ QString CTigerDemon::get_version(){
 
 void CTigerDemon::checkUpdate() {
     int status = set_online_version();
-
-    //cout << status << endl;
-    //cout << "Version local : " << offline_version.toStdString() << "\nVersion en ligne : " << online_version.toStdString() << endl;
 
     if (status != 1) emit updateError(status);
 

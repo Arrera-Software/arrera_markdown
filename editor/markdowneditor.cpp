@@ -3,8 +3,13 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QDesktopServices>
+#include <QEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
 #include <QPalette>
+#include <QPushButton>
 #include <QRegularExpression>
+#include <QResizeEvent>
 #include <QScrollBar>
 #include <QSet>
 #include <QTextBlock>

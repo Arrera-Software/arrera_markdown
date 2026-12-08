@@ -1,10 +1,10 @@
 #ifndef CARRERACLIENT_H
 #define CARRERACLIENT_H
 
-#include <QObject>
-#include <QWebSocket>
 #include <QAbstractSocket>
-#include <QUrl>
+#include <QObject>
+#include <QString>
+#include <QWebSocket>
 
 class CArreraClient : public QObject
 {

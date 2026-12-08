@@ -1,16 +1,16 @@
 #ifndef MARKDOWNEDITOR_H
 #define MARKDOWNEDITOR_H
 
-#include <QEvent>
-#include <QKeyEvent>
-#include <QMouseEvent>
-#include <QPushButton>
-#include <QResizeEvent>
 #include <QStringList>
 #include <QTextEdit>
 #include <QVector>
 #include "editor/markdownhighlighter.h"
 
+class QEvent;
+class QKeyEvent;
+class QMouseEvent;
+class QPushButton;
+class QResizeEvent;
 class QTextTable;
 
 class MarkdownEditor : public QTextEdit

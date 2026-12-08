@@ -1,9 +1,24 @@
 #include "gui_markdown.h"
 #include "ui_gui_markdown.h"
 
+#include <QAction>
+#include <QDesktopServices>
 #include <QDialog>
-#include <QHeaderView>
-#include <QTableWidget>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QFileDialog>
+#include <QFileSystemModel>
+#include <QMenu>
+#include <QMessageBox>
+#include <QMimeData>
+#include <QPdfWriter>
+#include <QPixmap>
+#include <QPrintDialog>
+#include <QPrinter>
+#include <QSaveFile>
+#include <QTextBrowser>
+#include <QTimer>
+#include <QUrl>
 
 
 gui_markdown::gui_markdown(QWidget *parent)

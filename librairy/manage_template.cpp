@@ -1,5 +1,10 @@
 #include "manage_template.h"
 
+#include <QDir>
+#include <QDirIterator>
+#include <QFile>
+#include <QStandardPaths>
+
 manage_template::manage_template(CSetting &s) : setting(s) {
     int os = setting.checkOS();
 
