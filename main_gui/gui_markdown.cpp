@@ -52,7 +52,7 @@ gui_markdown::gui_markdown(QWidget *parent)
 
     update_list_templates();
 
-    #ifdef Q_OS_MAC
+    #ifdef Q_OS_MACOS
     QPixmap icon(":/icone/icon_mac.png");
     ui->tf_btn_icon->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
                                         Qt::SmoothTransformation));
@@ -140,7 +140,7 @@ gui_markdown::gui_markdown(QWidget *parent)
         }
     });
 
-    #ifdef Q_OS_MACOS
+    #ifdef Q_OS_MACOSOS
     setupMacMenuBar();
     connect(ui->arrera_hub, &QStackedWidget::currentChanged,
             this, &gui_markdown::updateMacMenuBar);

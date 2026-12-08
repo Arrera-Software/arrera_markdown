@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
 
     #endif
 
-    #ifdef Q_OS_MAC
+    #ifdef Q_OS_MACOS
         w.setWindowIcon(QIcon(":/icone/icon_mac.png"));
         a.setApplicationName("Arrera Markdown");
         a.setApplicationVersion("I2026-1.00");

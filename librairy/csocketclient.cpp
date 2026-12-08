@@ -10,8 +10,7 @@ CArreraClient::CArreraClient(const QString &pnameSoft, QObject *parent)
     connect(&m_socketClient, &QWebSocket::disconnected, this, &CArreraClient::onDisconnected);
     connect(&m_socketClient, &QWebSocket::textMessageReceived, this, &CArreraClient::onMessageReceived);
     
-    // Correction de la syntaxe d'erreur pour les versions récentes de Qt
-    connect(&m_socketClient, QOverload<QAbstractSocket::SocketError>::of(&QWebSocket::error),
+    connect(&m_socketClient, &QWebSocket::errorOccurred,
             this, &CArreraClient::onError);
 }
 

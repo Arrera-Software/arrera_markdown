@@ -11,7 +11,7 @@ gui_create::gui_create(CSetting &s,QWidget *parent)
 {
     ui->setupUi(this);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QPixmap icon(":/icone/icon_mac.png");
     ui->label_icon_create->setPixmap(icon.scaled(50, 50, Qt::KeepAspectRatio,
                                                  Qt::SmoothTransformation));
