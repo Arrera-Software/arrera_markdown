@@ -303,7 +303,7 @@
                   <rect>
                    <x>0</x>
                    <y>0</y>
-                   <width>57</width>
+                   <width>98</width>
                    <height>32</height>
                   </rect>
                  </property>
@@ -627,7 +627,7 @@
         <item>
          <widget class="ATabWidget" name="tabs_editor">
           <property name="currentIndex">
-           <number>3</number>
+           <number>2</number>
           </property>
           <widget class="QWidget" name="style_text_tab">
            <attribute name="title">
@@ -1163,6 +1163,10 @@
               </property>
               <property name="text">
                <string>Insérer un tableau</string>
+              </property>
+              <property name="icon">
+               <iconset resource="../asset/resource.qrc">
+                <normaloff>:/icone_gui/tableau.png</normaloff>:/icone_gui/tableau.png</iconset>
               </property>
              </widget>
             </item>
