@@ -8,73 +8,40 @@ set(CMAKE_AUTOUIC ON)
 
 include(GNUInstallDirs)
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../Arrera_qt/CMakeLists.txt")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Arrera_qt" "${CMAKE_CURRENT_BINARY_DIR}/arrera_qt_build")
+else()
+    include(FetchContent)
+
+    FetchContent_Declare(
+        arrera_qt
+        GIT_REPOSITORY https://github.com/Arrera-Librairy/Arrera_qt.git
+        GIT_TAG v1.1.1
+    )
+    FetchContent_MakeAvailable(arrera_qt)
+endif()
+
 find_package(Qt6 REQUIRED COMPONENTS
     Gui
     Network
     PrintSupport
-    Qml
-    Quick
-    QuickControls2
-    QuickWidgets
     WebSockets
     Widgets
 )
 
 qt_standard_project_setup()
-if(COMMAND qt_policy AND Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
-    qt_policy(SET QTP0004 NEW)
-endif()
 
 qt_add_executable(arrera_markdown WIN32 MACOSX_BUNDLE
-    custom_widget/apushbutton.cpp custom_widget/apushbutton.h
-    custom_widget/arrera_theme.cpp custom_widget/arrera_theme.h
-    custom_widget/markdowneditor.cpp custom_widget/markdowneditor.h
-    custom_widget/markdownhighlighter.cpp custom_widget/markdownhighlighter.h
-    custom_widget/roundedframe.cpp custom_widget/roundedframe.h
+    editor/markdowneditor.cpp editor/markdowneditor.h
+    editor/markdownhighlighter.cpp editor/markdownhighlighter.h
     librairy/csetting.cpp librairy/csetting.h
     librairy/csocketclient.cpp librairy/csocketclient.h
     librairy/manage_template.cpp librairy/manage_template.h
     main.cpp
-    main_gui/gui_add_table.cpp main_gui/gui_add_table.h main_gui/gui_add_table.ui
-    main_gui/gui_check_orthographe.cpp main_gui/gui_check_orthographe.h main_gui/gui_check_orthographe.ui
     main_gui/gui_create.cpp main_gui/gui_create.h main_gui/gui_create.ui
-    main_gui/gui_export.cpp main_gui/gui_export.h main_gui/gui_export.ui
     main_gui/gui_markdown.cpp main_gui/gui_markdown.h main_gui/gui_markdown.ui
     updater/ctigerdemon.cpp updater/ctigerdemon.h
 )
-
-set(qml_files
-    asset/widget/welcome_gui.qml
-    asset/widget/about_btn.qml
-    asset/widget/welcome_space_setting.qml
-    asset/widget/editor_menu_one.qml
-    asset/widget/editor_menu_two.qml
-    asset/widget/add_space_setting.qml
-    asset/widget/del_space_setting.qml
-    asset/widget/setting_center_page.qml
-    asset/widget/welcome_add.qml
-    asset/widget/welcome_view_template.qml
-    asset/widget/editor_menu_three.qml
-)
-foreach(qml_file IN LISTS qml_files)
-    get_filename_component(qml_name "${qml_file}" NAME)
-    set_source_files_properties("${qml_file}" PROPERTIES
-        QT_RESOURCE_ALIAS "widget/${qml_name}"
-    )
-endforeach()
-
-qt_add_qml_module(arrera_markdown
-    URI arrera_markdown
-    VERSION ${PROJECT_VERSION}
-    QML_FILES ${qml_files}
-    RESOURCE_PREFIX /qml
-    NO_RESOURCE_TARGET_PATH
-)
-
-# Avoid collision between executable name and QML module directory (QTBUG-98568).
-if(NOT WIN32 AND NOT APPLE)
-    set_property(TARGET arrera_markdown PROPERTY OUTPUT_NAME arrera_markdown_app)
-endif()
 
 if(APPLE)
     set(MACOSX_BUNDLE_ICON_FILE arrera_markdown.icns)
@@ -82,6 +49,13 @@ if(APPLE)
         MACOSX_PACKAGE_LOCATION "Resources"
     )
     target_sources(arrera_markdown PRIVATE asset/arrera_markdown.icns)
+    set_target_properties(arrera_markdown PROPERTIES
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/asset/Info.plist.in"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "fr.arrera-software.arrera-markdown"
+        MACOSX_BUNDLE_BUNDLE_NAME "Arrera Markdown"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+    )
 endif()
 
 target_include_directories(arrera_markdown PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
@@ -91,12 +65,9 @@ target_link_libraries(arrera_markdown PRIVATE
     Qt::Gui
     Qt::Network
     Qt::PrintSupport
-    Qt::Qml
-    Qt::Quick
-    Qt::QuickControls2
-    Qt::QuickWidgets
     Qt::WebSockets
     Qt::Widgets
+    Arrera::Qt
 )
 
 
@@ -194,10 +165,9 @@ install(TARGETS arrera_markdown
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
-qt_generate_deploy_qml_app_script(
+qt_generate_deploy_app_script(
     TARGET arrera_markdown
     OUTPUT_SCRIPT deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
-    DEPLOY_USER_QML_MODULES_ON_UNSUPPORTED_PLATFORM
 )
 install(SCRIPT ${deploy_script})

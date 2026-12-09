@@ -1,6 +1,9 @@
 #include "gui_create.h"
 #include "ui_gui_create.h"
 
+#include <QFileDialog>
+#include <QMessageBox>
+
 gui_create::gui_create(CSetting &s,QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::gui_create),
@@ -8,7 +11,7 @@ gui_create::gui_create(CSetting &s,QWidget *parent)
 {
     ui->setupUi(this);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QPixmap icon(":/icone/icon_mac.png");
     ui->label_icon_create->setPixmap(icon.scaled(50, 50, Qt::KeepAspectRatio,
                                                  Qt::SmoothTransformation));
@@ -39,6 +42,7 @@ void gui_create::view_normal(bool visible){
 
         ui->list_space_create->addItems(space);
         ui->list_template->addItems(ftemplate);
+        ui->l_file_type->setCurrentIndex(0);
     }
 
     QDialog::setVisible(visible);
@@ -59,6 +63,7 @@ void gui_create::view_with_template(bool visible,QString t_file){
         ui->list_space_template->clear();
 
         ui->list_space_template->addItems(space);
+        ui->l_file_type->setCurrentIndex(0);
     }
 
     QDialog::setVisible(visible);
@@ -71,7 +76,9 @@ void gui_create::setListTemplate(QStringList liste){
 
 void gui_create::on_btn_create_clicked()
 {
-    QString filename,name,templates,space;
+    QString filename,name,templates,space,type;
+
+    type = ui->l_file_type->currentText();
 
     if (!with_template){
         name = ui->entry_name->text();
@@ -87,7 +94,7 @@ void gui_create::on_btn_create_clicked()
 
     if (name.isEmpty()){
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Impossible de crée un document vide");
+                                 "Impossible de créer un document vide");
         this->close();
         return;
     }
@@ -100,13 +107,18 @@ void gui_create::on_btn_create_clicked()
             QFileDialog::ShowDirsOnly
             );
         if (space.isEmpty()){
-            QMessageBox::information(this,"Arrera Markdown","Creation du document annuler");
+            QMessageBox::information(this,"Arrera Markdown","Création du document annulée");
             this->close();
             return;
         }
     }
 
-    filename = space+"/"+name+".amd";
+    if (name.endsWith(".amd", Qt::CaseInsensitive) || name.endsWith(".md", Qt::CaseInsensitive)) {
+        filename = space + "/" + name;
+    } else {
+        QString ext = (type == "Markdown (.md)") ? ".md" : ".amd";
+        filename = space + "/" + name + ext;
+    }
 
     this->close();
 

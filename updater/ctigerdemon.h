@@ -1,23 +1,9 @@
 #ifndef CTIGERDEMON_H
 #define CTIGERDEMON_H
 
+#include <QJsonObject>
 #include <QObject>
 #include <QString>
-#include <QNetworkAccessManager>
-#include <QJsonObject>
-#include <QNetworkReply>
-#include <QNetworkRequest>
-#include <QJsonDocument>
-#include <QJsonArray>
-#include <QEventLoop>
-#include <QTimer>
-#include <QUrl>
-// Debug
-/*
-#include <iostream>
-using namespace std;
-*/
-
 
 class CTigerDemon : public QObject
 {

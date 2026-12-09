@@ -2,12 +2,9 @@
 #define GUI_CREATE_H
 
 #include <QDialog>
-#include <QFileDialog>
-#include <QMessageBox>
+#include <QString>
+#include <QStringList>
 #include "librairy/csetting.h"
-
-/*#include <iostream>
-using namespace std;*/
 
 namespace Ui {
 class gui_create;
@@ -25,7 +22,7 @@ public:
     void setListTemplate(QStringList liste);
 
 signals:
-    void s_create(QString path,QString templates=nullptr);
+    void s_create(QString path, QString templates = QString());
 
 private slots:
     void on_btn_create_clicked();

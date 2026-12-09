@@ -1,7 +1,8 @@
 #ifndef MANAGE_TEMPLATE_H
 #define MANAGE_TEMPLATE_H
+
+#include <QString>
 #include <QStringList>
-#include <QDirIterator>
 #include "librairy/csetting.h"
 
 class manage_template

@@ -31,7 +31,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="RoundedFrame" name="frame_top_create">
+    <widget class="AFrame" name="frame_top_create">
      <property name="maximumSize">
       <size>
        <width>500</width>
@@ -92,7 +92,7 @@
          </font>
         </property>
         <property name="text">
-         <string>Creation d'un document</string>
+         <string>Création d'un document</string>
         </property>
        </widget>
       </item>
@@ -107,7 +107,7 @@
      <widget class="QWidget" name="normal">
       <layout class="QVBoxLayout" name="verticalLayout_3">
        <item>
-        <widget class="RoundedFrame" name="frame_middle_create">
+        <widget class="AFrame" name="frame_middle_create">
          <property name="frameShape">
           <enum>QFrame::Shape::StyledPanel</enum>
          </property>
@@ -130,7 +130,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="list_space_create"/>
+             <widget class="AComboBox" name="list_space_create"/>
             </item>
            </layout>
           </item>
@@ -149,7 +149,32 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="list_template"/>
+             <widget class="AComboBox" name="list_template"/>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_8">
+            <item>
+             <widget class="ALabel" name="label_type_file">
+              <property name="text">
+               <string>Type de fichier :</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="AComboBox" name="l_file_type">
+              <item>
+               <property name="text">
+                <string>Arrera markdown (.amd)</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Markdown (.md)</string>
+               </property>
+              </item>
+             </widget>
             </item>
            </layout>
           </item>
@@ -168,7 +193,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="entry_name"/>
+             <widget class="ALineEdit" name="entry_name"/>
             </item>
            </layout>
           </item>
@@ -180,7 +205,7 @@
      <widget class="QWidget" name="with_template">
       <layout class="QVBoxLayout" name="verticalLayout_4">
        <item>
-        <widget class="RoundedFrame" name="frame">
+        <widget class="AFrame" name="frame">
          <property name="frameShape">
           <enum>QFrame::Shape::StyledPanel</enum>
          </property>
@@ -198,7 +223,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="entry_name_template"/>
+             <widget class="ALineEdit" name="entry_name_template"/>
             </item>
            </layout>
           </item>
@@ -212,7 +237,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="list_space_template"/>
+             <widget class="AComboBox" name="list_space_template"/>
             </item>
            </layout>
           </item>
@@ -245,15 +270,30 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>RoundedFrame</class>
+   <class>AComboBox</class>
+   <extends>QComboBox</extends>
+   <header location="global">arrera_qt/acombobox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>AFrame</class>
    <extends>QFrame</extends>
-   <header location="global">custom_widget/roundedframe.h</header>
+   <header location="global">arrera_qt/aframe.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ALabel</class>
+   <extends>QLabel</extends>
+   <header location="global">arrera_qt/alabel.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ALineEdit</class>
+   <extends>QLineEdit</extends>
+   <header location="global">arrera_qt/alineedit.h</header>
   </customwidget>
   <customwidget>
    <class>APushButton</class>
    <extends>QPushButton</extends>
-   <header location="global">custom_widget/apushbutton.h</header>
+   <header location="global">arrera_qt/apushbutton.h</header>
   </customwidget>
  </customwidgets>
  <resources>

@@ -1,95 +1,64 @@
 #include "gui_markdown.h"
 #include "ui_gui_markdown.h"
 
+#include <QAction>
+#include <QDesktopServices>
+#include <QDialog>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QFileDialog>
+#include <QFileSystemModel>
+#include <QMenu>
+#include <QMenuBar>
+#include <QMessageBox>
+#include <QMimeData>
+#include <QPdfWriter>
+#include <QPixmap>
+#include <QPrintDialog>
+#include <QPrinter>
+#include <QSaveFile>
+#include <QTextBrowser>
+#include <QTimer>
+#include <QUrl>
+
 
 gui_markdown::gui_markdown(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::gui_markdown),setting_conf("arrera_markdown"),create_ui(setting_conf,this),
-    orthographe_ui(this),template_manager(setting_conf),table_ui(this),
-    export_ui(this),theme(this),update_demon("markdown",VERSION,this),
+    template_manager(setting_conf),
+    theme(this),update_demon("markdown",VERSION,this),
     link_assistant("arrera_markdown",this)
 {
     ui->setupUi(this);
 
+    setAcceptDrops(true);
+    ui->view_document->setAcceptDrops(false);
+    ui->view_correction->setReadOnly(true);
+    reset_editor_ui();
+
+
+    ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
+    ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
+
     file_conf_just_created = setting_conf.getFileCreated();
 
     if (file_conf_just_created){
-        ui->arrera_hub->setCurrentIndex(index_setting);
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_add);
+        ui->arrera_hub->setCurrentWidget(ui->setting);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
+    } else {
+        ui->arrera_hub->setCurrentWidget(ui->main);
     }
 
-    // Mise en place du theme
-    theme.loadThemeFromJson(":/theme/theme/theme_bleu_blanc.json");
+    update_list_templates();
 
-    index_main = ui->arrera_hub->indexOf(ui->main);
-    index_about = ui->arrera_hub->indexOf(ui->about);
-    index_setting = ui->arrera_hub->indexOf(ui->setting);
-    index_editor = ui->arrera_hub->indexOf(ui->editor);
-
-    index_setting_space_welcome = ui->save_space->indexOf(ui->welcome_space);
-    index_setting_add_space = ui->save_space->indexOf(ui->add_space);
-    index_setting_del_space = ui->save_space->indexOf(ui->suppr_space);
-
-    index_welcome_add = ui->welcome_arrera_hub->indexOf(ui->add_welcome);
-    index_welcome_space = ui->welcome_arrera_hub->indexOf(ui->space_welcome);
-    index_welcome_template = ui->welcome_arrera_hub->indexOf(ui->template_welcome);
-
-    ui->arrera_hub->setCurrentIndex(index_main);
-
-
-    ui->main_quick_widget->rootContext()->setContextProperty("main", this);
-    ui->about_qwidget_setting->rootContext()->setContextProperty("main", this);
-
-    ui->qwidget_space_welcome->rootContext()->setContextProperty("main", this);
-    ui->qwidget_space_add->rootContext()->setContextProperty("main", this);
-    ui->qwidget_space_del->rootContext()->setContextProperty("main", this);
-    ui->qwidget_setting->rootContext()->setContextProperty("main", this);
-    ui->qwidget_add_welcome->rootContext()->setContextProperty("main", this);
-
-    ui->qwidget_menu_editor->rootContext()->setContextProperty("main", this);
-
-    ui->main_quick_widget->setClearColor(Qt::transparent);
-    ui->main_quick_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->about_qwidget_setting->setClearColor(Qt::transparent);
-    ui->about_qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_space_welcome->setClearColor(Qt::transparent);
-    ui->qwidget_space_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_space_add->setClearColor(Qt::transparent);
-    ui->qwidget_space_add->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_space_del->setClearColor(Qt::transparent);
-    ui->qwidget_space_del->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_setting->setClearColor(Qt::transparent);
-    ui->qwidget_setting->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_add_welcome->setClearColor(Qt::transparent);
-    ui->qwidget_add_welcome->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_menu_editor->setClearColor(Qt::transparent);
-    ui->qwidget_menu_editor->setAttribute(Qt::WA_AlwaysStackOnTop);
-
-    ui->qwidget_view_template->rootContext()->setContextProperty("osTemplatePath",
-                                                                 QUrl::fromLocalFile(
-                                                                     template_manager.get_template_folder()));
-
-    ui->qwidget_view_template->setSource(QUrl(QStringLiteral("qrc:/qml/widget/welcome_view_template.qml")));
-    ui->qwidget_view_template->setResizeMode(QQuickWidget::SizeRootObjectToView);
-    ui->qwidget_view_template->rootContext()->setContextProperty("main", this);
-
-    #ifdef Q_OS_MAC
+    #ifdef Q_OS_MACOS
     QPixmap icon(":/icone/icon_mac.png");
     ui->tf_btn_icon->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
                                         Qt::SmoothTransformation));
     ui->about_label_icon->setPixmap(icon.scaled(
         QSize(200,200),
         Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    ui->tf_btn_icone_editor->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
-                                                 Qt::SmoothTransformation));
     #endif
     #ifdef Q_OS_LINUX
     QPixmap icon(":/icone/icon_linux.png");
@@ -99,7 +68,11 @@ gui_markdown::gui_markdown(QWidget *parent)
     #endif
 
     update_list_workspace_welcome();
-    ui->welcome_arrera_hub->setCurrentIndex(index_welcome_add);
+    if (setting_conf.getSectionKeys("workspace").isEmpty()){
+        ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
+    } else {
+        ui->welcome_arrera_hub->setCurrentWidget(ui->space_welcome);
+    }
 
     model = new QFileSystemModel(this);
 
@@ -122,14 +95,6 @@ gui_markdown::gui_markdown(QWidget *parent)
             this, &gui_markdown::open_file_with_tree_view);
     connect(ui->tree_view_file_space, &QTreeView::customContextMenuRequested,
             this, &gui_markdown::tree_view_context_menu);
-
-    // Partie insert table
-    connect(&table_ui, &gui_add_table::create_table,
-            this, &gui_markdown::on_insert_table);
-
-    // Partie export
-    connect(&export_ui, &gui_export::export_document,
-            this, &gui_markdown::on_export_document);
 
     // Connect de la partie update
     ui->about_label_version->setText(update_demon.get_version());
@@ -156,20 +121,12 @@ gui_markdown::gui_markdown(QWidget *parent)
         }
     });
 
-    test_update();
+    on_btn_about_update_clicked();
 
     link_assistant.connectToServeur("ws://localhost:6780");
 
     connect(&link_assistant, &CArreraClient::messageReceived, this,
             &gui_markdown::gestion_message_assistant);
-
-    // Partie orthographe
-    connect(&orthographe_ui,&gui_check_orthographe::new_text,this,[=](QString text){
-        ui->view_document->clear();
-        ui->view_document->setPlainText(text);
-        save_document();
-        QMessageBox::information(this,"Arrera Markdown","Texte corrigé");
-    });
 
     // Configuration de la sauvegarde automatique
     auto_save_timer = new QTimer(this);
@@ -177,11 +134,18 @@ gui_markdown::gui_markdown(QWidget *parent)
     connect(auto_save_timer, &QTimer::timeout, this, [this](){
         save_document();
     });
-    connect(ui->view_document, &QPlainTextEdit::textChanged, this, [this](){
+    connect(ui->view_document, &QTextEdit::textChanged, this, [this](){
         if (!filename.isEmpty()) {
             auto_save_timer->start(2000); // Sauvegarde 2 secondes après la dernière modification
         }
     });
+
+    #ifdef Q_OS_MACOSOS
+    setupMacMenuBar();
+    connect(ui->arrera_hub, &QStackedWidget::currentChanged,
+            this, &gui_markdown::updateMacMenuBar);
+    updateMacMenuBar();
+    #endif
 }
 
 gui_markdown::~gui_markdown()
@@ -194,74 +158,50 @@ void gui_markdown::close(){
     QMainWindow::close();
 }
 
-void gui_markdown::view_espace(){
+void gui_markdown::on_btn_space_clicked(){
     QStringList w =  setting_conf.getSectionKeys("workspace");
 
     update_list_workspace_welcome();
 
     if (w.isEmpty()){
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_add);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
     }else{
-        ui->welcome_arrera_hub->setCurrentIndex(index_welcome_space);
+        ui->welcome_arrera_hub->setCurrentWidget(ui->space_welcome);
     }
 }
 
-void gui_markdown::view_template(){
-    ui->welcome_arrera_hub->setCurrentIndex(index_welcome_template);
+void gui_markdown::on_btn_template_clicked(){
+    ui->welcome_arrera_hub->setCurrentWidget(ui->template_welcome);
 }
 
-void gui_markdown::create_document(){
+void gui_markdown::on_btn_new_clicked(){
     create_ui.setListTemplate(template_manager.get_list_template());
     create_ui.view_normal(true);
-    change_page_editor(1);
 }
 
-void gui_markdown::back_setting(){
+void gui_markdown::on_btn_back_wellcome_setting_clicked(){
     update_list_workspace_welcome();
-    ui->arrera_hub->setCurrentIndex(index_main);
+    ui->arrera_hub->setCurrentWidget(ui->main);
 }
 
-void gui_markdown::back_about(){
-    ui->arrera_hub->setCurrentIndex(index_main);
+void gui_markdown::on_btn_about_back_clicked(){
+    ui->arrera_hub->setCurrentWidget(ui->main);
 }
 
-void gui_markdown::view_setting(){
-    ui->arrera_hub->setCurrentIndex(index_setting);
-    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+void gui_markdown::on_btn_setting_clicked(){
+    ui->arrera_hub->setCurrentWidget(ui->setting);
+    ui->save_space->setCurrentWidget(ui->welcome_space);
     ui->entry_name_space->clear();
     update_label_view_space();
-}
-
-void gui_markdown::change_page_editor(int n){
-    QString file;
-
-    switch (n){
-    case 1:
-        file = "qrc:/qml/widget/editor_menu_one.qml";
-        break;
-    case 2:
-        file = "qrc:/qml/widget/editor_menu_two.qml";
-        break;
-    case 3:
-        file = "qrc:/qml/widget/editor_menu_three.qml";
-        break;
-    default:
-        file = "qrc:/qml/widget/editor_menu_one.qml";
-        break;
-    }
-
-    QMetaObject::invokeMethod(ui->qwidget_menu_editor, [=](){
-        ui->qwidget_menu_editor->setSource(QUrl(file));
-    }, Qt::QueuedConnection);
 }
 
 void gui_markdown::change_page_setting_space(int n){
     switch (n){
     case 1:
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
         break;
     case 2:
-        ui->save_space->setCurrentIndex(index_setting_add_space);
+        ui->save_space->setCurrentWidget(ui->add_space);
         break;
     case 3:{
 
@@ -269,33 +209,50 @@ void gui_markdown::change_page_setting_space(int n){
 
         if (list_workspace.isEmpty()){
             QMessageBox::information(this, "Arrera Markdown",
-                                     "Il n'y a pas d'espace de travail enregistrer");
-            ui->save_space->setCurrentIndex(index_setting_space_welcome);
+                                     "Il n'y a pas d'espace de travail enregistré");
+            ui->save_space->setCurrentWidget(ui->welcome_space);
             break;
         }
 
         ui->list_del_spac->clear();
         ui->list_del_spac->addItems(list_workspace);
-        ui->save_space->setCurrentIndex(index_setting_del_space);
+        ui->save_space->setCurrentWidget(ui->suppr_space);
         break;
     }
     default:
-        ui->save_space->setCurrentIndex(index_setting_space_welcome);
+        ui->save_space->setCurrentWidget(ui->welcome_space);
         break;
     }
 }
 
-void gui_markdown::open_document_btn_welcome(){
+void gui_markdown::on_btn_add_space_clicked() {
+    ui->save_space->setCurrentWidget(ui->add_space);
+}
+void gui_markdown::on_btn_del_space_clicked() {
+    QStringList list_workspace = setting_conf.getSectionKeys("workspace");
+
+    if (list_workspace.isEmpty()){
+        QMessageBox::information(this, "Arrera Markdown",
+                                 "Il n'y a pas d'espace de travail enregistré");
+        ui->save_space->setCurrentWidget(ui->welcome_space);
+    }
+
+    ui->list_del_spac->clear();
+    ui->list_del_spac->addItems(list_workspace);
+    ui->save_space->setCurrentWidget(ui->suppr_space);
+}
+
+void gui_markdown::on_btn_open_clicked(){
     QString file = QFileDialog::getOpenFileName(
         this,
         tr("Sélectionner un fichier Arrera Markdown"),
         QDir::homePath(),
-        tr("Fichiers AMD (*.amd)")
+        tr("Documents Markdown (*.amd *.md);;Fichiers AMD (*.amd);;Fichiers Markdown (*.md)")
         );
 
     if (file.isEmpty()){
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Aucun fichier selectionner");
+                                 "Aucun fichier sélectionné");
         return;
     }
 
@@ -304,17 +261,13 @@ void gui_markdown::open_document_btn_welcome(){
 
 void gui_markdown::insert_one_text(QString chars){
     if (!chars.isEmpty()&&chars!=""){
-        QPlainTextEdit *edit = ui->view_document;
+        QTextEdit *edit = ui->view_document;
 
         QTextCursor cursor = edit->textCursor();
 
         cursor.insertText(chars);
         edit->setTextCursor(cursor);
     }
-}
-
-void gui_markdown::insert_table(){
-    table_ui.show();
 }
 
 void gui_markdown::print_document(){
@@ -334,32 +287,51 @@ void gui_markdown::print_document(){
     delete browser;
 }
 
-void gui_markdown::export_document(){
-    export_ui.show();
-}
-
 void gui_markdown::action_clicked_template(QString file){
     create_ui.view_with_template(true,file);
 }
 
-void gui_markdown::reset_templates(){
-    if (template_manager.
-        reset_template())QMessageBox::information(this,
+void gui_markdown::on_btn_setting_reset_template_clicked(){
+    if (template_manager.reset_template()){
+        update_list_templates();
+        QMessageBox::information(this,
                                  "Arrera Markdown",
                                  "Les templates ont bien été remis à zéro");
+    }
     else QMessageBox::critical(this,
                               "Arrera Markdown",
                               "Une erreur s'est produite lors du reset des templates");
 }
 
-void gui_markdown::test_update(){
+void gui_markdown::on_btn_valide_setting_define_main_space_clicked() {
+    QString space = ui->list_space_setting->currentText();
+
+    QStringList spaces = setting_conf.getSectionKeys("workspace");
+
+    if (spaces.contains(space)) {
+        if (setting_conf.setValeur("main_workspace","workspace",space)) {
+            QMessageBox::information(this,"Espace de travail",""
+                                                              "Espace de travail principal enregistré");
+        }
+    }
+
+}
+
+void gui_markdown::on_btn_about_update_clicked(){
     update_demon.checkUpdate();
+}
+
+void gui_markdown::on_btn_about_doc_clicked() {
+    open_web_page(DOC_SITE);
+}
+void gui_markdown::on_btn_about_source_clicked() {
+    open_web_page(CODE_SOURCE);
 }
 
 
 void gui_markdown::on_tf_btn_icon_clicked()
 {
-    ui->arrera_hub->setCurrentIndex(index_about);
+    ui->arrera_hub->setCurrentWidget(ui->about);
 }
 
 void gui_markdown::open_web_page(QString p){
@@ -368,23 +340,156 @@ void gui_markdown::open_web_page(QString p){
 }
 
 
-void gui_markdown::on_tf_btn_icone_editor_clicked()
+void gui_markdown::on_btn_editor_close_clicked()
 {
+    auto_save_timer->stop();
     save_document();
     filename = "";
     ui->view_document->clear();
+    reset_editor_ui();
     update_list_workspace_welcome();
-    ui->arrera_hub->setCurrentIndex(index_main);
+    ui->arrera_hub->setCurrentWidget(ui->main);
 }
 
-void gui_markdown::add_workspace(){
+void gui_markdown::on_btn_save_clicked() {
+    if (save_document()) {
+        QMessageBox::information(this,
+            "Sauvegarde",
+            "Sauvegardé avec succès");
+    }else {
+        QMessageBox::information(this,
+            "Sauvegarde",
+            "Problème durant la sauvegarde");
+    }
+}
+
+void gui_markdown::on_btn_undo_clicked()
+{
+    ui->view_document->undo();
+    ui->view_document->setFocus();
+}
+
+void gui_markdown::on_btn_redo_clicked()
+{
+    ui->view_document->redo();
+    ui->view_document->setFocus();
+}
+
+void gui_markdown::on_btn_hide_top_clicked() {
+    if (status_top) {
+        ui->TOP_FRAME_EDITOR->hide();
+        status_top = false;
+    }else {
+        ui->TOP_FRAME_EDITOR->show();
+        status_top = true;
+    }
+}
+
+void gui_markdown::on_btn_hide_tab_clicked() {
+    if (status_tab) {
+        ui->tabs_editor->setVisible(false);
+        status_tab = false;
+        ui->btn_hide_tab->setIcon(QIcon(":/icone_gui/right.png"));
+    }else {
+        ui->tabs_editor->setVisible(true);
+        ui->btn_hide_tab->setIcon(QIcon(":/icone_gui/left.png"));
+        status_tab = true;
+    }
+}
+
+void  gui_markdown::on_btn_apply_title_clicked() {
+    switch (ui->l_type_title->currentIndex()) {
+        case 0: // "Titre H1"
+            apply_title("# ");
+            break;
+        case 1: // "Titre H2"
+            apply_title("## ");
+            break;
+        case 2: // "Titre H3"
+            apply_title("### ");
+            break;
+        default:
+            break;
+    }
+
+    ui->l_type_title->setCurrentIndex(0);
+}
+
+void  gui_markdown::on_btn_bold_clicked() {
+    apply_inline_format("**");
+}
+void  gui_markdown::on_btn_italique_clicked() {
+    apply_inline_format("_");
+}
+void  gui_markdown::on_btn_underline_clicked() {
+    apply_inline_format("++");
+}
+
+void gui_markdown::on_btn_insert_tableau_clicked() {
+    int ligne = ui->spin_nb_ligne->value();
+    int colone = ui->spin_nb_colone->value();
+
+    on_insert_table(ligne,colone);
+
+    ui->spin_nb_ligne->setValue(1);
+    ui->spin_nb_colone->setValue(1);
+}
+
+void gui_markdown::on_btn_insert_intenet_link_clicked() {
+    QString name = ui->e_internet_name->text();
+    QString link = ui->e_internet_link->text();
+
+    ui->e_internet_name->clear();
+    ui->e_internet_link->clear();
+
+    if (name.isEmpty() || link.isEmpty()) {
+        return;
+    }
+
+    insert_one_text("["+name+"]("+link+")\n");
+}
+
+void gui_markdown::on_btn_insert_liste_puce_clicked() {
+    insert_one_text("- Liste\n- Liste\n");
+}
+
+void gui_markdown::on_btn_insert_case_cocher_clicked() {
+    insert_one_text("- [ ] Case\n- [ ] Case\n");
+}
+
+void gui_markdown::on_btn_insert_liste_num_clicked() {
+    insert_one_text("1. Liste\n2. Liste\n");
+}
+
+void gui_markdown::on_btn_insert_citation_clicked() {
+    insert_one_text("> Citation\n");
+}
+
+void gui_markdown::on_btn_insert_code_clicked() {
+    insert_one_text("```\n\n```");
+}
+
+void gui_markdown::on_btn_insert_ligne_clicked() {
+
+    insert_one_text("\n---");
+}
+
+void gui_markdown::on_btn_export_md_clicked() {
+    on_export_document("md");
+}
+
+void gui_markdown::on_btn_export_print_clicked() {
+    print_document();
+}
+
+void gui_markdown::on_btn_add_space_validate_clicked(){
     QString name = ui->entry_name_space->text();
     ui->entry_name_space->clear();
 
     if (name.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Imposible d'ajouter un espace de travail sans nom");
-        change_page_editor(1);
+                              "Impossible d'ajouter un espace de travail sans nom");
+        change_page_setting_space(1);
         return;
     }
 
@@ -397,32 +502,51 @@ void gui_markdown::add_workspace(){
 
     if (dir.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Aucun dossier selectionner");
+                              "Aucun dossier sélectionné");
         change_page_setting_space(1);
         return;
     }
 
     if (setting_conf.setValeur("workspace",name,dir)){
         QMessageBox::information(this, "Arrera Markdown",
-                                 "L'espace "+name+" a bien ete ajouter");
+                                 "L'espace "+name+" a bien été ajouté");
         change_page_setting_space(1);
         update_label_view_space();
         return;
     }else{
         QMessageBox::critical(this,"Arrera Markdown",
-                              "L'espace n'a pas pu etre rajouter");
+                              "L'espace n'a pas pu être ajouté");
         change_page_setting_space(1);
         return;
     }
+}
+
+void gui_markdown::on_btn_cancel_add_space_clicked() {
+    ui->save_space->setCurrentWidget(ui->welcome_space);
+}
+
+void gui_markdown::on_btn_cancel_space_del_clicked() {
+    ui->save_space->setCurrentWidget(ui->welcome_space);
 }
 
 void gui_markdown::update_label_view_space(){
     QStringList space = setting_conf.getSectionKeys("workspace");
 
     if (space.isEmpty()){
-        ui->label_setting_liste_space->setText("Pas d'espace de travail enregister");
+        ui->label_setting_liste_space->setText("Pas d'espace de travail enregistré");
+        ui->f_main_workspace->hide();
         return;
     }
+
+    ui->f_main_workspace->show();
+    ui->list_space_setting->clear();
+    ui->list_space_setting->addItems(space);
+
+    QString mainSpace = setting_conf.getValeur("main_workspace", "workspace");
+    if (mainSpace != "error" && space.contains(mainSpace)) {
+        ui->list_space_setting->setCurrentText(mainSpace);
+    }
+
 
     QString name_space,directory_space,text_space;
 
@@ -431,6 +555,9 @@ void gui_markdown::update_label_view_space(){
         directory_space = setting_conf.getValeur("workspace",name_space);
         text_space = text_space+"- "+name_space+" : "+directory_space+"\n";
     }
+
+
+
     ui->label_setting_liste_space->setText(text_space);
 }
 
@@ -444,6 +571,10 @@ void gui_markdown::update_list_workspace_welcome(){
     ui->list_view_workspace_welcome->clear();
     ui->list_view_workspace_welcome->addItems(list_workspace);
 
+    QString mainSpace = setting_conf.getValeur("main_workspace", "workspace");
+    if (mainSpace != "error" && list_workspace.contains(mainSpace)) {
+        ui->list_view_workspace_welcome->setCurrentText(mainSpace);
+    }
 }
 
 void gui_markdown::update_tree_welcome(){
@@ -454,7 +585,7 @@ void gui_markdown::update_tree_welcome(){
         QMessageBox::critical(this,"Arrera Markdown","Erreur");
     }else {
         model->setRootPath(directory);
-        model->setNameFilters(QStringList() << "*.amd");
+        model->setNameFilters(QStringList() << "*.amd" << "*.md");
         model->setNameFilterDisables(false);
         model->setFilter(QDir::Files | QDir::AllDirs | QDir::NoDotAndDotDot);
 
@@ -466,24 +597,27 @@ void gui_markdown::update_tree_welcome(){
     }
 }
 
-void gui_markdown::del_workspace(){
+void gui_markdown::on_btn_del_space_validate_clicked(){
     QString valeur = ui->list_del_spac->currentText();
 
     if (valeur.isEmpty()){
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Une erreur c'est produite");
+                              "Une erreur s'est produite");
         return;
     }
 
     if (setting_conf.supprValeur("workspace",valeur)){
+        if (valeur == setting_conf.getValeur("main_workspace", "workspace")) {
+            setting_conf.supprValeur("main_workspace", "workspace");
+        }
         QMessageBox::information(this, "Arrera Markdown",
-                                 "L'espace "+valeur+" a bien ete supprimer");
+                                 "L'espace "+valeur+" a bien été supprimé");
     }else{
         QMessageBox::critical(this,"Arrera Markdown",
-                              "Imposible de supprimer l'espace");
+                              "Impossible de supprimer l'espace");
     }
 
-    ui->save_space->setCurrentIndex(index_setting_space_welcome);
+    ui->save_space->setCurrentWidget(ui->welcome_space);
 
     update_label_view_space();
 }
@@ -499,7 +633,7 @@ bool gui_markdown::save_document(){
     if (file.open(QIODevice::WriteOnly | QIODevice::Text)){
         QTextStream out(&file);
 
-        view_content = ui->view_document->toPlainText();
+        view_content = ui->view_document->toMarkdownContent();
 
         out << view_content ;
 
@@ -512,19 +646,24 @@ void gui_markdown::set_filename(QString f){
     filename = f;
 }
 
-void gui_markdown::close_document(){
-    save_document();
-    filename = "";
-    ui->view_document->clear();
-}
-
 void gui_markdown::open_document_with_path(QString file){
+    if (!file.endsWith(".amd", Qt::CaseInsensitive) &&
+        !file.endsWith(".md", Qt::CaseInsensitive)) {
+        QMessageBox::information(this, "Arrera Markdown",
+                                 "Format de fichier non pris en charge (seuls .amd et .md sont supportés)");
+        return;
+    }
+
     QFile file_open(file);
 
     if (!file_open.exists()){
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Le fichier existe pas");
+                                 "Le fichier n'existe pas");
         return;
+    }
+
+    if (!filename.isEmpty() && filename != file) {
+        save_document();
     }
 
     if (file_open.open(QIODevice::ReadOnly | QIODevice::Text)){
@@ -533,21 +672,58 @@ void gui_markdown::open_document_with_path(QString file){
 
         QString content = in.readAll();
 
+        auto_save_timer->stop();
         ui->view_document->clear();
 
-        ui->view_document->setPlainText(content);
+        ui->view_document->setMarkdownContent(content);
 
-        ui->arrera_hub->setCurrentIndex(index_editor);
+        reset_editor_ui();
+        ui->arrera_hub->setCurrentWidget(ui->editor);
 
         file_open.close();
 
         return;
     }else {
         QMessageBox::information(this,"Arrera Markdown",
-                                 "Une erreur c'est produite");
+                                 "Une erreur s'est produite");
         file_open.close();
         return;
     }
+}
+
+void gui_markdown::dragEnterEvent(QDragEnterEvent *event)
+{
+    if (event->mimeData()->hasUrls()) {
+        for (const QUrl &url : event->mimeData()->urls()) {
+            if (url.isLocalFile()) {
+                const QString path = url.toLocalFile();
+                if (path.endsWith(".amd", Qt::CaseInsensitive) ||
+                    path.endsWith(".md", Qt::CaseInsensitive)) {
+                    event->acceptProposedAction();
+                    return;
+                }
+            }
+        }
+    }
+    QMainWindow::dragEnterEvent(event);
+}
+
+void gui_markdown::dropEvent(QDropEvent *event)
+{
+    if (event->mimeData()->hasUrls()) {
+        for (const QUrl &url : event->mimeData()->urls()) {
+            if (url.isLocalFile()) {
+                const QString path = url.toLocalFile();
+                if (path.endsWith(".amd", Qt::CaseInsensitive) ||
+                    path.endsWith(".md", Qt::CaseInsensitive)) {
+                    open_document_with_path(path);
+                    event->acceptProposedAction();
+                    return;
+                }
+            }
+        }
+    }
+    QMainWindow::dropEvent(event);
 }
 
 
@@ -555,14 +731,16 @@ bool gui_markdown::create_markdown_document(QString templates){
     QFile file(filename);
 
     if (file.exists()) {
-        QMessageBox::information(this,"Arrera Markdown","Le fichier existe deja");
+        QMessageBox::information(this,"Arrera Markdown","Le fichier existe déjà");
         return false;
     }else{
         if (templates.isEmpty()){
             if (file.open(QIODevice::WriteOnly)) {
                 file.close();
+                auto_save_timer->stop();
                 ui->view_document->clear();
-                ui->arrera_hub->setCurrentIndex(index_editor);
+                reset_editor_ui();
+                ui->arrera_hub->setCurrentWidget(ui->editor);
                 return true;
             }else{
                 return false;
@@ -582,13 +760,15 @@ bool gui_markdown::create_markdown_document(QString templates){
 
                 QString content = in.readAll();
 
+                auto_save_timer->stop();
                 ui->view_document->clear();
 
-                ui->view_document->setPlainText(content);
+                ui->view_document->setMarkdownContent(content);
 
                 save_document();
 
-                ui->arrera_hub->setCurrentIndex(index_editor);
+                reset_editor_ui();
+                ui->arrera_hub->setCurrentWidget(ui->editor);
 
                 template_file.close();
 
@@ -596,7 +776,7 @@ bool gui_markdown::create_markdown_document(QString templates){
 
             }else{
                 QMessageBox::information(this,"Arrera Markdown",
-                                         "Une erreur c'est produite a l'ouverture du fichier de template");
+                                         "Une erreur s'est produite à l'ouverture du fichier de template");
                 return false;
             }
         }
@@ -641,7 +821,7 @@ void gui_markdown::tree_view_context_menu(const QPoint &pos)
 
         model->remove(index);
     }else if (selectedAction == add_action){
-        create_document();
+        on_btn_new_clicked();
     }
 
     model->setReadOnly(true);
@@ -649,31 +829,7 @@ void gui_markdown::tree_view_context_menu(const QPoint &pos)
 
 void gui_markdown::on_insert_table(int l, int c){
     if (l != 0 && c != 0){
-        QString tableMarkdown = "\n";
-
-        tableMarkdown += "|";
-        for (int col = 1; col <= c; ++col) {
-            tableMarkdown += QString(" Titre %1 |").arg(col);
-        }
-        tableMarkdown += "\n";
-
-        tableMarkdown += "|";
-        for (int col = 0; col < c; ++col) {
-            tableMarkdown += "---|";
-        }
-        tableMarkdown += "\n";
-
-        for (int row = 0; row < l; ++row) {
-            tableMarkdown += "|";
-            for (int col = 0; col < c; ++col) {
-                tableMarkdown += "       |";
-            }
-            tableMarkdown += "\n";
-        }
-        tableMarkdown += "\n";
-
-        insert_one_text(tableMarkdown);
-
+        ui->view_document->insertRealTable(l, c);
     } else {
         QMessageBox::critical(this, "Arrera Markdown", "Impossible de faire le tableau demandé.");
     }
@@ -723,7 +879,7 @@ void gui_markdown::on_export_document(QString type){
             fileName += ".md";
         }
 
-        QString content = ui->view_document->toPlainText();
+        QString content = ui->view_document->toMarkdownContent();
 
         QFile file(fileName);
 
@@ -743,16 +899,271 @@ void gui_markdown::gestion_message_assistant(QString message){
     QString data = message.trimmed();
     if (data.contains("text")){
         QString new_text = data.replace("text","").trimmed();
-        if (orthographe_ui.insert_text(new_text)){
-            orthographe_ui.show();
+        if (!new_text.isEmpty()){
+            ui->view_correction->setPlainText(new_text);
+            ui->btn_launch_correction->setText("Appliquer la correction");
+            ui->btn_cancel_correction->setVisible(true);
         }
     }
 }
 
-void gui_markdown::correction_text(){
-    QString text = ui->view_document->toPlainText();
-    QString text_to_assistant = "corection "+text;
-    if (link_assistant.sendMessage(text_to_assistant)){
-        QMessageBox::information(this,"Arrera Markdown","Correction en cours");
+void gui_markdown::on_btn_launch_correction_clicked() {
+    
+
+    if (ui->view_correction->toPlainText().isEmpty()) {
+        QString text = ui->view_document->toMarkdownContent().trimmed();
+        if (text.isEmpty()) {
+            QMessageBox::information(this, "Arrera Markdown", "Le document est vide.");
+            return;
+        }
+        if (link_assistant.sendMessage("corection " + text)) {
+            QMessageBox::information(this, "Arrera Markdown", "Correction en cours");
+        } else {
+            QMessageBox::warning(this, "Arrera Markdown", "Assistant non connecté.");
+        }
+        return;
+    }
+
+    QString text = ui->view_correction->toPlainText();
+    ui->view_document->setMarkdownContent(text);
+    save_document();
+    on_btn_cancel_correction_clicked();
+    QMessageBox::information(this,"Arrera Markdown","Texte corrigé");
+}
+
+void gui_markdown::on_btn_cancel_correction_clicked() {
+    ui->view_correction->setReadOnly(false);
+    ui->view_correction->clear();
+    ui->view_correction->setReadOnly(true);
+    ui->btn_launch_correction->setText("Lancer la correction");
+    ui->btn_cancel_correction->setVisible(false);
+}
+
+void gui_markdown::update_list_templates()
+{
+    // 1. Vider la grille avant de la remplir (utile lors d'un reset)
+    while (QLayoutItem *item = ui->grid_templates->takeAt(0)) {
+        if (QWidget *w = item->widget()) {
+            w->deleteLater();
+        }
+        delete item;
+    }
+    // 2. Générer une carte automatiquement pour chaque template trouvé
+    const QStringList templates = template_manager.get_list_template();
+    const int colonnes = 3;
+    for (int i = 0; i < templates.size(); ++i) {
+        QString cleanName = templates[i];
+        cleanName.remove(".amd");
+        auto *card = new AFrame(ui->scrollAreaWidgetContents);
+        card->setCardStyle(AFrame::CardStyle::Filled);
+        card->setMinimumSize(180, 170);
+        auto *layout = new QVBoxLayout(card);
+        layout->setAlignment(Qt::AlignCenter);
+        layout->setSpacing(10);
+        auto *iconLabel = new QLabel(card);
+        iconLabel->setPixmap(QPixmap(":/icone_gui/template_dark.png")
+                                 .scaled(42, 42, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        iconLabel->setAlignment(Qt::AlignCenter);
+        auto *titleLabel = new ALabel(cleanName, card);
+        titleLabel->setAlignment(Qt::AlignCenter);
+        titleLabel->setWordWrap(true);
+        auto *btnOpen = new APushButton("Utiliser", card);
+        btnOpen->setVariant(APushButton::Variant::Primary);
+        connect(btnOpen, &APushButton::clicked, this, [this, cleanName]() {
+            action_clicked_template(cleanName);
+        });
+        layout->addWidget(iconLabel);
+        layout->addWidget(titleLabel);
+        layout->addWidget(btnOpen);
+        ui->grid_templates->addWidget(card, i / colonnes, i % colonnes);
     }
 }
+
+void gui_markdown::apply_inline_format(const QString &marker)
+{
+    QTextEdit *edit = ui->view_document;
+    QTextCursor cursor = edit->textCursor();
+    cursor.beginEditBlock();
+
+    if (cursor.hasSelection()) {
+        QString selected = cursor.selectedText();
+        const int mLen = marker.length();
+
+        // Toggle : retire les balises si elles entourent déjà la sélection
+        if (selected.length() >= mLen * 2 &&
+            selected.startsWith(marker) &&
+            selected.endsWith(marker)) {
+            QString unwrapped = selected.mid(mLen, selected.length() - mLen * 2);
+            int start = cursor.selectionStart();
+            cursor.insertText(unwrapped);
+            cursor.setPosition(start);
+            cursor.setPosition(start + unwrapped.length(), QTextCursor::KeepAnchor);
+            } else {
+                int start = cursor.selectionStart();
+                cursor.insertText(marker + selected + marker);
+                // Garde le texte sélectionné avec ses balises
+                cursor.setPosition(start);
+                cursor.setPosition(start + selected.length() + mLen * 2, QTextCursor::KeepAnchor);
+            }
+    } else {
+        cursor.insertText(marker + marker);
+        cursor.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, marker.length());
+    }
+
+    cursor.endEditBlock();
+    edit->setTextCursor(cursor);
+    edit->setFocus();
+}
+
+void gui_markdown::apply_title(const QString &prefix)
+{
+    QTextEdit *edit = ui->view_document;
+    QTextCursor cursor = edit->textCursor();
+    QTextBlock block = cursor.block();
+    QString line = block.text();
+
+    // Détecte un titre existant en début de ligne (ex: "# ", "##", "### ")
+    static const QRegularExpression titleRegex("^(#{1,6}\\s*)");
+    QRegularExpressionMatch match = titleRegex.match(line);
+
+    cursor.beginEditBlock();
+    cursor.setPosition(block.position());
+
+    if (match.hasMatch()) {
+        QString existing = match.captured(1);
+        cursor.movePosition(QTextCursor::Right, QTextCursor::KeepAnchor, existing.length());
+        if (existing.trimmed() == prefix.trimmed()) {
+            cursor.removeSelectedText(); // Toggle : enlève le titre
+        } else {
+            cursor.insertText(prefix);   // Remplace par le nouveau niveau
+        }
+    } else {
+        cursor.insertText(prefix);
+    }
+
+    cursor.endEditBlock();
+    edit->setFocus();
+}
+
+void gui_markdown::reset_editor_ui()
+{
+    on_btn_cancel_correction_clicked();
+    ui->TOP_FRAME_EDITOR->setVisible(true);
+    ui->tabs_editor->setVisible(true);
+    status_top = true;
+    status_tab = true;
+    ui->tabs_editor->setCurrentIndex(0);
+    ui->l_type_title->setCurrentIndex(0);
+    ui->spin_nb_colone->setValue(1);
+    ui->spin_nb_ligne->setValue(1);
+}
+
+#ifdef Q_OS_MACOS
+void gui_markdown::setupMacMenuBar()
+{
+    QMenuBar *bar = menuBar();
+
+    // Menu Application (déplacé automatiquement sous le menu Arrera Markdown par macOS)
+    QMenu *appMenu = bar->addMenu(tr("Arrera Markdown"));
+    m_actAbout = appMenu->addAction(tr("À propos d'Arrera Markdown"), this, [this]() {
+        ui->arrera_hub->setCurrentWidget(ui->about);
+    });
+    m_actAbout->setMenuRole(QAction::AboutRole);
+
+    m_actPrefs = appMenu->addAction(tr("Paramètres…"), QKeySequence::Preferences,
+                                    this, &gui_markdown::on_btn_setting_clicked);
+    m_actPrefs->setMenuRole(QAction::PreferencesRole);
+
+    // Menu Fichier (Créer/Ouvrir hors éditeur ; Enregistrer/Exporter/Imprimer/Fermer dans l'éditeur)
+    QMenu *fileMenu = bar->addMenu(tr("Fichier"));
+    m_actNew = fileMenu->addAction(tr("Créer…"), QKeySequence::New,
+                                   this, &gui_markdown::on_btn_new_clicked);
+    m_actOpen = fileMenu->addAction(tr("Ouvrir…"), QKeySequence::Open,
+                                    this, &gui_markdown::on_btn_open_clicked);
+    m_actSave = fileMenu->addAction(tr("Enregistrer"), QKeySequence::Save,
+                                    this, &gui_markdown::on_btn_save_clicked);
+    m_actExportMd = fileMenu->addAction(tr("Exporter en Markdown…"),
+                                        this, &gui_markdown::on_btn_export_md_clicked);
+    m_actPrint = fileMenu->addAction(tr("Imprimer / PDF…"), QKeySequence::Print,
+                                     this, &gui_markdown::on_btn_export_print_clicked);
+    m_actCloseDoc = fileMenu->addAction(tr("Fermer le document"), QKeySequence::Close,
+                                        this, &gui_markdown::on_btn_editor_close_clicked);
+
+    // Menus réservés à l'éditeur
+    m_macEditMenu = bar->addMenu(tr("Édition"));
+    m_macEditMenu->addAction(tr("Annuler"), QKeySequence::Undo,
+                             this, &gui_markdown::on_btn_undo_clicked);
+    m_macEditMenu->addAction(tr("Rétablir"), QKeySequence::Redo,
+                             this, &gui_markdown::on_btn_redo_clicked);
+    m_macEditMenu->addSeparator();
+    m_macEditMenu->addAction(tr("Couper"), QKeySequence::Cut,
+                             ui->view_document, &QTextEdit::cut);
+    m_macEditMenu->addAction(tr("Copier"), QKeySequence::Copy,
+                             ui->view_document, &QTextEdit::copy);
+    m_macEditMenu->addAction(tr("Coller"), QKeySequence::Paste,
+                             ui->view_document, &QTextEdit::paste);
+    m_macEditMenu->addSeparator();
+    m_macEditMenu->addAction(tr("Tout sélectionner"), QKeySequence::SelectAll,
+                             ui->view_document, &QTextEdit::selectAll);
+
+    m_macFormatMenu = bar->addMenu(tr("Format"));
+    m_macFormatMenu->addAction(tr("Gras"), QKeySequence::Bold,
+                               this, &gui_markdown::on_btn_bold_clicked);
+    m_macFormatMenu->addAction(tr("Italique"), QKeySequence::Italic,
+                               this, &gui_markdown::on_btn_italique_clicked);
+    m_macFormatMenu->addAction(tr("Souligné"), QKeySequence::Underline,
+                               this, &gui_markdown::on_btn_underline_clicked);
+
+    m_macInsertMenu = bar->addMenu(tr("Insérer"));
+    m_macInsertMenu->addAction(tr("Tableau…"), this, [this]() {
+        ui->tabs_editor->setVisible(true);
+        status_tab = true;
+        ui->tabs_editor->setCurrentIndex(2);
+    });
+    m_macInsertMenu->addAction(tr("Lien internet…"), this, [this]() {
+        ui->tabs_editor->setVisible(true);
+        status_tab = true;
+        ui->tabs_editor->setCurrentWidget(ui->insert_link);
+        ui->e_internet_link->setFocus();
+    });
+    m_macInsertMenu->addSeparator();
+    m_macInsertMenu->addAction(tr("Liste à puces"),
+                               this, &gui_markdown::on_btn_insert_liste_puce_clicked);
+    m_macInsertMenu->addAction(tr("Liste numérotée"),
+                               this, &gui_markdown::on_btn_insert_liste_num_clicked);
+    m_macInsertMenu->addAction(tr("Case à cocher"),
+                               this, &gui_markdown::on_btn_insert_case_cocher_clicked);
+    m_macInsertMenu->addAction(tr("Citation"),
+                               this, &gui_markdown::on_btn_insert_citation_clicked);
+    m_macInsertMenu->addAction(tr("Bloc de code"),
+                               this, &gui_markdown::on_btn_insert_code_clicked);
+    m_macInsertMenu->addAction(tr("Ligne horizontale"),
+                               this, &gui_markdown::on_btn_insert_ligne_clicked);
+
+    m_macViewMenu = bar->addMenu(tr("Affichage"));
+    m_macViewMenu->addAction(tr("Afficher / Masquer la barre supérieure"),
+                             this, &gui_markdown::on_btn_hide_top_clicked);
+    m_macViewMenu->addAction(tr("Afficher / Masquer le panneau d'outils"),
+                             this, &gui_markdown::on_btn_hide_tab_clicked);
+}
+
+void gui_markdown::updateMacMenuBar()
+{
+    const bool inEditor = (ui->arrera_hub->currentWidget() == ui->editor);
+
+    m_actAbout->setVisible(!inEditor);
+    m_actPrefs->setVisible(!inEditor);
+    m_actNew->setVisible(!inEditor);
+    m_actOpen->setVisible(!inEditor);
+
+    m_actSave->setVisible(inEditor);
+    m_actExportMd->setVisible(inEditor);
+    m_actPrint->setVisible(inEditor);
+    m_actCloseDoc->setVisible(inEditor);
+
+    m_macEditMenu->menuAction()->setVisible(inEditor);
+    m_macFormatMenu->menuAction()->setVisible(inEditor);
+    m_macInsertMenu->menuAction()->setVisible(inEditor);
+    m_macViewMenu->menuAction()->setVisible(inEditor);
+}
+#endif
