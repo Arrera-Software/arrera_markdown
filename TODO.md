@@ -98,3 +98,14 @@ Roadmap structurée par chantier pour la version 2027.
   - [x] Mise à jour des `<header>` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_create.ui`](main_gui/gui_create.ui) ainsi que des `#include` C++
 - [x] **Vérifier la compatibilité** :
   - [x] Signatures adaptées et compilation complète validée via CMake
+
+---
+
+## 8. Finaliser l'intégration avec les assistants (`ann-core`) et l'écosystème
+
+Actuellement, `ann-core` crée un fichier `<projet>.amd` et envoie `openfile <chemin>` par socket, mais `gui_markdown::gestion_message_assistant()` ne traite encore que `text` (correction orthographique).
+
+- [ ] **Gérer l'ouverture de fichier demandée par un assistant (`openfile <chemin>`)** dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) (`gestion_message_assistant`) :
+  - [ ] Parser les messages commençant par `openfile ` pour extraire le chemin du fichier `.amd` / `.md` envoyé par `ann-core` et appeler `open_document_with_path()`
+- [ ] **Préparer les échanges avec `Arrera-Interface` (v2027)** :
+  - [ ] Exposer la liste des derniers documents ouverts et l'ouverture de fichiers sur le bus Arrera
