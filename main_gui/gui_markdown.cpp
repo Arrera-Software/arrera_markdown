@@ -140,7 +140,7 @@ gui_markdown::gui_markdown(QWidget *parent)
         }
     });
 
-    #ifdef Q_OS_MACOSOS
+    #ifdef Q_OS_MACOS
     setupMacMenuBar();
     connect(ui->arrera_hub, &QStackedWidget::currentChanged,
             this, &gui_markdown::updateMacMenuBar);
