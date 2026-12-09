@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Arrera Markdown
+GenericName=Éditeur Markdown
+Comment=Éditeur de documents Markdown (.md) et Arrera Markdown (.amd)
+Exec=arrera_markdown %F
+Icon=arrera_markdown
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=application/x-arrera-markdown;text/markdown;text/x-markdown;
+StartupWMClass=arrera_markdown
+Keywords=markdown;md;amd;editor;texte;

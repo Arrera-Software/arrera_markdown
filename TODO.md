@@ -79,7 +79,8 @@ Roadmap structurée par chantier pour la version 2027.
   - [x] `FileOpenFilter` installé dans [`main.cpp`](main.cpp) pour intercepter `QEvent::FileOpen`
 - [ ] **Association de fichiers côté OS** :
   - [x] **macOS** : [`asset/Info.plist.in`](asset/Info.plist.in) configuré via `MACOSX_BUNDLE_INFO_PLIST` dans [`CMakeLists.txt`](CMakeLists.txt) pour `.amd` et `.md`
-  - [ ] **Windows / Linux** : prévoir la configuration `.desktop` (`MimeType`) / clés registre installeur pour `.amd` et `.md`
+  - [x] **Linux** : [`asset/linux/fr.arrera-software.arrera-markdown.desktop`](asset/linux/fr.arrera-software.arrera-markdown.desktop) (`MimeType`) et [`asset/linux/fr.arrera-software.arrera-markdown.xml`](asset/linux/fr.arrera-software.arrera-markdown.xml) pour `.amd` et `.md`, installés via [`CMakeLists.txt`](CMakeLists.txt)
+  - [ ] **Windows** : prévoir les clés registre installeur pour `.amd` et `.md`
 - [x] **Glisser-déposer (Drag & Drop)** :
   - [x] `setAcceptDrops(true)` et implémentation de `dragEnterEvent` / `dropEvent` dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
 - [x] **Gestion des conflits / document déjà ouvert** :

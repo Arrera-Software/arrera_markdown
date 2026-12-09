@@ -165,6 +165,19 @@ install(TARGETS arrera_markdown
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
+if(UNIX AND NOT APPLE)
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/asset/linux/fr.arrera-software.arrera-markdown.desktop"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/applications"
+    )
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/asset/linux/fr.arrera-software.arrera-markdown.xml"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/mime/packages"
+    )
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/asset/icon_linux.png"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/512x512/apps"
+        RENAME "arrera_markdown.png"
+    )
+endif()
+
 qt_generate_deploy_app_script(
     TARGET arrera_markdown
     OUTPUT_SCRIPT deploy_script

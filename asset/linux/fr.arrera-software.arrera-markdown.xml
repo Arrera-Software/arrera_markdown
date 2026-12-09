@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+    <mime-type type="application/x-arrera-markdown">
+        <comment>Arrera Markdown Document</comment>
+        <comment xml:lang="fr">Document Arrera Markdown</comment>
+        <sub-class-of type="text/markdown"/>
+        <sub-class-of type="text/plain"/>
+        <glob pattern="*.amd"/>
+        <icon name="arrera_markdown"/>
+    </mime-type>
+</mime-info>

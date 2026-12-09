@@ -44,6 +44,7 @@ int main(int argc, char *argv[])
     gui_markdown w;
 
     #ifdef Q_OS_LINUX
+        a.setDesktopFileName("fr.arrera-software.arrera-markdown");
         w.setWindowIcon(QIcon(":/icone/icon_linux.png"));
     #endif
 
