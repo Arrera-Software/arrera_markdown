@@ -85,47 +85,82 @@ qt_add_resources(arrera_markdown "resource"
     FILES
         ${resource_resource_files}
 )
-set(resource2_resource_files
-    "asset/add_dark.png"
-    "asset/add_light.png"
-    "asset/code.png"
-    "asset/correction_black.png"
-    "asset/correction_light.png"
-    "asset/export_dark.png"
-    "asset/export_markdown_dark.png"
-    "asset/export_markdown_light.png"
-    "asset/export_pdf_dark.png"
-    "asset/export_pdf_light.png"
-    "asset/export_white.png"
-    "asset/gras.png"
-    "asset/h1.png"
-    "asset/h2.png"
-    "asset/h3.png"
-    "asset/italic.png"
-    "asset/left.png"
-    "asset/ligne.png"
-    "asset/open_dark.png"
-    "asset/open_light.png"
-    "asset/print_dark.png"
-    "asset/print_white.png"
-    "asset/right.png"
-    "asset/settings_dark.png"
-    "asset/settings_light.png"
-    "asset/souligner.png"
-    "asset/space_dark.png"
-    "asset/space_light.png"
-    "asset/tableau.png"
-    "asset/template_dark.png"
-    "asset/template_light.png"
+set(resource_icone_light_files
+    "asset/icone_light/add.png"
+    "asset/icone_light/case.png"
+    "asset/icone_light/citation.png"
+    "asset/icone_light/close.png"
+    "asset/icone_light/code.png"
+    "asset/icone_light/correction.png"
+    "asset/icone_light/down.png"
+    "asset/icone_light/export_markdown.png"
+    "asset/icone_light/gras.png"
+    "asset/icone_light/italic.png"
+    "asset/icone_light/left.png"
+    "asset/icone_light/ligne.png"
+    "asset/icone_light/link.png"
+    "asset/icone_light/list_num.png"
+    "asset/icone_light/list_puce.png"
+    "asset/icone_light/open.png"
+    "asset/icone_light/print.png"
+    "asset/icone_light/redo.png"
+    "asset/icone_light/right.png"
+    "asset/icone_light/save.png"
+    "asset/icone_light/settings.png"
+    "asset/icone_light/souligner.png"
+    "asset/icone_light/space.png"
+    "asset/icone_light/tableau.png"
+    "asset/icone_light/template.png"
+    "asset/icone_light/top.png"
+    "asset/icone_light/undo.png"
 )
 
-qt_add_resources(arrera_markdown "resource2"
+qt_add_resources(arrera_markdown "resource_icone_light"
     PREFIX
-        "/icone_gui"
+        "/icone_light"
     BASE
-        "asset"
+        "asset/icone_light"
     FILES
-        ${resource2_resource_files}
+        ${resource_icone_light_files}
+)
+
+set(resource_icone_dark_files
+    "asset/icone_dark/add.png"
+    "asset/icone_dark/case.png"
+    "asset/icone_dark/citation.png"
+    "asset/icone_dark/close.png"
+    "asset/icone_dark/code.png"
+    "asset/icone_dark/correction.png"
+    "asset/icone_dark/down.png"
+    "asset/icone_dark/export_markdown.png"
+    "asset/icone_dark/gras.png"
+    "asset/icone_dark/italic.png"
+    "asset/icone_dark/left.png"
+    "asset/icone_dark/ligne.png"
+    "asset/icone_dark/link.png"
+    "asset/icone_dark/list_num.png"
+    "asset/icone_dark/list_puce.png"
+    "asset/icone_dark/open.png"
+    "asset/icone_dark/print.png"
+    "asset/icone_dark/redo.png"
+    "asset/icone_dark/right.png"
+    "asset/icone_dark/save.png"
+    "asset/icone_dark/settings.png"
+    "asset/icone_dark/souligner.png"
+    "asset/icone_dark/space.png"
+    "asset/icone_dark/tableau.png"
+    "asset/icone_dark/template.png"
+    "asset/icone_dark/top.png"
+    "asset/icone_dark/undo.png"
+)
+
+qt_add_resources(arrera_markdown "resource_icone_dark"
+    PREFIX
+        "/icone_dark"
+    BASE
+        "asset/icone_dark"
+    FILES
+        ${resource_icone_dark_files}
 )
 set(resource3_resource_files
     "asset/template/article.amd"

@@ -147,7 +147,7 @@
                </property>
                <property name="icon">
                 <iconset resource="../asset/resource.qrc">
-                 <normaloff>:/icone_gui/add_dark.png</normaloff>:/icone_gui/add_dark.png</iconset>
+                 <normaloff>:/icone_dark/add.png</normaloff>:/icone_dark/add.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -176,7 +176,7 @@
                </property>
                <property name="icon">
                 <iconset resource="../asset/resource.qrc">
-                 <normaloff>:/icone_gui/open_dark.png</normaloff>:/icone_gui/open_dark.png</iconset>
+                 <normaloff>:/icone_dark/open.png</normaloff>:/icone_dark/open.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -205,7 +205,7 @@
                </property>
                <property name="icon">
                 <iconset resource="../asset/resource.qrc">
-                 <normaloff>:/icone_gui/space_dark.png</normaloff>:/icone_gui/space_dark.png</iconset>
+                 <normaloff>:/icone_dark/space.png</normaloff>:/icone_dark/space.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -231,7 +231,7 @@
                </property>
                <property name="icon">
                 <iconset resource="../asset/resource.qrc">
-                 <normaloff>:/icone_gui/template_dark.png</normaloff>:/icone_gui/template_dark.png</iconset>
+                 <normaloff>:/icone_dark/template.png</normaloff>:/icone_dark/template.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -273,7 +273,7 @@
                </property>
                <property name="icon">
                 <iconset resource="../asset/resource.qrc">
-                 <normaloff>:/icone_gui/settings_light.png</normaloff>:/icone_gui/settings_light.png</iconset>
+                 <normaloff>:/icone_dark/settings.png</normaloff>:/icone_dark/settings.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -434,7 +434,17 @@
                 </size>
                </property>
                <property name="text">
-                <string>C</string>
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset>
+                 <normaloff>:/icone_dark/close.png</normaloff>:/icone_dark/close.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>24</width>
+                 <height>24</height>
+                </size>
                </property>
               </widget>
              </item>
@@ -466,7 +476,17 @@
                 </size>
                </property>
                <property name="text">
-                <string>S</string>
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset>
+                 <normaloff>:/icone_dark/save.png</normaloff>:/icone_dark/save.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>24</width>
+                 <height>24</height>
+                </size>
                </property>
               </widget>
              </item>
@@ -498,7 +518,17 @@
                 </size>
                </property>
                <property name="text">
-                <string>U</string>
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset>
+                 <normaloff>:/icone_dark/undo.png</normaloff>:/icone_dark/undo.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>24</width>
+                 <height>24</height>
+                </size>
                </property>
               </widget>
              </item>
@@ -517,7 +547,17 @@
                 </size>
                </property>
                <property name="text">
-                <string>R</string>
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset>
+                 <normaloff>:/icone_dark/redo.png</normaloff>:/icone_dark/redo.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>24</width>
+                 <height>24</height>
+                </size>
                </property>
               </widget>
              </item>
@@ -572,7 +612,11 @@
                </font>
               </property>
               <property name="text">
-               <string>H1</string>
+               <string/>
+              </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>:/icone_dark/top.png</normaloff>:/icone_dark/top.png</iconset>
               </property>
              </widget>
             </item>
@@ -600,7 +644,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/left.png</normaloff>:/icone_gui/left.png</iconset>
+                <normaloff>:/icone_dark/left.png</normaloff>:/icone_dark/left.png</iconset>
               </property>
               <property name="iconSize">
                <size>
@@ -741,7 +785,7 @@
                 </property>
                 <property name="icon">
                  <iconset resource="../asset/resource.qrc">
-                  <normaloff>:/icone_gui/gras.png</normaloff>:/icone_gui/gras.png</iconset>
+                  <normaloff>:/icone_dark/gras.png</normaloff>:/icone_dark/gras.png</iconset>
                 </property>
                </widget>
               </item>
@@ -777,7 +821,7 @@
                 </property>
                 <property name="icon">
                  <iconset resource="../asset/resource.qrc">
-                  <normaloff>:/icone_gui/italic.png</normaloff>:/icone_gui/italic.png</iconset>
+                  <normaloff>:/icone_dark/italic.png</normaloff>:/icone_dark/italic.png</iconset>
                 </property>
                 <property name="iconSize">
                  <size>
@@ -819,7 +863,7 @@
                 </property>
                 <property name="icon">
                  <iconset resource="../asset/resource.qrc">
-                  <normaloff>:/icone_gui/souligner.png</normaloff>:/icone_gui/souligner.png</iconset>
+                  <normaloff>:/icone_dark/souligner.png</normaloff>:/icone_dark/souligner.png</iconset>
                 </property>
                 <property name="iconSize">
                  <size>
@@ -918,7 +962,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/code.png</normaloff>:/icone_gui/code.png</iconset>
+                <normaloff>:/icone_dark/code.png</normaloff>:/icone_dark/code.png</iconset>
               </property>
              </widget>
             </item>
@@ -947,7 +991,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/ligne.png</normaloff>:/icone_gui/ligne.png</iconset>
+                <normaloff>:/icone_dark/ligne.png</normaloff>:/icone_dark/ligne.png</iconset>
               </property>
              </widget>
             </item>
@@ -974,6 +1018,10 @@
               <property name="text">
                <string>Insérer une liste à puces</string>
               </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>:/icone_dark/list_puce.png</normaloff>:/icone_dark/list_puce.png</iconset>
+              </property>
              </widget>
             </item>
             <item>
@@ -998,6 +1046,10 @@
               </property>
               <property name="text">
                <string>Insérer une case à cocher</string>
+              </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>:/icone_dark/case.png</normaloff>:/icone_dark/case.png</iconset>
               </property>
              </widget>
             </item>
@@ -1024,6 +1076,10 @@
               <property name="text">
                <string>Insérer une liste numérotée</string>
               </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>:/icone_dark/list_num.png</normaloff>:/icone_dark/list_num.png</iconset>
+              </property>
              </widget>
             </item>
             <item>
@@ -1048,6 +1104,10 @@
               </property>
               <property name="text">
                <string>Insérer une citation</string>
+              </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>:/icone_dark/citation.png</normaloff>:/icone_dark/citation.png</iconset>
               </property>
              </widget>
             </item>
@@ -1166,7 +1226,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/tableau.png</normaloff>:/icone_gui/tableau.png</iconset>
+                <normaloff>:/icone_dark/tableau.png</normaloff>:/icone_dark/tableau.png</iconset>
               </property>
              </widget>
             </item>
@@ -1270,6 +1330,10 @@
               <property name="text">
                <string>Insérer un lien internet</string>
               </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>:/icone_dark/link.png</normaloff>:/icone_dark/link.png</iconset>
+              </property>
              </widget>
             </item>
            </layout>
@@ -1307,7 +1371,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/correction_black.png</normaloff>:/icone_gui/correction_black.png</iconset>
+                <normaloff>:/icone_dark/correction.png</normaloff>:/icone_dark/correction.png</iconset>
               </property>
              </widget>
             </item>
@@ -1374,7 +1438,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/export_markdown_dark.png</normaloff>:/icone_gui/export_markdown_dark.png</iconset>
+                <normaloff>:/icone_dark/export_markdown.png</normaloff>:/icone_dark/export_markdown.png</iconset>
               </property>
              </widget>
             </item>
@@ -1403,7 +1467,7 @@
               </property>
               <property name="icon">
                <iconset resource="../asset/resource.qrc">
-                <normaloff>:/icone_gui/print_dark.png</normaloff>:/icone_gui/print_dark.png</iconset>
+                <normaloff>:/icone_dark/print.png</normaloff>:/icone_dark/print.png</iconset>
               </property>
              </widget>
             </item>

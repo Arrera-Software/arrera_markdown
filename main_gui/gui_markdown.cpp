@@ -52,6 +52,10 @@ gui_markdown::gui_markdown(QWidget *parent)
 
     update_list_templates();
 
+    connect(&theme, &Arrera_Theme::colorSchemeChanged,
+            this, &gui_markdown::update_theme_icons);
+    update_theme_icons(theme.activeColorScheme());
+
     #ifdef Q_OS_MACOS
     QPixmap icon(":/icone/icon_mac.png");
     ui->tf_btn_icon->setIcon(icon.scaled(50, 50, Qt::KeepAspectRatio,
@@ -139,6 +143,10 @@ gui_markdown::gui_markdown(QWidget *parent)
             auto_save_timer->start(2000); // Sauvegarde 2 secondes après la dernière modification
         }
     });
+
+    connect(&theme, &Arrera_Theme::colorSchemeChanged,
+            this, &gui_markdown::update_theme_icons);
+    update_theme_icons(theme.activeColorScheme());
 
     #ifdef Q_OS_MACOS
     setupMacMenuBar();
@@ -383,16 +391,17 @@ void gui_markdown::on_btn_hide_top_clicked() {
         ui->TOP_FRAME_EDITOR->show();
         status_top = true;
     }
+    ui->btn_hide_top->setIcon(QIcon(current_icon_prefix() + (status_top ? "top.png" : "down.png")));
 }
 
 void gui_markdown::on_btn_hide_tab_clicked() {
     if (status_tab) {
         ui->tabs_editor->setVisible(false);
         status_tab = false;
-        ui->btn_hide_tab->setIcon(QIcon(":/icone_gui/right.png"));
+        ui->btn_hide_tab->setIcon(QIcon(current_icon_prefix() + "right.png"));
     }else {
         ui->tabs_editor->setVisible(true);
-        ui->btn_hide_tab->setIcon(QIcon(":/icone_gui/left.png"));
+        ui->btn_hide_tab->setIcon(QIcon(current_icon_prefix() + "left.png"));
         status_tab = true;
     }
 }
@@ -941,6 +950,7 @@ void gui_markdown::on_btn_cancel_correction_clicked() {
 
 void gui_markdown::update_list_templates()
 {
+    template_icon_labels.clear();
     // 1. Vider la grille avant de la remplir (utile lors d'un reset)
     while (QLayoutItem *item = ui->grid_templates->takeAt(0)) {
         if (QWidget *w = item->widget()) {
@@ -961,9 +971,10 @@ void gui_markdown::update_list_templates()
         layout->setAlignment(Qt::AlignCenter);
         layout->setSpacing(10);
         auto *iconLabel = new QLabel(card);
-        iconLabel->setPixmap(QPixmap(":/icone_gui/template_dark.png")
+        iconLabel->setPixmap(QPixmap(current_icon_prefix() + "template.png")
                                  .scaled(42, 42, Qt::KeepAspectRatio, Qt::SmoothTransformation));
         iconLabel->setAlignment(Qt::AlignCenter);
+        template_icon_labels.append(iconLabel);
         auto *titleLabel = new ALabel(cleanName, card);
         titleLabel->setAlignment(Qt::AlignCenter);
         titleLabel->setWordWrap(true);
@@ -1052,10 +1063,63 @@ void gui_markdown::reset_editor_ui()
     ui->tabs_editor->setVisible(true);
     status_top = true;
     status_tab = true;
+    ui->btn_hide_top->setIcon(QIcon(current_icon_prefix() + "top.png"));
+    ui->btn_hide_tab->setIcon(QIcon(current_icon_prefix() + "left.png"));
     ui->tabs_editor->setCurrentIndex(0);
     ui->l_type_title->setCurrentIndex(0);
     ui->spin_nb_colone->setValue(1);
     ui->spin_nb_ligne->setValue(1);
+}
+
+QString gui_markdown::current_icon_prefix() const
+{
+    return (theme.activeColorScheme() == Qt::ColorScheme::Dark)
+        ? QStringLiteral(":/icone_light/")
+        : QStringLiteral(":/icone_dark/");
+}
+
+void gui_markdown::update_theme_icons(Qt::ColorScheme scheme)
+{
+    const QString prefix = (scheme == Qt::ColorScheme::Dark)
+        ? QStringLiteral(":/icone_light/")
+        : QStringLiteral(":/icone_dark/");
+
+    ui->btn_new->setIcon(QIcon(prefix + "add.png"));
+    ui->btn_open->setIcon(QIcon(prefix + "open.png"));
+    ui->btn_space->setIcon(QIcon(prefix + "space.png"));
+    ui->btn_template->setIcon(QIcon(prefix + "template.png"));
+    ui->btn_setting->setIcon(QIcon(prefix + "settings.png"));
+
+    ui->btn_editor_close->setIcon(QIcon(prefix + "close.png"));
+    ui->btn_save->setIcon(QIcon(prefix + "save.png"));
+    ui->btn_undo->setIcon(QIcon(prefix + "undo.png"));
+    ui->btn_redo->setIcon(QIcon(prefix + "redo.png"));
+    ui->btn_hide_top->setIcon(QIcon(prefix + (status_top ? "top.png" : "down.png")));
+    ui->btn_hide_tab->setIcon(QIcon(prefix + (status_tab ? "left.png" : "right.png")));
+
+    ui->btn_bold->setIcon(QIcon(prefix + "gras.png"));
+    ui->btn_italique->setIcon(QIcon(prefix + "italic.png"));
+    ui->btn_underline->setIcon(QIcon(prefix + "souligner.png"));
+
+    ui->btn_insert_code->setIcon(QIcon(prefix + "code.png"));
+    ui->btn_insert_ligne->setIcon(QIcon(prefix + "ligne.png"));
+    ui->btn_insert_tableau->setIcon(QIcon(prefix + "tableau.png"));
+    ui->btn_insert_liste_puce->setIcon(QIcon(prefix + "list_puce.png"));
+    ui->btn_insert_case_cocher->setIcon(QIcon(prefix + "case.png"));
+    ui->btn_insert_liste_num->setIcon(QIcon(prefix + "list_num.png"));
+    ui->btn_insert_citation->setIcon(QIcon(prefix + "citation.png"));
+    ui->btn_insert_intenet_link->setIcon(QIcon(prefix + "link.png"));
+    ui->btn_launch_correction->setIcon(QIcon(prefix + "correction.png"));
+    ui->btn_export_md->setIcon(QIcon(prefix + "export_markdown.png"));
+    ui->btn_export_print->setIcon(QIcon(prefix + "print.png"));
+
+    const QPixmap templateIcon = QPixmap(prefix + "template.png")
+        .scaled(42, 42, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    for (QLabel *label : template_icon_labels) {
+        if (label) {
+            label->setPixmap(templateIcon);
+        }
+    }
 }
 
 #ifdef Q_OS_MACOS

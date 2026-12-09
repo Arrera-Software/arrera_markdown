@@ -1,6 +1,7 @@
 #ifndef GUI_MARKDOWN_H
 #define GUI_MARKDOWN_H
 
+#include <QList>
 #include <QMainWindow>
 #include <QString>
 #include <arrera_qt/arrera_theme.h>
@@ -14,6 +15,7 @@ class QAction;
 class QDragEnterEvent;
 class QDropEvent;
 class QFileSystemModel;
+class QLabel;
 class QMenu;
 class QModelIndex;
 class QPoint;
@@ -136,6 +138,7 @@ private:
     bool file_conf_just_created;
     QString filename;
     QTimer *auto_save_timer;
+    QList<QLabel*> template_icon_labels;
 private :// Methode
     void update_label_view_space();
     void update_list_workspace_welcome();
@@ -154,6 +157,8 @@ private :// Methode
     void apply_inline_format(const QString &marker);
     void apply_title(const QString &prefix);
     void reset_editor_ui();
+    QString current_icon_prefix() const;
+    void update_theme_icons(Qt::ColorScheme scheme);
 #ifdef Q_OS_MACOS
     QMenu *m_macEditMenu = nullptr;
     QMenu *m_macFormatMenu = nullptr;
