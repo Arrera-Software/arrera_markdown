@@ -77,10 +77,10 @@ Roadmap structurée par chantier pour la version 2027.
   - [x] Lecture des arguments passés à l'application dans [`main.cpp`](main.cpp)
 - [x] **Support macOS (`QFileOpenEvent`)** :
   - [x] `FileOpenFilter` installé dans [`main.cpp`](main.cpp) pour intercepter `QEvent::FileOpen`
-- [ ] **Association de fichiers côté OS** :
+- [x] **Association de fichiers côté OS** :
   - [x] **macOS** : [`asset/Info.plist.in`](asset/Info.plist.in) configuré via `MACOSX_BUNDLE_INFO_PLIST` dans [`CMakeLists.txt`](CMakeLists.txt) pour `.amd` et `.md`
   - [x] **Linux** : [`asset/linux/fr.arrera-software.arrera-markdown.desktop`](asset/linux/fr.arrera-software.arrera-markdown.desktop) (`MimeType`) et [`asset/linux/fr.arrera-software.arrera-markdown.xml`](asset/linux/fr.arrera-software.arrera-markdown.xml) pour `.amd` et `.md`, installés via [`CMakeLists.txt`](CMakeLists.txt)
-  - [ ] **Windows** : prévoir les clés registre installeur pour `.amd` et `.md`
+  - [x] **Windows** : ressource d'icône [`asset/windows/arrera_markdown.rc`](asset/windows/arrera_markdown.rc) intégrée via [`CMakeLists.txt`](CMakeLists.txt), et clés registre installeur/enregistrement pour `.amd` et `.md` dans [`asset/windows/arrera_markdown.iss`](asset/windows/arrera_markdown.iss), [`asset/windows/file_associations.nsh`](asset/windows/file_associations.nsh) et [`asset/windows/register_file_associations.ps1`](asset/windows/register_file_associations.ps1)
 - [x] **Glisser-déposer (Drag & Drop)** :
   - [x] `setAcceptDrops(true)` et implémentation de `dragEnterEvent` / `dropEvent` dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp)
 - [x] **Gestion des conflits / document déjà ouvert** :

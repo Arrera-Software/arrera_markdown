@@ -58,6 +58,10 @@ if(APPLE)
     )
 endif()
 
+if(WIN32)
+    target_sources(arrera_markdown PRIVATE asset/windows/arrera_markdown.rc)
+endif()
+
 target_include_directories(arrera_markdown PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries(arrera_markdown PRIVATE
@@ -69,6 +73,35 @@ target_link_libraries(arrera_markdown PRIVATE
     Qt::Widgets
     Arrera::Qt
 )
+
+if(MSVC)
+    target_compile_options(arrera_markdown PRIVATE /utf-8)
+endif()
+
+if(WIN32)
+    if(TARGET Qt6::windeployqt)
+        add_custom_command(TARGET arrera_markdown POST_BUILD
+            COMMAND $<TARGET_FILE:Qt6::windeployqt>
+                --no-translations
+                --no-system-d3d-compiler
+                --no-opengl-sw
+                "$<TARGET_FILE:arrera_markdown>"
+            COMMENT "Deploying Qt runtime dependencies with windeployqt..."
+        )
+    else()
+        find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS "${Qt6_DIR}/../../../bin")
+        if(WINDEPLOYQT_EXECUTABLE)
+            add_custom_command(TARGET arrera_markdown POST_BUILD
+                COMMAND "${WINDEPLOYQT_EXECUTABLE}"
+                    --no-translations
+                    --no-system-d3d-compiler
+                    --no-opengl-sw
+                    "$<TARGET_FILE:arrera_markdown>"
+                COMMENT "Deploying Qt runtime dependencies with windeployqt..."
+            )
+        endif()
+    endif()
+endif()
 
 
 # Resources:
@@ -210,6 +243,12 @@ if(UNIX AND NOT APPLE)
     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/asset/icon_linux.png"
         DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/512x512/apps"
         RENAME "arrera_markdown.png"
+    )
+endif()
+
+if(WIN32)
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/asset/windows/register_file_associations.ps1"
+        DESTINATION "${CMAKE_INSTALL_BINDIR}"
     )
 endif()
 
