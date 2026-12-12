@@ -88,16 +88,23 @@ Roadmap structurée par chantier pour la version 2027.
 
 ---
 
-## 7. Passer à la bibliothèque ArreraQT
+## 7. Passer aux bibliothèques Arrera_qt et arrera_core
 
 - [x] **Intégrer `Arrera_qt` dans le projet** :
   - [x] Intégré via `add_subdirectory` / `FetchContent` et lié à `Arrera::Qt` dans [`CMakeLists.txt`](CMakeLists.txt)
-- [ ] **Migrer les composants locaux vers `Arrera_qt`** :
+- [x] **Migrer les composants locaux vers `Arrera_qt`** :
   - [x] Widgets UI migrés (`AFrame`, `APushButton`, `Arrera_Theme`, `ALabel`, `AComboBox`, `ALineEdit`, `AScrollArea`, `ASpinBox`, `ATabWidget`) et suppression de `custom_widget/`
-  - [ ] Modules utilitaires encore locaux dans `librairy/` : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h)
   - [x] Mise à jour des `<header>` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_create.ui`](main_gui/gui_create.ui) ainsi que des `#include` C++
 - [x] **Vérifier la compatibilité** :
   - [x] Signatures adaptées et compilation complète validée via CMake
+- [ ] **Migrer les modules utilitaires vers `arrera_core`** (bibliothèque sans interface, séparée d'`Arrera_qt`) :
+  - [x] Copier `CSetting` et `CArreraClient` dans `arrera_core` (version d'`Arrera-postit`)
+  - [ ] Attendre que `arrera_core` les compile et que la copie de `CSetting` y soit interdite
+  - [ ] Intégrer `arrera_core` dans [`CMakeLists.txt`](CMakeLists.txt) (`add_subdirectory` / `FetchContent`, comme `Arrera_qt`)
+  - [ ] Passer `CSetting` par référence dans [`main_gui/gui_create.h`](main_gui/gui_create.h), qui en garde aujourd'hui une copie
+  - [ ] Remplacer puis supprimer [`librairy/csetting.h`](librairy/csetting.h) et [`librairy/csocketclient.h`](librairy/csocketclient.h) (et leurs `.cpp`)
+  - [ ] Vérifier que les réglages existants des utilisateurs sont bien relus
+  - [ ] Plus tard : remplacer aussi [`updater/ctigerdemon.h`](updater/ctigerdemon.h)
 
 ---
 
