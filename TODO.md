@@ -101,12 +101,12 @@ Roadmap structurée par chantier pour la version 2027.
 
 ## 8. Raccourcis clavier et multi-fenêtre
 
-- [ ] **Raccourci d'export sous macOS (`Cmd+E`)** :
-  - [ ] Associer `QKeySequence(Qt::CTRL | Qt::Key_E)` à `m_actExportMd` (« Exporter en Markdown… ») dans `setupMacMenuBar()` ([`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp))
+- [x] **Raccourci d'export sous macOS (`Cmd+E`)** :
+  - [x] Associer `QKeySequence(Qt::CTRL | Qt::Key_E)` à `m_actExportMd` (« Exporter en Markdown… ») dans `setupMacMenuBar()` ([`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp))
 - [X] **Implémenter les raccourcis clavier sous Linux et Windows** :
   - [X] Ajouter les raccourcis contextuels (`QShortcut` ou `QAction` sur `gui_markdown`) hors éditeur (`Ctrl+N`, `Ctrl+O`, `Ctrl+,`) et dans l'éditeur (`Ctrl+S`, `Ctrl+E`, `Ctrl+P`, `Ctrl+W`, `Ctrl+B`, `Ctrl+I`, `Ctrl+U`)
-- [ ] **Ouverture multi-fenêtre sous macOS** :
-  - [ ] Ajouter une action « Nouvelle fenêtre » dans le menu macOS (`setupMacMenuBar()`) pour ouvrir une nouvelle fenêtre indépendante de `gui_markdown` (`Qt::WA_DeleteOnClose`)
+- [x] **Ouverture multi-fenêtre sous macOS** :
+  - [x] Ajouter une action « Nouvelle fenêtre » dans le menu macOS (`setupMacMenuBar()`) pour ouvrir une nouvelle fenêtre indépendante de `gui_markdown` (`Qt::WA_DeleteOnClose`)
 
 ---
 

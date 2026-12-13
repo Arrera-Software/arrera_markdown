@@ -1196,6 +1196,15 @@ void gui_markdown::setupMacMenuBar()
 
     // Menu Fichier (Créer/Ouvrir hors éditeur ; Enregistrer/Exporter/Imprimer/Fermer dans l'éditeur)
     QMenu *fileMenu = bar->addMenu(tr("Fichier"));
+
+    fileMenu->addAction(tr("Nouvelle fenêtre"),
+                    QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_N),
+                    this, []() {
+    auto *newWin = new gui_markdown();
+    newWin->setAttribute(Qt::WA_DeleteOnClose);
+    newWin->show();
+    });
+
     m_actNew = fileMenu->addAction(tr("Créer…"), QKeySequence::New,
                                    this, &gui_markdown::on_btn_new_clicked);
     m_actOpen = fileMenu->addAction(tr("Ouvrir…"), QKeySequence::Open,
@@ -1203,7 +1212,8 @@ void gui_markdown::setupMacMenuBar()
     m_actSave = fileMenu->addAction(tr("Enregistrer"), QKeySequence::Save,
                                     this, &gui_markdown::on_btn_save_clicked);
     m_actExportMd = fileMenu->addAction(tr("Exporter en Markdown…"),
-                                        this, &gui_markdown::on_btn_export_md_clicked);
+                                    QKeySequence(Qt::CTRL | Qt::Key_E),
+                                    this, &gui_markdown::on_btn_export_md_clicked);
     m_actPrint = fileMenu->addAction(tr("Imprimer / PDF…"), QKeySequence::Print,
                                      this, &gui_markdown::on_btn_export_print_clicked);
     m_actCloseDoc = fileMenu->addAction(tr("Fermer le document"), QKeySequence::Close,
