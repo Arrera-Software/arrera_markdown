@@ -26,7 +26,7 @@ Roadmap structurée par chantier pour la version 2027.
 ## 2. Revoir la taille de la fenêtre
 
 - [x] **Définir une taille par défaut adaptée** : fenêtre passée de `800 x 901` à `950 x 620` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui)
-  - [ ] Définir une `minimumSize` explicite sur la fenêtre principale (`gui_markdown`) pour petits écrans (ex. `800 x 550`)
+  - [x] Définir une `minimumSize` explicite sur la fenêtre principale (`gui_markdown`) pour petits écrans (ex. `800 x 550`)
 - [x] **Vérifier le redimensionnement responsive** des layouts (accueil, explorateur de fichiers, éditeur 75%/25%, paramètres)
 
 ---
