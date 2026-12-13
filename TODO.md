@@ -99,7 +99,18 @@ Roadmap structurée par chantier pour la version 2027.
 
 ---
 
-## 8. Finaliser l'intégration avec les assistants (`ann-core`) et l'écosystème
+## 8. Raccourcis clavier et multi-fenêtre
+
+- [ ] **Raccourci d'export sous macOS (`Cmd+E`)** :
+  - [ ] Associer `QKeySequence(Qt::CTRL | Qt::Key_E)` à `m_actExportMd` (« Exporter en Markdown… ») dans `setupMacMenuBar()` ([`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp))
+- [ ] **Implémenter les raccourcis clavier sous Linux et Windows** :
+  - [ ] Ajouter les raccourcis contextuels (`QShortcut` ou `QAction` sur `gui_markdown`) hors éditeur (`Ctrl+N`, `Ctrl+O`, `Ctrl+,`) et dans l'éditeur (`Ctrl+S`, `Ctrl+E`, `Ctrl+P`, `Ctrl+W`, `Ctrl+B`, `Ctrl+I`, `Ctrl+U`)
+- [ ] **Ouverture multi-fenêtre sous macOS** :
+  - [ ] Ajouter une action « Nouvelle fenêtre » dans le menu macOS (`setupMacMenuBar()`) pour ouvrir une nouvelle fenêtre indépendante de `gui_markdown` (`Qt::WA_DeleteOnClose`)
+
+---
+
+## 9. Finaliser l'intégration avec les assistants (`ann-core`) et l'écosystème
 
 Actuellement, `ann-core` crée un fichier `<projet>.amd` et envoie `openfile <chemin>` par socket, mais `gui_markdown::gestion_message_assistant()` ne traite encore que `text` (correction orthographique).
 
