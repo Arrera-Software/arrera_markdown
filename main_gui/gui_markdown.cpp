@@ -923,11 +923,22 @@ void gui_markdown::on_export_document(QString type){
     }
 }
 
-void gui_markdown::gestion_message_assistant(QString message){
+void gui_markdown::gestion_message_assistant(QString message) {
     QString data = message.trimmed();
-    if (data.contains("text")){
-        QString new_text = data.replace("text","").trimmed();
-        if (!new_text.isEmpty()){
+    if (data.isEmpty() || data == "Message Received") {
+        return;
+    }
+
+    if (data.startsWith("openfile ")) {
+        QString path = data.mid(QStringLiteral("openfile ").length()).trimmed();
+        if (!path.isEmpty()) {
+            open_document_with_path(path);
+            raise();
+            activateWindow();
+        }
+    } else if (data.startsWith("text ")) {
+        QString new_text = data.mid(QStringLiteral("text ").length()).trimmed();
+        if (!new_text.isEmpty()) {
             ui->view_correction->setPlainText(new_text);
             ui->btn_launch_correction->setText("Appliquer la correction");
             ui->btn_cancel_correction->setVisible(true);
