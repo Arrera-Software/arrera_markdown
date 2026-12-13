@@ -28,14 +28,12 @@ Roadmap structurée par chantier pour la version 2027.
 - [x] **Définir une taille par défaut adaptée** : fenêtre passée de `800 x 901` à `950 x 620` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui)
   - [ ] Définir une `minimumSize` explicite sur la fenêtre principale (`gui_markdown`) pour petits écrans (ex. `800 x 550`)
 - [x] **Vérifier le redimensionnement responsive** des layouts (accueil, explorateur de fichiers, éditeur 75%/25%, paramètres)
-- [ ] **Sauvegarder et restaurer la géométrie de la fenêtre** (`saveGeometry()` / `restoreGeometry()`, état maximisé) via [`librairy/csetting.h`](librairy/csetting.h) à l'ouverture et à la fermeture
 
 ---
 
 ## 3. Mettre en place un espace « main » (principal / par défaut)
 
 - [x] **Stocker l'espace principal dans la configuration** via [`librairy/csetting.cpp`](librairy/csetting.cpp) (clé `main_workspace/workspace`)
-- [ ] **Créer / proposer un espace `main` par défaut au premier lancement** (lorsque `file_conf_just_created` est `true`, ou s'il n'existe aucun workspace configuré)
 - [x] **Interface de sélection / modification de l'espace principal** :
   - [x] Permettre de définir quel espace est l'espace principal dans les paramètres (`setting`)
   - [x] Gérer le cas de suppression de l'espace principal dans `on_btn_del_space_validate_clicked()`
