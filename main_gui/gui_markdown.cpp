@@ -36,6 +36,13 @@ gui_markdown::gui_markdown(QWidget *parent)
     ui->view_correction->setReadOnly(true);
     reset_editor_ui();
 
+    #ifndef Q_OS_MACOS
+        setupShortcuts();
+        connect(ui->arrera_hub, &QStackedWidget::currentChanged,
+                this, &gui_markdown::updateShortcuts);
+        updateShortcuts();
+    #endif
+
 
     ui->horizontalLayout_11->setStretch(0, 3); // 75 % éditeur
     ui->horizontalLayout_11->setStretch(1, 1); // 25 % tabs_editor
@@ -1133,6 +1140,43 @@ void gui_markdown::update_theme_icons(Qt::ColorScheme scheme)
         }
     }
 }
+
+#ifndef Q_OS_MACOS
+void gui_markdown::setupShortcuts()
+{
+    // Hors éditeur
+    m_scNew   = new QShortcut(QKeySequence::New, this, this, &gui_markdown::on_btn_new_clicked);
+    m_scOpen  = new QShortcut(QKeySequence::Open, this, this, &gui_markdown::on_btn_open_clicked);
+    m_scPrefs = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Comma), this, this, &gui_markdown::on_btn_setting_clicked);
+
+    // Dans l'éditeur
+    m_scSave      = new QShortcut(QKeySequence::Save, this, this, &gui_markdown::on_btn_save_clicked);
+    m_scExportMd  = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_E), this, this, &gui_markdown::on_btn_export_md_clicked);
+    m_scPrint     = new QShortcut(QKeySequence::Print, this, this, &gui_markdown::on_btn_export_print_clicked);
+    m_scCloseDoc  = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_W), this, this, &gui_markdown::on_btn_editor_close_clicked);
+
+    m_scBold      = new QShortcut(QKeySequence::Bold, this, this, &gui_markdown::on_btn_bold_clicked);
+    m_scItalic    = new QShortcut(QKeySequence::Italic, this, this, &gui_markdown::on_btn_italique_clicked);
+    m_scUnderline = new QShortcut(QKeySequence::Underline, this, this, &gui_markdown::on_btn_underline_clicked);
+}
+
+void gui_markdown::updateShortcuts()
+{
+    const bool inEditor = (ui->arrera_hub->currentWidget() == ui->editor);
+
+    m_scNew->setEnabled(!inEditor);
+    m_scOpen->setEnabled(!inEditor);
+    m_scPrefs->setEnabled(!inEditor);
+
+    m_scSave->setEnabled(inEditor);
+    m_scExportMd->setEnabled(inEditor);
+    m_scPrint->setEnabled(inEditor);
+    m_scCloseDoc->setEnabled(inEditor);
+    m_scBold->setEnabled(inEditor);
+    m_scItalic->setEnabled(inEditor);
+    m_scUnderline->setEnabled(inEditor);
+}
+#endif
 
 #ifdef Q_OS_MACOS
 void gui_markdown::setupMacMenuBar()

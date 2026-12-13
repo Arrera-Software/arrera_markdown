@@ -4,6 +4,8 @@
 #include <QList>
 #include <QMainWindow>
 #include <QString>
+#include <QShortcut>
+#include <QKeySequence>
 #include <arrera_qt/arrera_theme.h>
 #include "librairy/csetting.h"
 #include "librairy/csocketclient.h"
@@ -176,5 +178,21 @@ private :// Methode
     void setupMacMenuBar();
     void updateMacMenuBar();
 #endif
+#ifndef Q_OS_MACOS
+    QShortcut *m_scNew = nullptr;
+    QShortcut *m_scOpen = nullptr;
+    QShortcut *m_scPrefs = nullptr;
+    QShortcut *m_scSave = nullptr;
+    QShortcut *m_scExportMd = nullptr;
+    QShortcut *m_scPrint = nullptr;
+    QShortcut *m_scCloseDoc = nullptr;
+    QShortcut *m_scBold = nullptr;
+    QShortcut *m_scItalic = nullptr;
+    QShortcut *m_scUnderline = nullptr;
+
+    void setupShortcuts();
+    void updateShortcuts();
+#endif
+
 };
 #endif // GUI_MARKDOWN_H
