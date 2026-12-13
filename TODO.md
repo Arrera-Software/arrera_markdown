@@ -38,7 +38,7 @@ Roadmap structurée par chantier pour la version 2027.
   - [x] Permettre de définir quel espace est l'espace principal dans les paramètres (`setting`)
   - [x] Gérer le cas de suppression de l'espace principal dans `on_btn_del_space_validate_clicked()`
 - [x] **Pré-sélectionner automatiquement l'espace principal** au démarrage dans `update_list_workspace_welcome()`
-  - [ ] Pré-sélectionner également l'espace principal par défaut dans [`main_gui/gui_create.cpp`](main_gui/gui_create.cpp)
+  - [x] Pré-sélectionner également l'espace principal par défaut dans [`main_gui/gui_create.cpp`](main_gui/gui_create.cpp)
 
 ---
 

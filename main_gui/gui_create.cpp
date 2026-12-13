@@ -43,6 +43,11 @@ void gui_create::view_normal(bool visible){
         ui->list_space_create->addItems(space);
         ui->list_template->addItems(ftemplate);
         ui->l_file_type->setCurrentIndex(0);
+
+        QString mainSpace = setting_conf.getValeur("main_workspace", "workspace");
+        if (mainSpace != "error" && space.contains(mainSpace)) {
+            ui->list_space_create->setCurrentText(mainSpace);
+        }
     }
 
     QDialog::setVisible(visible);
@@ -64,6 +69,11 @@ void gui_create::view_with_template(bool visible,QString t_file){
 
         ui->list_space_template->addItems(space);
         ui->l_file_type->setCurrentIndex(0);
+
+        QString mainSpace = setting_conf.getValeur("main_workspace", "workspace");
+        if (mainSpace != "error" && space.contains(mainSpace)) {
+            ui->list_space_template->setCurrentText(mainSpace);
+        }
     }
 
     QDialog::setVisible(visible);
