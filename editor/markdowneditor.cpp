@@ -104,7 +104,7 @@ QString MarkdownEditor::linkAtPosition(const QPoint &pos) const
     }
 
     const QString text = block.text();
-    static const QRegularExpression linkRegex("\\[([^\\]]+)\\]\\(([^)]+)\\)");
+    static const QRegularExpression linkRegex("(?<!!)\\[([^\\]]+)\\]\\(([^)]+)\\)");
     QRegularExpressionMatchIterator it = linkRegex.globalMatch(text);
     const int blockPos = block.position();
 
@@ -625,7 +625,6 @@ QString MarkdownEditor::getHtmlContent() const
 
     bool inCodeBlock = false;
     QString fenceMarker;
-    static const QRegularExpression headingNoSpace("^(#{1,6})([^#\\s].*)$");
     static const QRegularExpression underlinePattern("\\+\\+([^\\n]+?)\\+\\+");
 
     for (int i = 0; i < lines.size(); ++i) {
@@ -646,9 +645,6 @@ QString MarkdownEditor::getHtmlContent() const
             }
             continue;
         }
-
-        // Accepte les titres "#Titre" comme le highlighter, en les normalisant en "# Titre".
-        line.replace(headingNoSpace, "\\1 \\2");
 
         // Convertit la syntaxe custom ++texte++ en HTML souligné.
         line.replace(underlinePattern, "<u>\\1</u>");

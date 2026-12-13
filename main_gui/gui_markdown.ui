@@ -724,6 +724,21 @@
                 <string>Titre H3</string>
                </property>
               </item>
+              <item>
+               <property name="text">
+                <string>Titre H4</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Titre H5</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Titre H6</string>
+               </property>
+              </item>
              </widget>
             </item>
             <item>

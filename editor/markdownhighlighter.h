@@ -20,8 +20,14 @@ private:
     };
 
     QVector<HighlightingRule> rules;
+    QRegularExpression inlineCodePattern;
+    QTextCharFormat inlineCodeFormat;
+    QTextCharFormat transparentFormat;
     QTextCharFormat codeBlockFormat;
     QTextCharFormat fenceFormat;
+    QTextCharFormat tableBaseFormat;
+    QTextCharFormat pipeFormat;
+    QTextCharFormat tableSeparatorFormat;
 
     void setupRules();
     void applyMergedFormat(int start, int length, const QTextCharFormat &newFormat);

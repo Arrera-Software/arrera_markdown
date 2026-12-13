@@ -417,6 +417,15 @@ void  gui_markdown::on_btn_apply_title_clicked() {
         case 2: // "Titre H3"
             apply_title("### ");
             break;
+        case 3: // "Titre H4"
+            apply_title("#### ");
+            break;
+        case 4: // "Titre H5"
+            apply_title("##### ");
+            break;
+        case 5: // "Titre H6"
+            apply_title("###### ");
+            break;
         default:
             break;
     }
@@ -475,12 +484,15 @@ void gui_markdown::on_btn_insert_citation_clicked() {
 }
 
 void gui_markdown::on_btn_insert_code_clicked() {
-    insert_one_text("```\n\n```");
+    if (ui->view_document->textCursor().atBlockStart()) {
+        insert_one_text("```\n\n```\n");
+    } else {
+        insert_one_text("\n```\n\n```\n");
+    }
 }
 
 void gui_markdown::on_btn_insert_ligne_clicked() {
-
-    insert_one_text("\n---");
+    insert_one_text("\n\n---\n");
 }
 
 void gui_markdown::on_btn_export_md_clicked() {
