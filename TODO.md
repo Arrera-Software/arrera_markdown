@@ -88,7 +88,7 @@ Roadmap structurée par chantier pour la version 2027.
 
 ---
 
-## 7. Passer aux bibliothèques Arrera_qt et arrera_core
+## 7. Passer à la bibliothèque ArreraQT
 
 - [x] **Intégrer `Arrera_qt` dans le projet** :
   - [x] Intégré via `add_subdirectory` / `FetchContent` et lié à `Arrera::Qt` dans [`CMakeLists.txt`](CMakeLists.txt)
@@ -97,14 +97,7 @@ Roadmap structurée par chantier pour la version 2027.
   - [x] Mise à jour des `<header>` dans [`main_gui/gui_markdown.ui`](main_gui/gui_markdown.ui) et [`main_gui/gui_create.ui`](main_gui/gui_create.ui) ainsi que des `#include` C++
 - [x] **Vérifier la compatibilité** :
   - [x] Signatures adaptées et compilation complète validée via CMake
-- [ ] **Migrer les modules utilitaires vers `arrera_core`** (bibliothèque sans interface, séparée d'`Arrera_qt`) :
-  - [x] Copier `CSetting` et `CArreraClient` dans `arrera_core` (version d'`Arrera-postit`)
-  - [ ] Attendre que `arrera_core` les compile et que la copie de `CSetting` y soit interdite
-  - [ ] Intégrer `arrera_core` dans [`CMakeLists.txt`](CMakeLists.txt) (`add_subdirectory` / `FetchContent`, comme `Arrera_qt`)
-  - [ ] Passer `CSetting` par référence dans [`main_gui/gui_create.h`](main_gui/gui_create.h), qui en garde aujourd'hui une copie
-  - [ ] Remplacer puis supprimer [`librairy/csetting.h`](librairy/csetting.h) et [`librairy/csocketclient.h`](librairy/csocketclient.h) (et leurs `.cpp`)
-  - [ ] Vérifier que les réglages existants des utilisateurs sont bien relus
-  - [ ] Plus tard : remplacer aussi [`updater/ctigerdemon.h`](updater/ctigerdemon.h)
+- [x] **Modules utilitaires gardés en local** : [`librairy/csetting.h`](librairy/csetting.h), [`librairy/csocketclient.h`](librairy/csocketclient.h) et [`updater/ctigerdemon.h`](updater/ctigerdemon.h) ne sont pas migrés (projet `arrera_core` abandonné, trop de travail pour peu de gain)
 
 ---
 
@@ -114,5 +107,7 @@ Actuellement, `ann-core` crée un fichier `<projet>.amd` et envoie `openfile <ch
 
 - [ ] **Gérer l'ouverture de fichier demandée par un assistant (`openfile <chemin>`)** dans [`main_gui/gui_markdown.cpp`](main_gui/gui_markdown.cpp) (`gestion_message_assistant`) :
   - [ ] Parser les messages commençant par `openfile ` pour extraire le chemin du fichier `.amd` / `.md` envoyé par `ann-core` et appeler `open_document_with_path()`
+- [ ] **Corriger la réception des corrections (`text <texte>`)** dans `gestion_message_assistant()` :
+  - [ ] Reconnaître `text` seulement au début du message et ne retirer que ce premier mot (aujourd'hui, « text » est supprimé partout : « texte » devient « e »)
 - [ ] **Préparer les échanges avec `Arrera-Interface` (v2027)** :
   - [ ] Exposer la liste des derniers documents ouverts et l'ouverture de fichiers sur le bus Arrera
